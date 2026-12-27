@@ -1,4 +1,4 @@
-# **ASTA**
+# **SAQRA**: Shanghai Air Quailty Research & Analytics
 
 ## Overview
 
