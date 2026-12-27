@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "artifact_id": "P3-FORECAST-DATASET-METADATA-V1",
+  "dataset_version": "saqra-forecast-dataset-v1",
+  "feature_version": "saqra-forecast-features-v1",
+  "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910",
+  "generated_at": "2026-12-27T16:58:56+08:00",
+  "generated_by": "scripts/p03_build_forecast_dataset.py",
+  "protocol_version": "0.3",
+  "protocol_section": "4.1-4.2",
+  "config_version": "p1-20261227-v0.3",
+  "dataset": {
+    "path": "data/processed/forecast_dataset.csv",
+    "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+    "bytes": 150769,
+    "rows": 1296,
+    "columns": 35,
+    "column_order": [
+      "target_date",
+      "district",
+      "y",
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag12",
+      "mean_lag1_3",
+      "month_02",
+      "month_03",
+      "month_04",
+      "month_05",
+      "month_06",
+      "month_07",
+      "month_08",
+      "month_09",
+      "month_10",
+      "month_11",
+      "month_12",
+      "district_Changning",
+      "district_Chongming",
+      "district_Fengxian",
+      "district_Hongkou",
+      "district_Huangpu",
+      "district_Jiading",
+      "district_Jingan",
+      "district_Jinshan",
+      "district_Minhang",
+      "district_Pudong",
+      "district_Putuo",
+      "district_Qingpu",
+      "district_Songjiang",
+      "district_Xuhui",
+      "district_Yangpu",
+      "split"
+    ],
+    "encoding": "utf-8",
+    "line_endings": "LF"
+  },
+  "target": {
+    "unit": "µg/m³",
+    "definition": "district original PM2.5 monthly mean for target_date",
+    "start": "2019-01-01",
+    "end": "2025-09-01",
+    "months": 81,
+    "districts": 16,
+    "rows": 1296
+  },
+  "inputs": {
+    "main_panel": {
+      "path": "data/processed/pm25_panel.csv",
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+      "bytes": 58499,
+      "rows": 1872
+    },
+    "config": {
+      "path": "configs/study.json",
+      "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da",
+      "bytes": 9028
+    },
+    "protocol": {
+      "path": "docs/00_protocol/research_protocol.md",
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+      "bytes": 33258
+    }
+  },
+  "row_key": [
+    "target_date",
+    "district"
+  ],
+  "row_order": "target_date ascending, then config district_order; no random shuffle",
+  "split_summary": {
+    "Train": {
+      "start": "2019-01-01",
+      "end": "2022-12-01",
+      "actual_months": 48,
+      "expected_months": 48,
+      "actual_rows": 768,
+      "expected_rows": 768
+    },
+    "Val": {
+      "start": "2023-01-01",
+      "end": "2023-12-01",
+      "actual_months": 12,
+      "expected_months": 12,
+      "actual_rows": 192,
+      "expected_rows": 192
+    },
+    "Test": {
+      "start": "2024-01-01",
+      "end": "2025-09-01",
+      "actual_months": 21,
+      "expected_months": 21,
+      "actual_rows": 336,
+      "expected_rows": 336
+    }
+  },
+  "split_manifest": {
+    "csv": {
+      "path": "docs/05_data/forecast_split_manifest.csv",
+      "sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376",
+      "bytes": 31707
+    },
+    "json": {
+      "path": "docs/05_data/forecast_split_manifest.json",
+      "sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb",
+      "bytes": 1525
+    },
+    "assignment_rule": "Fixed config target_date windows only; all 16 districts in a month share the split."
+  },
+  "columns": [
+    {
+      "name": "target_date",
+      "role": "identity_time",
+      "dtype": "date_iso",
+      "description": "Target month first day, YYYY-MM-01; forecasting unit is district x target month."
+    },
+    {
+      "name": "district",
+      "role": "identity_group",
+      "dtype": "string",
+      "description": "English district label in fixed config district_order; 16 districts."
+    },
+    {
+      "name": "y",
+      "role": "target",
+      "dtype": "float",
+      "unit": "µg/m³",
+      "description": "Same district original monthly mean PM2.5 for the target month; used as the prediction label, never a feature."
+    },
+    {
+      "name": "lag1",
+      "role": "feature",
+      "dtype": "float",
+      "unit": "µg/m³",
+      "description": "same district PM2.5 one calendar month before target month"
+    },
+    {
+      "name": "lag2",
+      "role": "feature",
+      "dtype": "float",
+      "unit": "µg/m³",
+      "description": "same district PM2.5 two calendar months before target month"
+    },
+    {
+      "name": "lag3",
+      "role": "feature",
+      "dtype": "float",
+      "unit": "µg/m³",
+      "description": "same district PM2.5 three calendar months before target month"
+    },
+    {
+      "name": "lag12",
+      "role": "feature",
+      "dtype": "float",
+      "unit": "µg/m³",
+      "description": "same district PM2.5 in the same natural month one year earlier (not trailing 12-month mean)"
+    },
+    {
+      "name": "mean_lag1_3",
+      "role": "feature",
+      "dtype": "float",
+      "unit": "µg/m³",
+      "description": "(lag1 + lag2 + lag3) / 3"
+    },
+    {
+      "name": "month_02",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (02); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_03",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (03); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_04",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (04); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_05",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (05); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_06",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (06); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_07",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (07); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_08",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (08); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_09",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (09); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_10",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (10); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_11",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (11); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "month_12",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "Target calendar month indicator (12); reference January has all month dummies 0.",
+      "reference_for_month1": 0
+    },
+    {
+      "name": "district_Changning",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Changning, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Changning"
+    },
+    {
+      "name": "district_Chongming",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Chongming, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Chongming"
+    },
+    {
+      "name": "district_Fengxian",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Fengxian, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Fengxian"
+    },
+    {
+      "name": "district_Hongkou",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Hongkou, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Hongkou"
+    },
+    {
+      "name": "district_Huangpu",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Huangpu, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Huangpu"
+    },
+    {
+      "name": "district_Jiading",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Jiading, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Jiading"
+    },
+    {
+      "name": "district_Jingan",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Jing'an, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Jing'an"
+    },
+    {
+      "name": "district_Jinshan",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Jinshan, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Jinshan"
+    },
+    {
+      "name": "district_Minhang",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Minhang, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Minhang"
+    },
+    {
+      "name": "district_Pudong",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Pudong, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Pudong"
+    },
+    {
+      "name": "district_Putuo",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Putuo, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Putuo"
+    },
+    {
+      "name": "district_Qingpu",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Qingpu, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Qingpu"
+    },
+    {
+      "name": "district_Songjiang",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Songjiang, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Songjiang"
+    },
+    {
+      "name": "district_Xuhui",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Xuhui, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Xuhui"
+    },
+    {
+      "name": "district_Yangpu",
+      "role": "feature",
+      "dtype": "int8_binary",
+      "description": "1 if target district is Yangpu, else 0. Reference district Baoshan has no column and all district dummies 0.",
+      "named_district": "Yangpu"
+    },
+    {
+      "name": "split",
+      "role": "metadata_only_not_model_feature",
+      "dtype": "string_enum",
+      "description": "Train, Val or Test, determined only from configured target_date windows; must not be passed to models."
+    }
+  ],
+  "identity_columns": [
+    "target_date",
+    "district"
+  ],
+  "target_column": "y",
+  "metadata_only_columns": [
+    "split"
+  ],
+  "feature_columns": [
+    "lag1",
+    "lag2",
+    "lag3",
+    "lag12",
+    "mean_lag1_3",
+    "month_02",
+    "month_03",
+    "month_04",
+    "month_05",
+    "month_06",
+    "month_07",
+    "month_08",
+    "month_09",
+    "month_10",
+    "month_11",
+    "month_12",
+    "district_Changning",
+    "district_Chongming",
+    "district_Fengxian",
+    "district_Hongkou",
+    "district_Huangpu",
+    "district_Jiading",
+    "district_Jingan",
+    "district_Jinshan",
+    "district_Minhang",
+    "district_Pudong",
+    "district_Putuo",
+    "district_Qingpu",
+    "district_Songjiang",
+    "district_Xuhui",
+    "district_Yangpu"
+  ],
+  "feature_count": 31,
+  "feature_definition": {
+    "feature_version": "saqra-forecast-features-v1",
+    "feature_columns_in_order": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag12",
+      "mean_lag1_3",
+      "month_02",
+      "month_03",
+      "month_04",
+      "month_05",
+      "month_06",
+      "month_07",
+      "month_08",
+      "month_09",
+      "month_10",
+      "month_11",
+      "month_12",
+      "district_Changning",
+      "district_Chongming",
+      "district_Fengxian",
+      "district_Hongkou",
+      "district_Huangpu",
+      "district_Jiading",
+      "district_Jingan",
+      "district_Jinshan",
+      "district_Minhang",
+      "district_Pudong",
+      "district_Putuo",
+      "district_Qingpu",
+      "district_Songjiang",
+      "district_Xuhui",
+      "district_Yangpu"
+    ],
+    "lag_features": {
+      "lag1": {
+        "offset_months": 1,
+        "definition": "Same district PM2.5 in previous calendar month."
+      },
+      "lag2": {
+        "offset_months": 2,
+        "definition": "Same district PM2.5 two calendar months before target month."
+      },
+      "lag3": {
+        "offset_months": 3,
+        "definition": "Same district PM2.5 three calendar months before target month."
+      },
+      "lag12": {
+        "offset_months": 12,
+        "definition": "Same district PM2.5 in the same natural month one year earlier; not a trailing 12-month mean."
+      },
+      "mean_lag1_3": {
+        "definition": "(lag1 + lag2 + lag3) / 3.0; does not include the target or any other month."
+      }
+    },
+    "month_dummy_features": {
+      "columns": [
+        "month_02",
+        "month_03",
+        "month_04",
+        "month_05",
+        "month_06",
+        "month_07",
+        "month_08",
+        "month_09",
+        "month_10",
+        "month_11",
+        "month_12"
+      ],
+      "reference_month": 1,
+      "rule": "0/1 indicator for the target calendar month; month_01 omitted; January reference rows have all month dummies zero."
+    },
+    "district_dummy_features": {
+      "columns": [
+        "district_Changning",
+        "district_Chongming",
+        "district_Fengxian",
+        "district_Hongkou",
+        "district_Huangpu",
+        "district_Jiading",
+        "district_Jingan",
+        "district_Jinshan",
+        "district_Minhang",
+        "district_Pudong",
+        "district_Putuo",
+        "district_Qingpu",
+        "district_Songjiang",
+        "district_Xuhui",
+        "district_Yangpu"
+      ],
+      "reference_district": "Baoshan",
+      "column_name_rule": "district_ plus district name with apostrophes removed (Jing'an -> district_Jingan).",
+      "rule": "1 when district equals the named district, else 0. Reference district Baoshan has no column and is all zeros for the district block. Columns follow Unicode-code-point order of config district_order with the first district removed."
+    },
+    "target": {
+      "column": "y",
+      "unit": "µg/m³",
+      "definition": "Same district original PM2.5 monthly mean for the target month."
+    },
+    "source_date_rule": "Every feature source month is strictly earlier than target_date. Feature history may precede the Train window; the source panel starts 2016-01."
+  },
+  "reference_categories": {
+    "month_number": 1,
+    "month_column_omitted": "month_01",
+    "district": "Baoshan",
+    "district_column_omitted": "district_Baoshan",
+    "reference_rule": "reference category rows have all-zero dummy columns for that dimension"
+  },
+  "dummy_convention": "0/1; reference category has all zeros for that dimension",
+  "feature_source_rule": "lag values come only from the same district original PM2.5 main panel and strictly earlier calendar months; target y is not a feature.",
+  "baseline_rules_frozen": {
+    "persistence": {
+      "prediction": "lag1",
+      "fit": "none"
+    },
+    "historical_same_month_mean": {
+      "for_validation_stage": "mean target y in same district x same natural month over Train only",
+      "for_final_test_after_lock": "mean target y over Train union Val only",
+      "expanding_or_rolling_monthly": false
+    },
+    "note": "Baselines are fixed here for P4; no baseline prediction is computed in P3."
+  },
+  "random_state": 42,
+  "random_state_use": "P4 random forest only; not a feature and not used for P3 split assignment.",
+  "missing_values": {
+    "count": 0,
+    "imputation": "none"
+  },
+  "mandatory_disclosures": {
+    "official_silent_values": [
+      {
+        "date": "2022-04-01",
+        "district": "Changning",
+        "pm25_ugm3": 18.4
+      },
+      {
+        "date": "2022-04-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 24.8
+      },
+      {
+        "date": "2022-04-01",
+        "district": "Chongming",
+        "pm25_ugm3": 26.1
+      },
+      {
+        "date": "2022-06-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 20.7
+      },
+      {
+        "date": "2022-07-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 20.7
+      }
+    ],
+    "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout.",
+    "statement_zh": "5个original原值仅 [136] 标引，非官方月报直接值：2022-04 Changning 18.4、Hongkou 24.8、Chongming 26.1；2022-06 Hongkou 20.7；2022-07 Hongkou 20.7（µg/m³）。保留原值未插补，须持续披露。",
+    "excluded_prefix": "2014-07-01..2015-12-01 is excluded from all analysis; never describe the full 2160-row source sheet as a current-16-district sample.",
+    "computed_statement": "The computed CSVs are publisher-reconstructed and gap-filled spatiotemporally continuous products. They are used only for approved descriptive supplements S1/S2, never as raw measurements, replacement original PM2.5, forecast features, model selection, or Test evidence.",
+    "computed_used_as_forecast_input": false
+  },
+  "leakage_validation": {
+    "report_path": "docs/05_data/p3_leakage_report.json",
+    "report_sha256": "699e375ff42f59da46877b9525cda6eeadef5fdf26d3fdd647f48b6996849aec",
+    "check_totals": {
+      "total_checks": 27,
+      "passed": 27,
+      "failed": []
+    },
+    "outcome": "G3_PASSED",
+    "perturbation": {
+      "check": "P01: for each of the 81 target months, change all panel PM2.5 values on and after the cutoff; the cutoff month's 16x31 feature block must be unchanged within absolute tolerance 1e-12; cutoff y must actually change 16 rows.",
+      "transform": "pm25_ugm3 -> pm25_ugm3 * 2.75 + 137 for every panel row with date >= cutoff",
+      "implementation": "Re-run the dataset builder after perturbation; compare all 31 feature columns for the cutoff month with np.isclose(rtol=0, atol=1e-12). All 81 target dates are used as cutoffs. Future-month changes are reported as confirmation; they are not required.",
+      "cutoffs_tested": 81,
+      "rows_above_cutoff": 1296,
+      "feature_cells_compared": 40176,
+      "feature_cells_changed": 0,
+      "comparison_tolerance_abs": 1e-12,
+      "raw_inexact_cells_before_tolerance": 369,
+      "max_abs_change_among_cutoff_features": 7.105427357601002e-15,
+      "failed_cutoffs": [],
+      "target_label_rows_changed_min": 16,
+      "target_label_rows_changed_max": 16,
+      "future_cutoffs_with_feature_change": 80,
+      "future_feature_cells_changed": 242176,
+      "passed": true
+    }
+  },
+  "modeling_status": {
+    "p3_models_fitted": 0,
+    "p3_validation_or_test_metrics_computed": false,
+    "test_labels_used_for_tuning_or_selection": false,
+    "next_phase": "P4 only after explicit author instruction"
+  }
+}

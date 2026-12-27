@@ -2,10 +2,10 @@
   "schema_version": 1,
   "plan_version": "1.0",
   "protocol_version": "0.3",
-  "updated_at": "2026-12-27T16:40:39+08:00",
-  "current_phase": "P2",
-  "current_task": "P2 已完成并通过 G2：RQ1/RQ2 固定表图、S1/S2 描述性补充表图、事实备忘、独立抽查与验证均已落盘。",
-  "next_action": "向作者报告 P2/G2 完成并等待明确进入 P3 的指示；P3 仍为 planned/pending，不得自动开始。",
+  "updated_at": "2026-12-27T17:02:38+08:00",
+  "current_phase": "P3",
+  "current_task": "P3 已完成：1,296 行 × 35 列（31 个允许特征）forecast_dataset、数据字典、切分清单、27/27 自动泄漏检查与 30/30 unittest 已冻结；G3 passed，等待作者明确 P4 指令。未拟合模型、未计算预测指标。",
+  "next_action": "向作者报告 P3/G3 完成并等待 P4 明确指令；不得自动开始 P4、拟合模型、选择参数或对验证/Test 评分。",
   "phases": {
     "P0": {
       "status": "done",
@@ -86,13 +86,27 @@
       ]
     },
     "P3": {
-      "status": "planned",
+      "status": "done",
       "effort_pct": 10,
       "gate": "G3",
-      "gate_status": "pending",
+      "gate_status": "passed",
       "entry": "G1 通过；P2 口径已冻结，按流程在 G2 后进入",
       "deliverable": "forecast_dataset.csv、数据字典、切分清单、自动泄漏测试、G3",
-      "evidence": []
+      "evidence": [
+        "docs/05_data/forecast_data_dictionary.md",
+        "docs/05_data/forecast_dataset_metadata.json",
+        "docs/05_data/p3_leakage_report.json",
+        "docs/05_data/forecast_split_manifest.csv",
+        "docs/05_data/forecast_split_manifest.json",
+        "docs/01_tracking/gates/G3.md",
+        "src/saqra/forecast_data.py",
+        "scripts/p03_build_forecast_dataset.py",
+        "tests/test_p3_forecast_contract.py",
+        "data/processed/forecast_dataset.csv",
+        "configs/study.json",
+        "docs/00_protocol/research_protocol.md",
+        "data/processed/pm25_panel.csv"
+      ]
     },
     "P4": {
       "status": "planned",
@@ -139,7 +153,9 @@
     "G1-Q3 许可：作者确认公开共享及 CC BY-NC 4.0 许可依据；本地分析继续，原件与标准化 CSV 仍仅本地、不入公开 git。不得扩大为无条件再分发；署名、非商业，引用按 provenance。",
     "官方对照边界：v0.2 主窗 117 月计 1,867 个官方给值全部匹配、0 不符，另有 5 格官方未报；全表 135 月为 2,139 匹配 + 2015-01 次要镜像 16 + 5 未报；2020-03 同部门替代页，4 个月按表头重解析；2014-10 Yangpu Sources 标签异常仅在已排除段。",
     "v0.2 主窗 2016-01—2025-09；2016–2018 未进入训练目标；2016–2024 为完整年可年度/自然月比较，2025 为不完整年；P1 未做 RQ 描述/建模，开题其余引用未全部独立复核。",
-    "v0.3 补充边界已实现：9个P2表、6图与事实备忘持续披露 computed 为发布方重建/补齐非直接实测；S1 是口径差非预测误差，S2 CV 无量纲非监测质量；computed 仅描述，不进特征、模型选择或 Test。"
+    "v0.3 补充边界已实现：9个P2表、6图与事实备忘持续披露 computed 为发布方重建/补齐非直接实测；S1 是口径差非预测误差，S2 CV 无量纲非监测质量；computed 仅描述，不进特征、模型选择或 Test。",
+    "P3 预测表边界（不得越界）：1,296 行=2019-01—2025-09×16区；只允许 5 个同区滞后派生特征+11月+15区哑变量共31列；y 是目标非特征，split 仅元数据不可入模；特征源月严格早于目标月，lag12 是去年同月非12月滚动均值，computed S1/S2 从未作为预测输入。",
+    "P3 没有拟合模型、预测指标或选参；P4 前仍需作者明确指令，P4 必须再次自动泄漏检查并取得 G4 作者签字后才可唯一一次 Test。P01 扰动 81 cutoff×16区×31特征=40,176 格 changed=0（绝对容差 1e-12；最大表观差 7.1e-15 仅 CSV 浮点回读噪声，容差前 369 格）。"
   ],
   "signoffs": [
     {
@@ -164,5 +180,5 @@
       "status": "pending"
     }
   ],
-  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。"
+  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。 作者 2026-12-27 16:52:16 明确批准进入 P3（“作者审核通过，确认进入 P3，按协议执行。”）。P3 已按协议 v0.3 完成：forecast_dataset 1,296×35（31 特征）；p3_leakage_report 27/27、G3_PASSED；关闭后 unittest 30/30；P3 done/G3 passed，P4 仍 planned/pending。未拟合模型、未计算验证/测试指标。"
 }
