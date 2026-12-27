@@ -1,0 +1,438 @@
+{
+  "schema_version": 1,
+  "artifact_id": "SAQRA-P7-BASELINE-MANIFEST-v1",
+  "phase_context": "Phase 7 admission: freeze baseline, do not start Phase 7 writing",
+  "generated_at": "2026-12-27T22:01:13+08:00",
+  "baseline_commit": "014228e028047ce951d0fd4334945478783e75a5",
+  "baseline_commit_source": "state/closure commit at author G6 confirmation and Phase 7 admission start",
+  "working_tree_at_generation": {
+    "head": "014228e028047ce951d0fd4334945478783e75a5",
+    "branch": "main",
+    "dirty": true,
+    "note": "Admission tracking/report files are intentionally uncommitted until admission commit."
+  },
+  "protocol_version": "0.3",
+  "protocol_sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+  "signed_test_lock_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+  "preparation_plan": {
+    "path": "C:/Academic/DSCI_2a/phase7_preparation_plan.md",
+    "sha256": "8a124c6cadc548a9841d763be100d8a079f60e7e7d22d8aed778a4f4833c1a0a",
+    "bytes": 20638
+  },
+  "test_seen": true,
+  "locked_test_execution_index": 1,
+  "locked_test_scoring_passes": 1,
+  "results": {
+    "table_count": 17,
+    "figure_count": 10,
+    "prediction_file_count": 1,
+    "files": [
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "city_monthly",
+        "path": "results/tables/rq1_city_monthly.csv",
+        "sha256": "ddb46ab8051e27535fb9bd4f38b3c93f86438cd098cbb0f29f7d35b29b2bba24",
+        "bytes": 51196,
+        "rows": 117
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "annual_mean",
+        "path": "results/tables/rq1_annual_mean.csv",
+        "sha256": "0c5ac8950487dd7d44af60e472098ba5874f617ec45635b244e868e4951ce537",
+        "bytes": 3875,
+        "rows": 9
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "month_distribution_obs",
+        "path": "results/tables/rq1_month_distribution_obs.csv",
+        "sha256": "88947075f6cb99ce558be0aeee4593135837be79378949293f503fe16e487202",
+        "bytes": 738780,
+        "rows": 1728
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "month_distribution_summary",
+        "path": "results/tables/rq1_month_distribution_summary.csv",
+        "sha256": "acc22e4f261906cea87fb5faabe4fadaf78f73e9071bcd410854722173059285",
+        "bytes": 5441,
+        "rows": 12
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "district_long_term_mean",
+        "path": "results/tables/rq1_district_long_term_mean.csv",
+        "sha256": "d9dd3876cbfc49cff759d56ba2d7dbdd4b7645bd2c3d7a187581a6f239364a3d",
+        "bytes": 6878,
+        "rows": 16
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "monthly_dispersion",
+        "path": "results/tables/rq2_monthly_dispersion.csv",
+        "sha256": "abf787b038b8d4c84ac2d65ea1e8c64ef325f32b0bad84d7677338401ab7da38",
+        "bytes": 55855,
+        "rows": 117
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "s1_monthly_comparison",
+        "path": "results/tables/s1_city_monthly_comparison.csv",
+        "sha256": "752d2afe5c18c3b3b9cc6a6657bd63ed6a87227bc7a191bdb1b134fe5e535ea6",
+        "bytes": 102076,
+        "rows": 117
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "s1_summary",
+        "path": "results/tables/s1_city_discrepancy_summary.csv",
+        "sha256": "ba9fdb673e1f3b2c687cdd6a4bbf796d43b93415112a699b78ffa1e674326443",
+        "bytes": 1030,
+        "rows": 1
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "s2_annual_cv",
+        "path": "results/tables/s2_annual_district_cv.csv",
+        "sha256": "256687cf737fe1c610575fe77b1c3583d89693f6fffce25add5f2b51d6330764",
+        "bytes": 65680,
+        "rows": 63
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "rq1_monthly",
+        "path": "results/figures/rq1_city_monthly_and_trailing_12m.png",
+        "sha256": "fa30141078f85e291d73b29cf5238dede97a2184fff898d6f2b41c66d2f10de9",
+        "bytes": 162550
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "rq1_natural_month_distribution",
+        "path": "results/figures/rq1_natural_month_distribution.png",
+        "sha256": "60c91bb57867ad064072cde6bd005a69ec8e5bdfd243b927e159a727f246ad94",
+        "bytes": 187113
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "rq1_district_ranking",
+        "path": "results/figures/rq1_district_long_term_mean_ranking.png",
+        "sha256": "eb782f779805796488fc2fc16f2d58d8962b95560c8ab5d0c7966fd08a531752",
+        "bytes": 197671
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "rq2_dispersion",
+        "path": "results/figures/rq2_monthly_range_sd_cv.png",
+        "sha256": "42ae97b4d6786fd6644017ada69cf7dbaae480bfe7b1b1d01fa9219a9ebd2d53",
+        "bytes": 184545
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "s1_comparison",
+        "path": "results/figures/s1_city_computed_vs_equal_weight.png",
+        "sha256": "fdc20bcf9d95aadc8abeb8c2fe849c958bcef985decf1b17bb9a2c1c1389bc38",
+        "bytes": 218186
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p2_validation.json",
+        "key": "s2_cv_heatmap",
+        "path": "results/figures/s2_annual_cv_heatmap.png",
+        "sha256": "c0fa5153ed438d95b5d986ca60aac49bfe65c50be007b61fef3f689f5b7396d2",
+        "bytes": 325913
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "overall_metrics",
+        "path": "results/rq3/tables/p5_overall_metrics.csv",
+        "sha256": "ab1840ae737dc0650d27e23fc8c46d1a172907249cc82f409f741c00b4237e36",
+        "bytes": 413,
+        "rows": 4
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "comparisons",
+        "path": "results/rq3/tables/p5_comparisons.csv",
+        "sha256": "6f0abf44ad720aa6759c2fd83edc2e4f9927e4db1d33792b6201f4b06e111717",
+        "bytes": 1395,
+        "rows": 4
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "metrics_by_district",
+        "path": "results/rq3/tables/p5_metrics_by_district.csv",
+        "sha256": "e5691c3700170a7bd1023893886e0c11e71a516b6896606b01042ab28299380c",
+        "bytes": 6161,
+        "rows": 64
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "metrics_by_natural_month",
+        "path": "results/rq3/tables/p5_metrics_by_natural_month.csv",
+        "sha256": "28dfaa1905a764078f34d5f41c1cc6fe0260e85349c38554460bb74cdb58856e",
+        "bytes": 4369,
+        "rows": 48
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "stability_summary",
+        "path": "results/rq3/tables/p5_stability_summary.csv",
+        "sha256": "ba952acba57e04c2313e1f3987899715ac045a1733dd6b9124ddbd681b6757a6",
+        "bytes": 2031,
+        "rows": 4
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "stability_method_replicates",
+        "path": "results/rq3/tables/p5_stability_method_replicates.csv",
+        "sha256": "4042f9461cb07011f03c02cd035e90d7d24b6b975592a79b228fdadb0706c400",
+        "bytes": 1178949,
+        "rows": 20000
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "stability_comparison_replicates",
+        "path": "results/rq3/tables/p5_stability_comparison_replicates.csv",
+        "sha256": "a4f5b69b3e599d5b2e7e6d4ed7074e2ab2fe6b895220d2232357372a865e6beb",
+        "bytes": 2069246,
+        "rows": 20000
+      },
+      {
+        "kind": "table",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "stability_block_starts",
+        "path": "results/rq3/tables/p5_stability_block_starts.csv",
+        "sha256": "611eacbad13431e509cd15f92e33c84a1dbfa716344d9d19a27e73a15cc8b1de",
+        "bytes": 392561,
+        "rows": 5000
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "overall_error",
+        "path": "results/rq3/figures/p5_overall_error.png",
+        "sha256": "50e0a0e47deaae3397b6fba19f503cdf3e7b06320ab6ee7fc360b463adae078e",
+        "bytes": 163721
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "stability_ranges",
+        "path": "results/rq3/figures/p5_stability_ranges.png",
+        "sha256": "1baa4af8b318f0c5195ed7787463324f2dd85199a2958f9ffe8bbd298d6874a8",
+        "bytes": 182033
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "district_errors",
+        "path": "results/rq3/figures/p5_district_errors.png",
+        "sha256": "58bf1e57220ae8c49ffc9eaf80c48b47317f58c50e6c3084f92c90f7869d1cb1",
+        "bytes": 272125
+      },
+      {
+        "kind": "figure",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "month_errors",
+        "path": "results/rq3/figures/p5_month_errors.png",
+        "sha256": "7ec5d64dd75b3127b2de8bc4cd04aa273dadbb05cca83fbbd0211ebfe811171e",
+        "bytes": 188384
+      },
+      {
+        "kind": "predictions",
+        "manifest": "docs/04_results/p5_locked_test_results.json",
+        "key": "locked_test_predictions",
+        "path": "results/predictions/locked_test_predictions.csv",
+        "sha256": "739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef",
+        "bytes": 133364,
+        "rows": 1344
+      }
+    ]
+  },
+  "experiment_registry": {
+    "path": "experiments/registry.csv",
+    "sha256": "4c5f70137e93fde80a7409a9ba0bca4292e7036fd62481c64642e95f46be89ba",
+    "bytes": 21008,
+    "rows": 16,
+    "stages": {
+      "validation": 12,
+      "locked_test": 4
+    },
+    "statuses": {
+      "success": 16
+    },
+    "run_directories": 16
+  },
+  "control_files": [
+    {
+      "path": "docs/00_protocol/research_protocol.md",
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+      "bytes": 33258
+    },
+    {
+      "path": "docs/00_protocol/test_lock_v1.json",
+      "sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+      "bytes": 12073
+    },
+    {
+      "path": "configs/study.json",
+      "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da",
+      "bytes": 9028
+    },
+    {
+      "path": "configs/p4_validation.json",
+      "sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+      "bytes": 6253
+    },
+    {
+      "path": "configs/p5_locked_test.json",
+      "sha256": "e12e4f654ef9c5c61416b1f55058a53722758d9340b549de4e50d86d0ffb63f9",
+      "bytes": 8851
+    },
+    {
+      "path": "docs/04_results/p2_validation.json",
+      "sha256": "ebbcaa609bfd81dabc3350763ad6263dbdf1a0df0aa8c966236120ee9061d4d1",
+      "bytes": 23590
+    },
+    {
+      "path": "docs/04_results/p4_validation.json",
+      "sha256": "b82e0b120b7b22ea55437df17adab69fa5539e3c1d1a7518a2abfc78a8d76687",
+      "bytes": 30796
+    },
+    {
+      "path": "docs/04_results/p5_locked_test_results.json",
+      "sha256": "671eb84d06f833f88acf4b1dc011b1981abdef247bf82ec5a9014dddbb847543",
+      "bytes": 44533
+    },
+    {
+      "path": "docs/04_results/p5_locked_test_execution.json",
+      "sha256": "bb00243d390775df72eec98a6cfff76deed8106892925bddf1b8a9e0107abfb9",
+      "bytes": 6481
+    },
+    {
+      "path": "docs/04_results/p5_postcheck_recovery.json",
+      "sha256": "de8288dd59b4482e8b8e0d808e11da585b595fe962c58d4fde91ae904aa3db3f",
+      "bytes": 4468
+    },
+    {
+      "path": "docs/03_reviews/independent_verification.md",
+      "sha256": "1380423ad814fc057bbbd112316478f166c44a43df498ccbdf708c5c94b9a1ea",
+      "bytes": 34652
+    },
+    {
+      "path": "docs/03_reviews/p6_2_disclosure_revision.json",
+      "sha256": "dd402b756b5a2d5132e78c68a6f6ab20cb247765dd0ad3e65bdb5fc3818331bc",
+      "bytes": 13152
+    },
+    {
+      "path": "docs/01_tracking/claims.csv",
+      "sha256": "260dfe616f86f5599f469e2c4c61d3754d24174f8c7181a2c0e1c52064dda0e1",
+      "bytes": 52600
+    },
+    {
+      "path": "docs/01_tracking/state.json",
+      "sha256": "e17fae26b272a1d02e24b9649aecbc166b498f9dba14d33f2799182e48a30fd9",
+      "bytes": 24932
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "b9f43d80d03891e4c71978e47fd6e69e79db9a8423764e5620fcc1024f2fa619",
+      "bytes": 256
+    },
+    {
+      "path": "README.md",
+      "sha256": "0d67e9ab483fc6755ff28cff9429d02692fb17b4d688d5cb229753bce0c2aaf8",
+      "bytes": 310
+    }
+  ],
+  "source_inputs": [
+    {
+      "path": "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx",
+      "sha256": "693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2",
+      "bytes": 327296
+    },
+    {
+      "path": "data/raw/Shanghai_District_Air_Quality_Dataset_2014_2025+(computed).csv",
+      "sha256": "03d0efc39ab453dfd90af2b04f0702ffd08fa82335ebcf16195d307ee5253dbc",
+      "bytes": 211256
+    },
+    {
+      "path": "data/raw/Shanghai_Municipal_Air_Quality_Dataset_2014_2025(computed).csv",
+      "sha256": "d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6",
+      "bytes": 9095
+    },
+    {
+      "path": "data/processed/pm25_panel.csv",
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+      "bytes": 58499
+    },
+    {
+      "path": "data/processed/pm25_panel_source_audit.csv",
+      "sha256": "37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9",
+      "bytes": 67523
+    },
+    {
+      "path": "data/processed/forecast_dataset.csv",
+      "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+      "bytes": 150769
+    },
+    {
+      "path": "docs/05_data/forecast_dataset_metadata.json",
+      "sha256": "58f8253165133d430027595eed5ed7b82b58f6108939922087ad34ca4fbd9062",
+      "bytes": 20354
+    },
+    {
+      "path": "docs/05_data/forecast_split_manifest.json",
+      "sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb",
+      "bytes": 1525
+    },
+    {
+      "path": "docs/05_data/forecast_split_manifest.csv",
+      "sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376",
+      "bytes": 31707
+    }
+  ],
+  "claims": {
+    "path": "docs/01_tracking/claims.csv",
+    "sha256": "260dfe616f86f5599f469e2c4c61d3754d24174f8c7181a2c0e1c52064dda0e1",
+    "bytes": 52600,
+    "data_rows": 64,
+    "rq_counts": {
+      "RQ1": 5,
+      "RQ2": 3,
+      "S1": 2,
+      "S2": 2,
+      "SCOPE": 31,
+      "RQ3": 21
+    }
+  },
+  "frozen_baseline_rule": "No files in results/tables, results/figures, results/rq3, results/predictions, data/processed, locks, configs or analysis code may be altered during Phase 7 admission; this manifest is the freeze record.",
+  "not_performed": [
+    "Phase 7 manuscript/writing",
+    "README rewrite",
+    "tag",
+    "new modeling, fitting, prediction, rescoring, bootstrap rerun"
+  ]
+}

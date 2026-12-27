@@ -162,8 +162,8 @@ class P1DataContractTest(unittest.TestCase):
     def test_state_records_prior_gates_done_and_p6_phase6_1_in_progress(self):
         self.assertEqual(self.state["protocol_version"], "0.3")
         self.assertEqual(self.state["current_phase"], "P6")
-        self.assertEqual(self.state["phases"]["P6"]["status"], "in_progress")
-        self.assertEqual(self.state["phases"]["P6"]["gate_status"], "pending")
+        self.assertEqual(self.state["phases"]["P6"]["status"], "done")
+        self.assertEqual(self.state["phases"]["P6"]["gate_status"], "passed")
         self.assertTrue(self.state["phases"]["P6"]["evidence"])
         self.assertEqual(self.state["phases"]["P1"]["status"], "done")
         self.assertEqual(self.state["phases"]["P1"]["gate_status"], "passed")

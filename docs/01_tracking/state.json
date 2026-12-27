@@ -2,10 +2,10 @@
   "schema_version": 1,
   "plan_version": "1.0",
   "protocol_version": "0.3",
-  "updated_at": "2026-12-27T21:29:36+08:00",
+  "updated_at": "2026-12-27T21:58:43+08:00",
   "current_phase": "P6",
-  "current_task": "Phase6.2文档合规整改完成：已按作者授权为P5报告、RQ3补齐统一强制限制披露，并用P4报告补遗保留signed lock冻结原文；未改数字/预测/参数/结果，未重新评分。G6仍pending，等待作者审阅并签G6；未进入P7。",
-  "next_action": "等待作者审阅P6.2披露整改（docs/03_reviews/p6_2_author_review_record.md）并签G6；不进入P7、不得重跑唯一Test评分或调参。",
+  "current_task": "Phase7准入准备完成（作者已于2026-12-27T21:54:37+08:00确认G6签字）：G6 passed、P6 done，环境/依赖/路径/冻结输入与基线核验就绪。P7仍planned/pending、p7_started=false；未进入P7，未重跑Test、未改科学输出。",
+  "next_action": "已暂停：等待作者明确Phase7启动指令。收到指令前不执行任何Phase7写作/交付，不重跑locked_test，不修改冻结科学输出。",
   "phases": {
     "P0": {
       "status": "done",
@@ -197,10 +197,10 @@
       }
     },
     "P6": {
-      "status": "in_progress",
+      "status": "done",
       "effort_pct": 10,
       "gate": "G6",
-      "gate_status": "pending",
+      "gate_status": "passed",
       "entry": "作者2026-12-27T19:45:14发“Phase6（复核环节）启动”，仅授权Phase6.1；P5已完成/G5passed。",
       "deliverable": "自动测试报告、干净重跑日志、独立复算报告、作者审查记录、G6",
       "evidence": [
@@ -229,7 +229,8 @@
         "docs/03_reviews/p6_2_disclosure_revision.json",
         "docs/03_reviews/p6_2_author_review_record.md",
         "tests/test_p6_2_disclosure_revision_contract.py",
-        "docs/03_reviews/p6_2_unittest_report.md"
+        "docs/03_reviews/p6_2_unittest_report.md",
+        "docs/03_reviews/g6_author_confirmation.md"
       ],
       "authorization": {
         "granted_by": "author",
@@ -237,20 +238,23 @@
         "message": "Phase6（复核环节）启动",
         "scope": "Phase6.1 completed (P6-01..P6-06); author reviewed Phase6.1 progress on 2026-12-27T21:04:08+08:00 and authorized Phase6.2 documentation remediation only."
       },
-      "scope_note": "Phase6.1已完成；作者2026-12-27T21:04:08+08:00确认6.1进度并授权Phase6.2。已按授权完成强制限制披露补写、统一措辞与修订登记，只改文档不改数字/预测/参数/结果、不重新评分；G6仍pending，等作者审阅并签G6，未进入P7，锁定评分未重跑。",
+      "scope_note": "Phase6.1与6.2完成；作者2026-12-27T21:54:37+08:00回复confirmed确认G6签字，G6 PASSED/P6 done。研究边界、v0.3协议、signed lock与科学输出未改，未重跑唯一locked_test；P7仍planned/pending、未启动，等待作者明确的Phase7启动指令。",
       "pending_author_review": {
-        "status": "awaiting_author_review_after_phase_6_2_remediation",
+        "status": "author_confirmed_G6_closed",
         "prepared_at": "2026-12-27T21:08:31+08:00",
         "gate_record": "docs/01_tracking/gates/G6.md",
         "review_record": "docs/03_reviews/p6_2_author_review_record.md",
-        "g6_passed": false,
+        "g6_passed": true,
         "phase_6_2_started": true,
         "required_actions": [
           "审阅P6.2披露整改与统一措辞并确认DOC-P6-05-01可关闭",
           "作者签G6并给下一步指令"
         ],
         "phase_6_1_review_record": "docs/03_reviews/p6_1_author_review_record.md",
-        "phase_6_2_completed": true
+        "phase_6_2_completed": true,
+        "author_confirmed_at": "2026-12-27T21:54:37+08:00",
+        "author_reply": "confirmed",
+        "actions_completed_at": "2026-12-27T21:54:37+08:00"
       },
       "phase_6_2_authorization": {
         "granted_by": "author",
@@ -259,29 +263,49 @@
         "scope": "补写统一强制限制披露、重登修订；仅文档，不改数字/预测/参数/结果，不重新评分/调参/新增模型；不是G6签字。"
       },
       "phase_6_2": {
-        "status": "remediation_completed_pending_author_G6_review",
+        "status": "remediation_completed_author_confirmed_G6_closed",
         "authorized_at": "2026-12-27T21:04:08+08:00",
         "completed_at": "2026-12-27T21:08:31+08:00",
         "scope": "documentation only: mandatory disclosure backfill and consistent wording; no numeric/prediction/parameter/result/model changes; no rescoring",
         "revision_record": "docs/03_reviews/p6_2_disclosure_revision.md",
         "revision_json": "docs/03_reviews/p6_2_disclosure_revision.json",
         "unittest_new": 4,
-        "author_signed": false,
-        "g6_passed": false,
+        "author_signed": true,
+        "g6_passed": true,
         "p7_started": false,
         "unittest_tests_total": 65,
         "unittest_ok": true,
-        "unittest_report": "docs/03_reviews/p6_2_unittest_report.md"
-      }
+        "unittest_report": "docs/03_reviews/p6_2_unittest_report.md",
+        "author_confirmed_at": "2026-12-27T21:54:37+08:00"
+      },
+      "closed_at": "2026-12-27T21:54:37+08:00"
     },
     "P7": {
       "status": "planned",
       "effort_pct": 17,
       "gate": "G7",
       "gate_status": "pending",
-      "entry": "G5、G6 通过",
+      "entry": "G5、G6通过；作者已签G6并授权Phase7准入环境准备，但未授权进入Phase7。",
       "deliverable": "论文、完整可复现包、最终审查记录、归档版本",
-      "evidence": []
+      "evidence": [
+        "docs/06_environment/p7_entry_readiness.json",
+        "docs/06_environment/p7_entry_readiness.md",
+        "docs/07_delivery/p7_baseline_manifest.json",
+        "scripts/p07_admission_check.py",
+        "tests/test_p7_admission_contract.py",
+        "docs/03_reviews/g6_author_confirmation.md"
+      ],
+      "entry_readiness": {
+        "status": "ready_not_started",
+        "outcome": "P7_ENTRY_READY",
+        "entry_ready": true,
+        "p7_started": false,
+        "authorized_scope": "Phase7 admission/environment preparation only; explicit author start instruction still required",
+        "report_json": "docs/06_environment/p7_entry_readiness.json",
+        "report_md": "docs/06_environment/p7_entry_readiness.md",
+        "baseline_manifest": "docs/07_delivery/p7_baseline_manifest.json",
+        "awaiting": "explicit author Phase7 start instruction"
+      }
     }
   },
   "blocked_by": [],
@@ -302,8 +326,9 @@
     "P5评分事故已披露：唯一评分完成并落盘后，原进程在_post_checks的POST08因all(bool)抛TypeError退出1，18项live preflight未逐项持久化；只读恢复27/27 artifact-only postchecks、无重拟合/重预测/重bootstrap。事实见docs/04_results/p5_postcheck_recovery.json与p5_locked_test_results.json；不可写成45/45。",
     "P5 Test已唯一一次使用（test_seen=true）；不得重跑评分、不得据Test结果调参或改变四方法/特征声明。任何后续只能做P6所需的自动测试/独立复算，须等作者明确指令。",
     "P5按区县/自然月表仅为描述；1–9月n_rows=32（两年），10–12月n_rows=16（仅2024）。稳定性范围是bootstrap分位范围非正式显著性检验；不得把Test点估计说成显著、因果或人口暴露结论。",
-    "P6.2文档整改已完成（作者2026-12-27T21:04:08+08:00授权）：p5_validation_report.md §1.1与rq3_findings.md第19行已统一四项强制限制披露；P4原报告/p4_validation.json因signed lock逐字节冻结，只新增p4_validation_report_addendum.md补遗。未改数字/预测/参数/结果/锁，不重新评分。G6仍pending等作者审阅并签，未进入P7；原DOC-P6-05-01整改待作者验收。",
-    "P6.1从原件在data/processed/p6_clean_rerun的复核性重现与P4/P5已存产物字节一致；此目录为本地派生证据（已忽略、不入git）、没有新评分或新选模。独立复核是artifact-only，不替代作者审核。"
+    "P6.2文档整改已完成（作者2026-12-27T21:04:08+08:00授权）：p5_validation_report.md §1.1与rq3_findings.md第19行已统一四项强制限制披露；P4原报告/p4_validation.json因signed lock逐字节冻结，只新增p4_validation_report_addendum.md补遗。未改数字/预测/参数/结果/锁，不重新评分。作者2026-12-27T21:54:37+08:00回复confirmed确认G6签字，G6 passed/P6 done，原DOC-P6-05-01整改获确认关闭；P7仍planned/pending，未启动。",
+    "P6.1从原件在data/processed/p6_clean_rerun的复核性重现与P4/P5已存产物字节一致；此目录为本地派生证据（已忽略、不入git）、没有新评分或新选模。独立复核是artifact-only，不替代作者审核。",
+    "作者2026-12-27T21:54:37+08:00确认G6签字并批准仅进行Phase7准入/环境准备，明确不进入P7。当前current_phase=P6（P6 done/G6 passed），P7 planned/pending，p7_started=false；须等作者明确P7启动指令。不得把本次准入报告当作P7已启动，不得重跑唯一Test评分或改冻结科学输出。"
   ],
   "signoffs": [
     {
@@ -333,14 +358,21 @@
       "id": "G6-repro-review",
       "phase": "P6",
       "required_by": "author",
-      "status": "pending",
+      "status": "confirmed",
       "expected_record": "docs/01_tracking/gates/G6.md",
       "review_record": "docs/03_reviews/p6_2_author_review_record.md",
       "prepared_by": "lead_agent",
       "prepared_at": "2026-12-27T20:00:13.8058655+08:00",
-      "author_signed": false,
+      "author_signed": true,
       "phase_6_1_review_record": "docs/03_reviews/p6_1_author_review_record.md",
-      "phase_6_2_prepared_at": "2026-12-27T21:08:31+08:00"
+      "phase_6_2_prepared_at": "2026-12-27T21:08:31+08:00",
+      "author_confirmed": true,
+      "confirmed_at": "2026-12-27T21:54:37+08:00",
+      "confirmed_by": "author",
+      "author_reply": "confirmed",
+      "confirmation_record": "docs/03_reviews/g6_author_confirmation.md",
+      "record": "docs/01_tracking/gates/G6.md",
+      "scope": "author confirmed G6 sign-off; only Phase7 admission/environment preparation authorized; P7 not started"
     },
     {
       "id": "G7-final-acceptance",
@@ -349,5 +381,5 @@
       "status": "pending"
     }
   ],
-  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。 作者 2026-12-27 16:52:16 明确批准进入 P3（“作者审核通过，确认进入 P3，按协议执行。”）。P3 已按协议 v0.3 完成：forecast_dataset 1,296×35（31 特征）；p3_leakage_report 27/27、G3_PASSED；关闭后 unittest 30/30；P3 done/G3 passed，P4 仍 planned/pending。未拟合模型、未计算验证/测试指标。 作者 2026-12-27 17:10:40 明确批准进入 P4（“作者审核通过，确认进入 P4，按协议执行。”）。P4 已按协议 v0.3 完成 Train-only fit 与 Val-only evaluation：12 个 validation run、9组RF全记录并选 rf_d16_l1；p4_validation 21/21、泄漏复检 27/27；test_lock_v1 已备妥仍待作者 G4 签字。P4 in_progress、G4 pending、P5 planned；未运行 locked_test、未看 Test 成绩。 作者 2026-12-27T18:23:02+08:00 回复 confirmed，确认 G4 test-lock（未看 Test、四方法全留、冻结规则不改）。G4 passed，P4 done；P5 仍 planned/pending。按作者新指令仅做 P5 准入环境/依赖/路径检查，未运行 locked_test、未看 Test；entry_ready=true，等待明确 P5 启动指令。 作者 2026-12-27 18:46:31 明确授权“准许进入Phase5，按协议执行”；P5 已按协议完成：先提交实现203c940并在该clean commit执行唯一一次locked_test，完成四方法最终拟合/Test评分、稳定性、8表4图；G5 PASSED（27/27 artifact-only恢复后验），P6仍planned等作者指令。 作者2026-12-27 19:45:14 发出“Phase6（复核环节）启动”，并明确现在仅进行Phase6.1（P6-01..P6-06），随后等待作者审核指令。P6于2026-12-27 19:46:00 记in_progress/G6 pending；研究边界/v0.3协议/已锁模型/主结果不改；干净重跑是复核性复现。 作者2026-12-27T19:45:14只授权Phase6.1（P6-01..P6-06）。完成P6-01自动测试、P6-02真实产物复算、P6-03环境依赖复核、P6-04全新目录从原件复核性重跑、P6-05独立复核后提交；60→61个unittest全过（历史54+新增7=61），干净重跑19/19、artifact审计26/26、环境8/8、独立数值差异0项；DOC-P6-05-01文档缺口未关闭且不改P5结果。G6 pending、P6 in_progress，等作者审关键代码签G6，不进入Phase6.2。 作者2026-12-27T21:04:08+08:00确认Phase6.1进度并授权Phase6.2；只做并完成文档披露整改：P5§1.1/RQ3第19行统一四项强制披露，P4用补遗不改锁定原文；17/17 P5数值产物SHA未变、未重评分，unittest新增4项。G6仍pending，等待作者最终审阅签G6；未进入P7。 作者2026-12-27T21:27:39+08:00指出签字前两处文书瑕疵；核实成立并最小更正：notes的unittest新增项数笔误2→4，claims.csv新增C-P6-008..015八条SCOPE记录的location字段已补全；未改claim_text、数字、结果或限制，未重评分。G6仍pending，未进入P7。"
+  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。 作者 2026-12-27 16:52:16 明确批准进入 P3（“作者审核通过，确认进入 P3，按协议执行。”）。P3 已按协议 v0.3 完成：forecast_dataset 1,296×35（31 特征）；p3_leakage_report 27/27、G3_PASSED；关闭后 unittest 30/30；P3 done/G3 passed，P4 仍 planned/pending。未拟合模型、未计算验证/测试指标。 作者 2026-12-27 17:10:40 明确批准进入 P4（“作者审核通过，确认进入 P4，按协议执行。”）。P4 已按协议 v0.3 完成 Train-only fit 与 Val-only evaluation：12 个 validation run、9组RF全记录并选 rf_d16_l1；p4_validation 21/21、泄漏复检 27/27；test_lock_v1 已备妥仍待作者 G4 签字。P4 in_progress、G4 pending、P5 planned；未运行 locked_test、未看 Test 成绩。 作者 2026-12-27T18:23:02+08:00 回复 confirmed，确认 G4 test-lock（未看 Test、四方法全留、冻结规则不改）。G4 passed，P4 done；P5 仍 planned/pending。按作者新指令仅做 P5 准入环境/依赖/路径检查，未运行 locked_test、未看 Test；entry_ready=true，等待明确 P5 启动指令。 作者 2026-12-27 18:46:31 明确授权“准许进入Phase5，按协议执行”；P5 已按协议完成：先提交实现203c940并在该clean commit执行唯一一次locked_test，完成四方法最终拟合/Test评分、稳定性、8表4图；G5 PASSED（27/27 artifact-only恢复后验），P6仍planned等作者指令。 作者2026-12-27 19:45:14 发出“Phase6（复核环节）启动”，并明确现在仅进行Phase6.1（P6-01..P6-06），随后等待作者审核指令。P6于2026-12-27 19:46:00 记in_progress/G6 pending；研究边界/v0.3协议/已锁模型/主结果不改；干净重跑是复核性复现。 作者2026-12-27T19:45:14只授权Phase6.1（P6-01..P6-06）。完成P6-01自动测试、P6-02真实产物复算、P6-03环境依赖复核、P6-04全新目录从原件复核性重跑、P6-05独立复核后提交；60→61个unittest全过（历史54+新增7=61），干净重跑19/19、artifact审计26/26、环境8/8、独立数值差异0项；DOC-P6-05-01文档缺口未关闭且不改P5结果。G6 pending、P6 in_progress，等作者审关键代码签G6，不进入Phase6.2。 作者2026-12-27T21:04:08+08:00确认Phase6.1进度并授权Phase6.2；只做并完成文档披露整改：P5§1.1/RQ3第19行统一四项强制披露，P4用补遗不改锁定原文；17/17 P5数值产物SHA未变、未重评分，unittest新增4项。G6仍pending，等待作者最终审阅签G6；未进入P7。 作者2026-12-27T21:27:39+08:00指出签字前两处文书瑕疵；核实成立并最小更正：notes的unittest新增项数笔误2→4，claims.csv新增C-P6-008..015八条SCOPE记录的location字段已补全；未改claim_text、数字、结果或限制，未重评分。G6仍pending，未进入P7。 作者2026-12-27T21:54:37+08:00回复confirmed确认G6签字。据此登记G6-repro-review=confirmed、author_signed=true，G6 PASSED/P6 done；按作者指令只完成Phase7准入环境准备并保持P7 planned/pending、p7_started=false，未进入P7。未重跑Test、未改数字/预测/参数/结果/锁。"
 }

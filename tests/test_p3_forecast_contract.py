@@ -240,8 +240,8 @@ class P3ForecastContractTest(unittest.TestCase):
         s = self.state
         self.assertEqual(s["protocol_version"], "0.3")
         self.assertEqual(s["current_phase"], "P6")
-        self.assertEqual(s["phases"]["P6"]["status"], "in_progress")
-        self.assertEqual(s["phases"]["P6"]["gate_status"], "pending")
+        self.assertEqual(s["phases"]["P6"]["status"], "done")
+        self.assertEqual(s["phases"]["P6"]["gate_status"], "passed")
         self.assertTrue(s["phases"]["P6"]["evidence"])
         self.assertEqual(s["phases"]["P3"]["status"], "done")
         self.assertEqual(s["phases"]["P3"]["gate_status"], "passed")

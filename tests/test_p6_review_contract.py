@@ -221,8 +221,8 @@ class P6ReviewContractTest(unittest.TestCase):
     def test_07_phase6_1_tracking_is_uncommitted_pending_author_not_self_signed(self):
         self.assertEqual(self.state["current_phase"], "P6")
         p6 = self.state["phases"]["P6"]
-        self.assertEqual(p6["status"], "in_progress")
-        self.assertEqual(p6["gate_status"], "pending")
+        self.assertEqual(p6["status"], "done")
+        self.assertEqual(p6["gate_status"], "passed")
         self.assertEqual(self.state["phases"]["P5"]["status"], "done")
         self.assertEqual(self.state["phases"]["P5"]["gate_status"], "passed")
         self.assertTrue(p6.get("evidence"))

@@ -119,21 +119,25 @@ class P62DisclosureRevisionContractTest(unittest.TestCase):
         self.assertEqual(len(locked), 4)
         self.assertTrue(all(x["status"] == "success" for x in locked))
 
-    def test_04_state_still_g6_pending_and_phase6_2_not_p7(self):
+    def test_04_state_records_author_confirmed_g6_closed_and_phase6_2_done(self):
         self.assertEqual(self.state["current_phase"], "P6")
         p6 = self.state["phases"]["P6"]
-        self.assertEqual(p6["status"], "in_progress")
-        self.assertEqual(p6["gate_status"], "pending")
-        self.assertEqual(p6["phase_6_2"]["status"], "remediation_completed_pending_author_G6_review")
+        self.assertEqual(p6["status"], "done")
+        self.assertEqual(p6["gate_status"], "passed")
+        self.assertEqual(p6["phase_6_2"]["status"], "remediation_completed_author_confirmed_G6_closed")
+        self.assertTrue(p6["phase_6_2"]["author_signed"])
+        self.assertTrue(p6["phase_6_2"]["g6_passed"])
         self.assertEqual(p6["phase_6_2_authorization"]["authorized_at"], "2026-12-27T21:04:08+08:00")
         par = p6["pending_author_review"]
         self.assertTrue(par["phase_6_2_started"])
         self.assertTrue(par["phase_6_2_completed"])
-        self.assertFalse(par["g6_passed"])
+        self.assertTrue(par["g6_passed"])
         self.assertEqual(par["review_record"], "docs/03_reviews/p6_2_author_review_record.md")
         sign = next(x for x in self.state["signoffs"] if x["id"] == "G6-repro-review")
-        self.assertEqual(sign["status"], "pending")
-        self.assertFalse(sign["author_signed"])
+        self.assertEqual(sign["status"], "confirmed")
+        self.assertTrue(sign["author_signed"])
+        self.assertTrue(sign["author_confirmed"])
+        self.assertEqual(sign["confirmed_at"], "2026-12-27T21:54:37+08:00")
         self.assertEqual(self.state["phases"]["P7"]["status"], "planned")
         self.assertEqual(self.state["phases"]["P7"]["gate_status"], "pending")
         self.assertIn("6.1", p6["scope_note"])

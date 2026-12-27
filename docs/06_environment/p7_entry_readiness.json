@@ -1,0 +1,900 @@
+{
+  "schema_version": "P7-ENTRY-READINESS-v1",
+  "artifact_id": "SAQRA-P7-ENTRY-READINESS-v1",
+  "generated_at": "2026-12-27T22:01:13+08:00",
+  "phase_context": {
+    "current_phase": "P6",
+    "G6": "passed (author signed 21:54:37)",
+    "P6": "done",
+    "P7": "planned/pending; not started"
+  },
+  "outcome": "P7_ENTRY_READY",
+  "entry_ready": true,
+  "p7_started": false,
+  "test_seen": true,
+  "scope": "Phase 7 admission/environment readiness only. No Phase 7 manuscript, README rewrite, new modeling or locked-test rerun.",
+  "author_confirmation": {
+    "author": "author",
+    "confirmed_at": "2026-12-27T21:54:37+08:00",
+    "record": "docs/03_reviews/g6_author_confirmation.md",
+    "scope": "G6 author sign-off and Phase 7 admission/environment preparation only; explicit start instruction still required."
+  },
+  "git": {
+    "baseline_commit": "014228e028047ce951d0fd4334945478783e75a5",
+    "head_at_generation": "014228e028047ce951d0fd4334945478783e75a5",
+    "branch": "main",
+    "worktree_clean_at_generation": false,
+    "uncommitted_changes_at_generation": [
+      "M docs/01_tracking/claims.csv",
+      " M docs/01_tracking/gates/G6.md",
+      " M docs/01_tracking/state.json",
+      "?? docs/03_reviews/g6_author_confirmation.md",
+      "?? docs/06_environment/p7_entry_readiness.json",
+      "?? docs/06_environment/p7_entry_readiness.md",
+      "?? docs/07_delivery/p7_baseline_manifest.json",
+      "?? scripts/p07_admission_check.py"
+    ]
+  },
+  "python": {
+    "executable": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "version": "3.12.14",
+    "implementation": "cpython",
+    "version_info": [
+      3,
+      12,
+      14
+    ],
+    "prefix": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python",
+    "base_prefix": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python",
+    "purelib": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages",
+    "platlib": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages"
+  },
+  "pip": {
+    "command": [
+      "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "returncode": 0,
+    "stdout_summary": "No broken requirements found."
+  },
+  "dependencies": [
+    {
+      "requirement": "pandas==3.0.1",
+      "distribution": "pandas",
+      "installed": "3.0.1",
+      "import_name": "pandas",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\pandas\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "numpy==2.3.5",
+      "distribution": "numpy",
+      "installed": "2.3.5",
+      "import_name": "numpy",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\numpy\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "openpyxl==3.1.5",
+      "distribution": "openpyxl",
+      "installed": "3.1.5",
+      "import_name": "openpyxl",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\openpyxl\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "pillow==12.3.0",
+      "distribution": "pillow",
+      "installed": "12.3.0",
+      "import_name": "PIL",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\PIL\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "scikit-learn==1.8.0",
+      "distribution": "scikit-learn",
+      "installed": "1.8.0",
+      "import_name": "sklearn",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\sklearn\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "scipy==1.18.1",
+      "distribution": "scipy",
+      "installed": "1.18.1",
+      "import_name": "scipy",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\scipy\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "joblib==1.6.0",
+      "distribution": "joblib",
+      "installed": "1.6.0",
+      "import_name": "joblib",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\joblib\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "threadpoolctl==3.8.0",
+      "distribution": "threadpoolctl",
+      "installed": "3.8.0",
+      "import_name": "threadpoolctl",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\threadpoolctl.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "cloudpickle==3.1.3",
+      "distribution": "cloudpickle",
+      "installed": "3.1.3",
+      "import_name": "cloudpickle",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\cloudpickle\\__init__.py",
+      "origin_under_environment_site_packages": true
+    }
+  ],
+  "import_scan": {
+    "files_scanned": 29,
+    "third_party_roots": [
+      "PIL",
+      "numpy",
+      "openpyxl",
+      "pandas",
+      "saqra",
+      "sklearn"
+    ],
+    "unknown_nonstdlib_roots": [],
+    "compile_errors": []
+  },
+  "path_constants": [
+    {
+      "name": "saqra.data.REPO_ROOT",
+      "actual": "C:\\Academic\\dsci_SAQRA",
+      "expected": "C:\\Academic\\dsci_SAQRA",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.data.DEFAULT_CONFIG_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\configs\\study.json",
+      "expected": "C:\\Academic\\dsci_SAQRA\\configs\\study.json",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.data.panel_path()",
+      "actual": "C:\\Academic\\dsci_SAQRA\\data\\processed\\pm25_panel.csv",
+      "expected": "C:\\Academic\\dsci_SAQRA\\data\\processed\\pm25_panel.csv",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.descriptive.TABLES_DIR",
+      "actual": "C:\\Academic\\dsci_SAQRA\\results\\tables",
+      "expected": "C:\\Academic\\dsci_SAQRA\\results\\tables",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.plotting.FIGURES_DIR",
+      "actual": "C:\\Academic\\dsci_SAQRA\\results\\figures",
+      "expected": "C:\\Academic\\dsci_SAQRA\\results\\figures",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.FORECAST_DATASET_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\data\\processed\\forecast_dataset.csv",
+      "expected": "C:\\Academic\\dsci_SAQRA\\data\\processed\\forecast_dataset.csv",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.METADATA_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_dataset_metadata.json",
+      "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_dataset_metadata.json",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.LEAKAGE_REPORT_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\p3_leakage_report.json",
+      "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\p3_leakage_report.json",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.MANIFEST_CSV_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.csv",
+      "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.csv",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.MANIFEST_JSON_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.json",
+      "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.json",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.experiment_log.RUNS_DIR",
+      "actual": "C:\\Academic\\dsci_SAQRA\\experiments\\runs",
+      "expected": "C:\\Academic\\dsci_SAQRA\\experiments\\runs",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.experiment_log.REGISTRY_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\experiments\\registry.csv",
+      "expected": "C:\\Academic\\dsci_SAQRA\\experiments\\registry.csv",
+      "ok": true,
+      "exists": true
+    }
+  ],
+  "missing_required_directories": [],
+  "cjk_font_files": [
+    {
+      "path": "C:\\Windows\\Fonts\\msyh.ttc",
+      "exists": true,
+      "bytes": 19704352
+    },
+    {
+      "path": "C:\\Windows\\Fonts\\msyhbd.ttc",
+      "exists": true,
+      "bytes": 16883552
+    }
+  ],
+  "state_at_check": {
+    "updated_at": "2026-12-27T21:58:43+08:00",
+    "current_phase": "P6",
+    "P6_status": "done",
+    "P6_gate_status": "passed",
+    "G6_author_signed": true,
+    "G6_confirmed_at": "2026-12-27T21:54:37+08:00",
+    "P7_status": "planned",
+    "P7_gate_status": "pending",
+    "P7_entry_ready": true,
+    "p7_started": false,
+    "P6_scope_note": "Phase6.1与6.2完成；作者2026-12-27T21:54:37+08:00回复confirmed确认G6签字，G6 PASSED/P6 done。研究边界、v0.3协议、signed lock与科学输出未改，未重跑唯一locked_test；P7仍planned/pending、未启动，等待作者明确的Phase7启动指令。"
+  },
+  "locked_inputs": {
+    "checked_fingerprints": 22,
+    "mismatch_paths": [
+      "experiments/registry.csv"
+    ],
+    "expected_registry_drift_only": true,
+    "protocol_sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+    "signed_lock_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c"
+  },
+  "checks": [
+    {
+      "id": "AUTH01",
+      "check": "G6 author confirmation is recorded in state (confirmed, author_signed true).",
+      "passed": true,
+      "observed": {
+        "status": "confirmed",
+        "author_signed": true,
+        "confirmed_at": "2026-12-27T21:54:37+08:00"
+      }
+    },
+    {
+      "id": "AUTH02",
+      "check": "G6 record says PASSED and confirmation record preserves the author message/time.",
+      "passed": true,
+      "observed": {
+        "g6_status_line": "# G6｜P6 门禁记录：Phase 6.1 证据与 Phase 6.2 文档整改完成，**PASSED — 作者已确认 G6（2026-12-27T21:54:37+08:00）**",
+        "confirmation_record": "docs/03_reviews/g6_author_confirmation.md"
+      }
+    },
+    {
+      "id": "AUTH03",
+      "check": "P6 is done and its gate is passed; current_phase remains P6 (P7 not started).",
+      "passed": true,
+      "observed": {
+        "current_phase": "P6",
+        "P6_status": "done",
+        "P6_gate_status": "passed"
+      }
+    },
+    {
+      "id": "AUTH04",
+      "check": "P7 remains planned/pending with entry_readiness ready_not_started and p7_started false.",
+      "passed": true,
+      "observed": {
+        "P7_status": "planned",
+        "P7_gate_status": "pending",
+        "entry_readiness": {
+          "status": "ready_not_started",
+          "outcome": "P7_ENTRY_READY",
+          "entry_ready": true,
+          "p7_started": false,
+          "authorized_scope": "Phase7 admission/environment preparation only; explicit author start instruction still required",
+          "report_json": "docs/06_environment/p7_entry_readiness.json",
+          "report_md": "docs/06_environment/p7_entry_readiness.md",
+          "baseline_manifest": "docs/07_delivery/p7_baseline_manifest.json",
+          "awaiting": "explicit author Phase7 start instruction"
+        }
+      }
+    },
+    {
+      "id": "AUTH05",
+      "check": "P0-P6 are done with passed gates and there are no blockers/awaiting items.",
+      "passed": true,
+      "observed": {
+        "closed_phases": [
+          "P0",
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "blocked_by": [],
+        "awaiting_student": []
+      }
+    },
+    {
+      "id": "AUTH06",
+      "check": "P5 live execution counters remain exactly one authorized scoring pass and test_seen=true.",
+      "passed": true,
+      "observed": {
+        "execution_index": 1,
+        "scoring_passes": 1,
+        "test_seen": true
+      }
+    },
+    {
+      "id": "ENV01",
+      "check": "Bundled CPython 3.12.14 interpreter is in use at the recorded absolute executable.",
+      "passed": true,
+      "observed": {
+        "version": "3.12.14",
+        "executable": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe"
+      }
+    },
+    {
+      "id": "ENV02",
+      "check": "requirements.txt exactly pins the nine validated runtime dependencies.",
+      "passed": true,
+      "observed": {
+        "requirements_sha256": "b9f43d80d03891e4c71978e47fd6e69e79db9a8423764e5620fcc1024f2fa619",
+        "pins": [
+          "pandas==3.0.1",
+          "numpy==2.3.5",
+          "openpyxl==3.1.5",
+          "pillow==12.3.0",
+          "scikit-learn==1.8.0",
+          "scipy==1.18.1",
+          "joblib==1.6.0",
+          "threadpoolctl==3.8.0",
+          "cloudpickle==3.1.3"
+        ]
+      }
+    },
+    {
+      "id": "ENV03",
+      "check": "All nine requirements import at the exact pinned versions from this environment's site-packages.",
+      "passed": true,
+      "observed": {
+        "dependencies": [
+          {
+            "requirement": "pandas==3.0.1",
+            "distribution": "pandas",
+            "installed": "3.0.1",
+            "import_name": "pandas",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\pandas\\__init__.py",
+            "origin_under_environment_site_packages": true
+          },
+          {
+            "requirement": "numpy==2.3.5",
+            "distribution": "numpy",
+            "installed": "2.3.5",
+            "import_name": "numpy",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\numpy\\__init__.py",
+            "origin_under_environment_site_packages": true
+          },
+          {
+            "requirement": "openpyxl==3.1.5",
+            "distribution": "openpyxl",
+            "installed": "3.1.5",
+            "import_name": "openpyxl",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\openpyxl\\__init__.py",
+            "origin_under_environment_site_packages": true
+          },
+          {
+            "requirement": "pillow==12.3.0",
+            "distribution": "pillow",
+            "installed": "12.3.0",
+            "import_name": "PIL",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\PIL\\__init__.py",
+            "origin_under_environment_site_packages": true
+          },
+          {
+            "requirement": "scikit-learn==1.8.0",
+            "distribution": "scikit-learn",
+            "installed": "1.8.0",
+            "import_name": "sklearn",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\sklearn\\__init__.py",
+            "origin_under_environment_site_packages": true
+          },
+          {
+            "requirement": "scipy==1.18.1",
+            "distribution": "scipy",
+            "installed": "1.18.1",
+            "import_name": "scipy",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\scipy\\__init__.py",
+            "origin_under_environment_site_packages": true
+          },
+          {
+            "requirement": "joblib==1.6.0",
+            "distribution": "joblib",
+            "installed": "1.6.0",
+            "import_name": "joblib",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\joblib\\__init__.py",
+            "origin_under_environment_site_packages": true
+          },
+          {
+            "requirement": "threadpoolctl==3.8.0",
+            "distribution": "threadpoolctl",
+            "installed": "3.8.0",
+            "import_name": "threadpoolctl",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\threadpoolctl.py",
+            "origin_under_environment_site_packages": true
+          },
+          {
+            "requirement": "cloudpickle==3.1.3",
+            "distribution": "cloudpickle",
+            "installed": "3.1.3",
+            "import_name": "cloudpickle",
+            "import_ok": true,
+            "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\cloudpickle\\__init__.py",
+            "origin_under_environment_site_packages": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "ENV04",
+      "check": "pip check reports no broken requirements.",
+      "passed": true,
+      "observed": {
+        "returncode": 0,
+        "stdout": "No broken requirements found.",
+        "stderr": ""
+      }
+    },
+    {
+      "id": "ENV05",
+      "check": "All src/scripts/tests Python files compile in memory; AST imports are stdlib, local saqra, or pinned distribution roots.",
+      "passed": true,
+      "observed": {
+        "files_scanned": 29,
+        "third_party_roots": [
+          "PIL",
+          "numpy",
+          "openpyxl",
+          "pandas",
+          "saqra",
+          "sklearn"
+        ],
+        "unknown_nonstdlib_roots": [],
+        "compile_errors": []
+      }
+    },
+    {
+      "id": "PATH01",
+      "check": "All 12 code path constants resolve to the expected in-repo location and exist.",
+      "passed": true,
+      "observed": {
+        "path_constants": [
+          {
+            "name": "saqra.data.REPO_ROOT",
+            "actual": "C:\\Academic\\dsci_SAQRA",
+            "expected": "C:\\Academic\\dsci_SAQRA",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.data.DEFAULT_CONFIG_PATH",
+            "actual": "C:\\Academic\\dsci_SAQRA\\configs\\study.json",
+            "expected": "C:\\Academic\\dsci_SAQRA\\configs\\study.json",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.data.panel_path()",
+            "actual": "C:\\Academic\\dsci_SAQRA\\data\\processed\\pm25_panel.csv",
+            "expected": "C:\\Academic\\dsci_SAQRA\\data\\processed\\pm25_panel.csv",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.descriptive.TABLES_DIR",
+            "actual": "C:\\Academic\\dsci_SAQRA\\results\\tables",
+            "expected": "C:\\Academic\\dsci_SAQRA\\results\\tables",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.plotting.FIGURES_DIR",
+            "actual": "C:\\Academic\\dsci_SAQRA\\results\\figures",
+            "expected": "C:\\Academic\\dsci_SAQRA\\results\\figures",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.forecast_data.FORECAST_DATASET_PATH",
+            "actual": "C:\\Academic\\dsci_SAQRA\\data\\processed\\forecast_dataset.csv",
+            "expected": "C:\\Academic\\dsci_SAQRA\\data\\processed\\forecast_dataset.csv",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.forecast_data.METADATA_PATH",
+            "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_dataset_metadata.json",
+            "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_dataset_metadata.json",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.forecast_data.LEAKAGE_REPORT_PATH",
+            "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\p3_leakage_report.json",
+            "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\p3_leakage_report.json",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.forecast_data.MANIFEST_CSV_PATH",
+            "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.csv",
+            "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.csv",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.forecast_data.MANIFEST_JSON_PATH",
+            "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.json",
+            "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.json",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.experiment_log.RUNS_DIR",
+            "actual": "C:\\Academic\\dsci_SAQRA\\experiments\\runs",
+            "expected": "C:\\Academic\\dsci_SAQRA\\experiments\\runs",
+            "ok": true,
+            "exists": true
+          },
+          {
+            "name": "saqra.experiment_log.REGISTRY_PATH",
+            "actual": "C:\\Academic\\dsci_SAQRA\\experiments\\registry.csv",
+            "expected": "C:\\Academic\\dsci_SAQRA\\experiments\\registry.csv",
+            "ok": true,
+            "exists": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "PATH02",
+      "check": "All required Phase 1-6 and delivery/audit directories exist.",
+      "passed": true,
+      "observed": {
+        "required": [
+          "configs",
+          "data/processed",
+          "docs/00_protocol",
+          "docs/01_tracking",
+          "docs/03_reviews",
+          "docs/04_results",
+          "docs/05_data",
+          "docs/06_environment",
+          "docs/07_delivery",
+          "experiments/runs",
+          "results/tables",
+          "results/figures",
+          "results/rq3/tables",
+          "results/rq3/figures",
+          "results/predictions",
+          "scripts",
+          "src/saqra",
+          "tests"
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "PATH03",
+      "check": "The recorded CJK fonts exist and Pillow can load the regular/bold plotting font.",
+      "passed": true,
+      "observed": {
+        "font_files": [
+          "C:\\Windows\\Fonts\\msyh.ttc",
+          "C:\\Windows\\Fonts\\msyhbd.ttc"
+        ],
+        "font_error": null
+      }
+    },
+    {
+      "id": "INT01",
+      "check": "Closed P2/G2 computational validation reports 36/36 and G2_PASSED.",
+      "passed": true,
+      "observed": {
+        "check_totals": {
+          "total_checks": 36,
+          "passed": 36,
+          "failed": []
+        },
+        "outcome": "G2_PASSED"
+      }
+    },
+    {
+      "id": "INT02",
+      "check": "Closed P4/G4 validation was validation-only with 21/21 checks; signed lock is author_confirmed; P4 leak recheck 27/27.",
+      "passed": true,
+      "observed": {
+        "p4_check_totals": {
+          "failed": [],
+          "passed": 21,
+          "total_checks": 21
+        },
+        "p4_test_seen": false,
+        "lock_status": "author_confirmed",
+        "p4_leak_passed": 27
+      }
+    },
+    {
+      "id": "INT03",
+      "check": "Closed P5/G5 locked-test result manifest is 27/27, G5_PASSED, and test_seen true.",
+      "passed": true,
+      "observed": {
+        "check_totals": {
+          "total_checks": 27,
+          "passed": 27,
+          "failed": []
+        },
+        "outcome": "G5_PASSED",
+        "test_seen": true
+      }
+    },
+    {
+      "id": "INT04",
+      "check": "One and only one scoring pass/run batch is claimed; execution index and counters remain 1.",
+      "passed": true,
+      "observed": {
+        "execution_index": 1,
+        "scoring_passes": 1,
+        "locked_test_runs_completed": 1,
+        "single_scoring_batch": true
+      }
+    },
+    {
+      "id": "INT05",
+      "check": "P4 and P6 clean-rerun / independent recomputation evidence reports closed gates.",
+      "passed": true,
+      "observed": {
+        "clean_rerun": {
+          "total_checks": 19,
+          "passed": 19,
+          "failed": []
+        },
+        "artifact_recompute": {
+          "total_checks": 26,
+          "passed": 26,
+          "failed": []
+        },
+        "environment_recheck": {
+          "total_checks": 8,
+          "passed": 8,
+          "failed_ids": []
+        }
+      }
+    },
+    {
+      "id": "INT06",
+      "check": "All 17 result tables, 10 figures, and 1 prediction file exist and match their frozen manifest SHA-256 and bytes.",
+      "passed": true,
+      "observed": {
+        "counts": {
+          "table": 17,
+          "figure": 10,
+          "predictions": 1
+        },
+        "bad": [],
+        "unique_paths": 28
+      }
+    },
+    {
+      "id": "INT07",
+      "check": "Experiment registry has 16 unique immutable run directories: 12 validation and 4 locked_test successes (locked_test clean).",
+      "passed": true,
+      "observed": {
+        "rows": 16,
+        "stages": {
+          "validation": 12,
+          "locked_test": 4
+        },
+        "statuses": {
+          "success": 16
+        },
+        "run_directories": 16
+      }
+    },
+    {
+      "id": "INT08",
+      "check": "Signed-lock fingerprints: 21/22 unchanged; only experiments/registry.csv drift is the expected 12->16 authorized-run ledger growth.",
+      "passed": true,
+      "observed": {
+        "checked": 22,
+        "mismatches": [
+          "experiments/registry.csv"
+        ],
+        "registry_now": {
+          "path": "experiments/registry.csv",
+          "sha256": "4c5f70137e93fde80a7409a9ba0bca4292e7036fd62481c64642e95f46be89ba",
+          "bytes": 21008
+        }
+      }
+    },
+    {
+      "id": "INT09",
+      "check": "Protocol 0.3 and its hash/plan hash match the author-approved baseline; state records protocol 0.3.",
+      "passed": true,
+      "observed": {
+        "protocol_version": "0.3",
+        "protocol_sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+        "plan_sha256": "8a124c6cadc548a9841d763be100d8a079f60e7e7d22d8aed778a4f4833c1a0a",
+        "signed_lock_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c"
+      }
+    },
+    {
+      "id": "INT10",
+      "check": "Author-signed test-lock JSON is byte-identical to its confirmation snapshot (sha).",
+      "passed": true,
+      "observed": {
+        "test_lock_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c"
+      }
+    },
+    {
+      "id": "INT11",
+      "check": "Key source inputs and frozen feature/split metadata are present (no rewrite).",
+      "passed": true,
+      "observed": {
+        "records": [
+          {
+            "path": "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx",
+            "sha256": "693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2",
+            "bytes": 327296
+          },
+          {
+            "path": "data/raw/Shanghai_District_Air_Quality_Dataset_2014_2025+(computed).csv",
+            "sha256": "03d0efc39ab453dfd90af2b04f0702ffd08fa82335ebcf16195d307ee5253dbc",
+            "bytes": 211256
+          },
+          {
+            "path": "data/raw/Shanghai_Municipal_Air_Quality_Dataset_2014_2025(computed).csv",
+            "sha256": "d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6",
+            "bytes": 9095
+          },
+          {
+            "path": "data/processed/pm25_panel.csv",
+            "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+            "bytes": 58499
+          },
+          {
+            "path": "data/processed/pm25_panel_source_audit.csv",
+            "sha256": "37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9",
+            "bytes": 67523
+          },
+          {
+            "path": "data/processed/forecast_dataset.csv",
+            "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+            "bytes": 150769
+          },
+          {
+            "path": "docs/05_data/forecast_dataset_metadata.json",
+            "sha256": "58f8253165133d430027595eed5ed7b82b58f6108939922087ad34ca4fbd9062",
+            "bytes": 20354
+          },
+          {
+            "path": "docs/05_data/forecast_split_manifest.json",
+            "sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb",
+            "bytes": 1525
+          },
+          {
+            "path": "docs/05_data/forecast_split_manifest.csv",
+            "sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376",
+            "bytes": 31707
+          }
+        ],
+        "missing": []
+      }
+    },
+    {
+      "id": "INT12",
+      "check": "Claims ledger has 64 fully populated rows (12 columns, unique IDs) and every evidence path exists.",
+      "passed": true,
+      "observed": {
+        "data_rows": 64,
+        "all_fields_nonempty": true,
+        "blank_claim_ids": [],
+        "rq_counts": {
+          "RQ1": 5,
+          "RQ2": 3,
+          "S1": 2,
+          "S2": 2,
+          "SCOPE": 31,
+          "RQ3": 21
+        },
+        "evidence_tokens": 76,
+        "missing_evidence_tokens": [],
+        "claims_file_sha256": "260dfe616f86f5599f469e2c4c61d3754d24174f8c7181a2c0e1c52064dda0e1"
+      }
+    },
+    {
+      "id": "INT13",
+      "check": "State context confirms P7 is entry-ready but not started (current_phase P6; p7_started false).",
+      "passed": true,
+      "observed": {
+        "updated_at": "2026-12-27T21:58:43+08:00",
+        "current_phase": "P6",
+        "P6_status": "done",
+        "P6_gate_status": "passed",
+        "G6_author_signed": true,
+        "G6_confirmed_at": "2026-12-27T21:54:37+08:00",
+        "P7_status": "planned",
+        "P7_gate_status": "pending",
+        "P7_entry_ready": true,
+        "p7_started": false,
+        "P6_scope_note": "Phase6.1与6.2完成；作者2026-12-27T21:54:37+08:00回复confirmed确认G6签字，G6 PASSED/P6 done。研究边界、v0.3协议、signed lock与科学输出未改，未重跑唯一locked_test；P7仍planned/pending、未启动，等待作者明确的Phase7启动指令。"
+      }
+    },
+    {
+      "id": "GIT01",
+      "check": "Git baseline at report generation is the closure commit 014228... on main; admission edits present but uncommitted.",
+      "passed": true,
+      "observed": {
+        "head": "014228e028047ce951d0fd4334945478783e75a5",
+        "branch": "main",
+        "dirty_at_generation": true,
+        "change_count": 8
+      }
+    }
+  ],
+  "check_totals": {
+    "total_checks": 28,
+    "passed": 28,
+    "failed": []
+  },
+  "not_performed": [
+    "Phase 7 analysis/manuscript/README writing",
+    "new modeling/fitting/prediction/rescoring/bootstrap rerun",
+    "change to locked protocol, locks, data, features, parameters, results tables/figures/predictions",
+    "tag creation"
+  ],
+  "next_required_action": "Pause after admission commit. Wait for explicit author Phase 7 start instruction; do not begin Phase 7 before it.",
+  "baseline_manifest": {
+    "path": "docs/07_delivery/p7_baseline_manifest.json",
+    "sha256": "8c97c9455401cb6df29623ceca6670bda8ef1cdcc4b7ad94a52baece4caa50fb",
+    "note": "Filled after the manifest is serialized.",
+    "bytes": 16293
+  }
+}

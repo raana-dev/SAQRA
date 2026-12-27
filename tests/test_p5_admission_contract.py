@@ -158,8 +158,8 @@ class P5AdmissionContractTest(unittest.TestCase):
         self.assertIs(p5["entry_readiness"]["p5_started"], True)
         self.assertEqual(p5["entry_readiness"]["locked_test_runs_completed"], 1)
         self.assertIs(p5["entry_readiness"]["test_seen"], True)
-        self.assertEqual(st["phases"]["P6"]["status"], "in_progress")
-        self.assertEqual(st["phases"]["P6"]["gate_status"], "pending")
+        self.assertEqual(st["phases"]["P6"]["status"], "done")
+        self.assertEqual(st["phases"]["P6"]["gate_status"], "passed")
         self.assertTrue(st["phases"]["P6"]["evidence"])
         for rel in p5["evidence"]:
             self.assertTrue((ROOT / rel).is_file(), rel)
