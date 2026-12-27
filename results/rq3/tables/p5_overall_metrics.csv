@@ -1,0 +1,5 @@
+method_id,method_label_zh,n,n_districts,n_months,mae,rmse,split
+persistence,持续性基线,336,16,21,6.497619047619047,8.486999862534857,Test
+historical_same_month_mean,历史同月均值基线,336,16,21,5.199880952380953,6.222588268711402,Test
+ols,普通线性回归（OLS）,336,16,21,5.2122526170297006,6.136438243929639,Test
+random_forest,随机森林回归,336,16,21,5.45311565925943,7.054692978036293,Test

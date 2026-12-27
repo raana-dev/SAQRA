@@ -1,0 +1,1298 @@
+{
+  "schema_version": "p5-locked-test-results-v1",
+  "artifact_id": "SAQRA-P5-LOCKED-TEST-RESULTS",
+  "phase": "P5",
+  "protocol_version": "0.3",
+  "generated_at": "2026-12-27T19:00:47+08:00",
+  "test_seen": true,
+  "scope": "single authorised locked Test evaluation after author G4 confirmation; no P6 work",
+  "authorization": {
+    "granted_by": "author",
+    "message": "准许进入Phase5，按协议执行",
+    "authorized_at": "2026-12-27T18:46:31+08:00",
+    "scope": "P5 only; P6 requires separate explicit author instruction",
+    "status": "granted"
+  },
+  "design": {
+    "test_window": {
+      "start": "2024-01-01",
+      "end": "2025-09-01",
+      "months": 21,
+      "districts": 16,
+      "rows": 336,
+      "score_once": true
+    },
+    "final_fit": {
+      "start": "2019-01-01",
+      "end": "2023-12-01",
+      "months": 60,
+      "districts": 16,
+      "rows": 960,
+      "source_splits": [
+        "Train",
+        "Val"
+      ],
+      "refit_all_four_methods": true
+    },
+    "feature_count": 31,
+    "methods": [
+      "persistence",
+      "historical_same_month_mean",
+      "ols",
+      "random_forest"
+    ],
+    "selected_random_forest": {
+      "candidate_id": "rf_d16_l1",
+      "n_estimators": 500,
+      "max_depth": 16,
+      "min_samples_leaf": 1,
+      "random_state": 42,
+      "other_parameters": "scikit-learn 1.8.0 defaults",
+      "n_features": 31,
+      "validation_mae": 4.6091348857383565,
+      "validation_rmse": 5.4300295792109115,
+      "validation_selection_rank": 1,
+      "validation_selection_rule": "min Val MAE; tie Val RMSE lower; then min_samples_leaf larger; then max_depth smaller (None deepest)"
+    },
+    "comparison_ids": [
+      "ols_vs_persistence",
+      "ols_vs_historical_same_month_mean",
+      "random_forest_vs_persistence",
+      "random_forest_vs_historical_same_month_mean"
+    ],
+    "all_four_methods_retained": true,
+    "test_scored_once": true,
+    "validation_only_results_not_mixed": true,
+    "conclusion_tiers": {
+      "evidence_supports_improvement": "both point MAE and RMSE lower than baseline AND delta_MAE p025 > 0",
+      "possible_improvement_uncertain": "both point metrics lower but delta_MAE p025 <= 0",
+      "no_improvement_shown": "all other patterns",
+      "conflict": "if one point metric is lower and the other is not, explicitly label metrics_directions_conflict=true",
+      "forbidden_wording": [
+        "证明优于",
+        "显著优于",
+        "statistically significant improvement"
+      ]
+    }
+  },
+  "overall_metrics": [
+    {
+      "method_id": "persistence",
+      "method_label_zh": "持续性基线",
+      "n": 336,
+      "n_districts": 16,
+      "n_months": 21,
+      "mae": 6.4976190476,
+      "rmse": 8.4869998625,
+      "split": "Test"
+    },
+    {
+      "method_id": "historical_same_month_mean",
+      "method_label_zh": "历史同月均值基线",
+      "n": 336,
+      "n_districts": 16,
+      "n_months": 21,
+      "mae": 5.1998809524,
+      "rmse": 6.2225882687,
+      "split": "Test"
+    },
+    {
+      "method_id": "ols",
+      "method_label_zh": "普通线性回归（OLS）",
+      "n": 336,
+      "n_districts": 16,
+      "n_months": 21,
+      "mae": 5.212252617,
+      "rmse": 6.1364382439,
+      "split": "Test"
+    },
+    {
+      "method_id": "random_forest",
+      "method_label_zh": "随机森林回归",
+      "n": 336,
+      "n_districts": 16,
+      "n_months": 21,
+      "mae": 5.4531156593,
+      "rmse": 7.054692978,
+      "split": "Test"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "ols_vs_persistence",
+      "model_id": "ols",
+      "baseline_id": "persistence",
+      "model_label_zh": "普通线性回归（OLS）",
+      "baseline_label_zh": "持续性基线",
+      "candidate_id": "ols",
+      "n": 336,
+      "model_mae": 5.212252617,
+      "baseline_mae": 6.4976190476,
+      "delta_mae": 1.2853664306,
+      "relative_mae_improvement_pct": 19.7821143586,
+      "model_rmse": 6.1364382439,
+      "baseline_rmse": 8.4869998625,
+      "delta_rmse": 2.3505616186,
+      "relative_rmse_improvement_pct": 27.6960251759,
+      "point_mae_lower": true,
+      "point_rmse_lower": true,
+      "metrics_directions_conflict": false
+    },
+    {
+      "comparison_id": "ols_vs_historical_same_month_mean",
+      "model_id": "ols",
+      "baseline_id": "historical_same_month_mean",
+      "model_label_zh": "普通线性回归（OLS）",
+      "baseline_label_zh": "历史同月均值基线",
+      "candidate_id": "ols",
+      "n": 336,
+      "model_mae": 5.212252617,
+      "baseline_mae": 5.1998809524,
+      "delta_mae": -0.0123716646,
+      "relative_mae_improvement_pct": -0.2379220748,
+      "model_rmse": 6.1364382439,
+      "baseline_rmse": 6.2225882687,
+      "delta_rmse": 0.0861500248,
+      "relative_rmse_improvement_pct": 1.3844725227,
+      "point_mae_lower": false,
+      "point_rmse_lower": true,
+      "metrics_directions_conflict": true
+    },
+    {
+      "comparison_id": "random_forest_vs_persistence",
+      "model_id": "random_forest",
+      "baseline_id": "persistence",
+      "model_label_zh": "随机森林回归",
+      "baseline_label_zh": "持续性基线",
+      "candidate_id": "rf_d16_l1",
+      "n": 336,
+      "model_mae": 5.4531156593,
+      "baseline_mae": 6.4976190476,
+      "delta_mae": 1.0445033884,
+      "relative_mae_improvement_pct": 16.075171239,
+      "model_rmse": 7.054692978,
+      "baseline_rmse": 8.4869998625,
+      "delta_rmse": 1.4323068845,
+      "relative_rmse_improvement_pct": 16.8764805903,
+      "point_mae_lower": true,
+      "point_rmse_lower": true,
+      "metrics_directions_conflict": false
+    },
+    {
+      "comparison_id": "random_forest_vs_historical_same_month_mean",
+      "model_id": "random_forest",
+      "baseline_id": "historical_same_month_mean",
+      "model_label_zh": "随机森林回归",
+      "baseline_label_zh": "历史同月均值基线",
+      "candidate_id": "rf_d16_l1",
+      "n": 336,
+      "model_mae": 5.4531156593,
+      "baseline_mae": 5.1998809524,
+      "delta_mae": -0.2532347069,
+      "relative_mae_improvement_pct": -4.8700097021,
+      "model_rmse": 7.054692978,
+      "baseline_rmse": 6.2225882687,
+      "delta_rmse": -0.8321047093,
+      "relative_rmse_improvement_pct": -13.3723247207,
+      "point_mae_lower": false,
+      "point_rmse_lower": false,
+      "metrics_directions_conflict": false
+    }
+  ],
+  "stability_summary": [
+    {
+      "comparison_id": "ols_vs_persistence",
+      "model_id": "ols",
+      "baseline_id": "persistence",
+      "model_label_zh": "普通线性回归（OLS）",
+      "baseline_label_zh": "持续性基线",
+      "candidate_id": "ols",
+      "n": 336,
+      "model_mae": 5.212252617,
+      "baseline_mae": 6.4976190476,
+      "delta_mae": 1.2853664306,
+      "relative_mae_improvement_pct": 19.7821143586,
+      "model_rmse": 6.1364382439,
+      "baseline_rmse": 8.4869998625,
+      "delta_rmse": 2.3505616186,
+      "relative_rmse_improvement_pct": 27.6960251759,
+      "point_mae_lower": true,
+      "point_rmse_lower": true,
+      "metrics_directions_conflict": false,
+      "delta_mae_p025": -0.4858152573,
+      "delta_mae_p975": 3.2588095466,
+      "delta_rmse_p025": -0.3624495404,
+      "delta_rmse_p975": 5.0255493974,
+      "bootstrap_replicates": 5000,
+      "tier_id": "possible_improvement_uncertain",
+      "tier_label_zh": "提示可能改善，但不确定"
+    },
+    {
+      "comparison_id": "ols_vs_historical_same_month_mean",
+      "model_id": "ols",
+      "baseline_id": "historical_same_month_mean",
+      "model_label_zh": "普通线性回归（OLS）",
+      "baseline_label_zh": "历史同月均值基线",
+      "candidate_id": "ols",
+      "n": 336,
+      "model_mae": 5.212252617,
+      "baseline_mae": 5.1998809524,
+      "delta_mae": -0.0123716646,
+      "relative_mae_improvement_pct": -0.2379220748,
+      "model_rmse": 6.1364382439,
+      "baseline_rmse": 6.2225882687,
+      "delta_rmse": 0.0861500248,
+      "relative_rmse_improvement_pct": 1.3844725227,
+      "point_mae_lower": false,
+      "point_rmse_lower": true,
+      "metrics_directions_conflict": true,
+      "delta_mae_p025": -1.518214192,
+      "delta_mae_p975": 1.5263494929,
+      "delta_rmse_p025": -1.6240772744,
+      "delta_rmse_p975": 1.9060849933,
+      "bootstrap_replicates": 5000,
+      "tier_id": "no_improvement_shown",
+      "tier_label_zh": "未显示改善"
+    },
+    {
+      "comparison_id": "random_forest_vs_persistence",
+      "model_id": "random_forest",
+      "baseline_id": "persistence",
+      "model_label_zh": "随机森林回归",
+      "baseline_label_zh": "持续性基线",
+      "candidate_id": "rf_d16_l1",
+      "n": 336,
+      "model_mae": 5.4531156593,
+      "baseline_mae": 6.4976190476,
+      "delta_mae": 1.0445033884,
+      "relative_mae_improvement_pct": 16.075171239,
+      "model_rmse": 7.054692978,
+      "baseline_rmse": 8.4869998625,
+      "delta_rmse": 1.4323068845,
+      "relative_rmse_improvement_pct": 16.8764805903,
+      "point_mae_lower": true,
+      "point_rmse_lower": true,
+      "metrics_directions_conflict": false,
+      "delta_mae_p025": -0.8360529441,
+      "delta_mae_p975": 2.9807063233,
+      "delta_rmse_p025": -1.2012929017,
+      "delta_rmse_p975": 4.2782901132,
+      "bootstrap_replicates": 5000,
+      "tier_id": "possible_improvement_uncertain",
+      "tier_label_zh": "提示可能改善，但不确定"
+    },
+    {
+      "comparison_id": "random_forest_vs_historical_same_month_mean",
+      "model_id": "random_forest",
+      "baseline_id": "historical_same_month_mean",
+      "model_label_zh": "随机森林回归",
+      "baseline_label_zh": "历史同月均值基线",
+      "candidate_id": "rf_d16_l1",
+      "n": 336,
+      "model_mae": 5.4531156593,
+      "baseline_mae": 5.1998809524,
+      "delta_mae": -0.2532347069,
+      "relative_mae_improvement_pct": -4.8700097021,
+      "model_rmse": 7.054692978,
+      "baseline_rmse": 6.2225882687,
+      "delta_rmse": -0.8321047093,
+      "relative_rmse_improvement_pct": -13.3723247207,
+      "point_mae_lower": false,
+      "point_rmse_lower": false,
+      "metrics_directions_conflict": false,
+      "delta_mae_p025": -2.0898180269,
+      "delta_mae_p975": 1.3232801484,
+      "delta_rmse_p025": -2.7313521379,
+      "delta_rmse_p975": 1.1719045167,
+      "bootstrap_replicates": 5000,
+      "tier_id": "no_improvement_shown",
+      "tier_label_zh": "未显示改善"
+    }
+  ],
+  "tier_counts": {
+    "possible_improvement_uncertain": 2,
+    "no_improvement_shown": 2
+  },
+  "verification_mode": "artifact-only post-check recovery after a post-scoring programming error; no refit, rescoring, or resampling",
+  "checks": [
+    {
+      "id": "POST01_PREDICTION_ROWS",
+      "check": "Combined locked-test predictions are 4 x 336 = 1,344 rows",
+      "passed": true,
+      "observed": {
+        "rows": 1344,
+        "columns": [
+          "target_date",
+          "district",
+          "split",
+          "method",
+          "y_true",
+          "y_pred",
+          "residual_true_minus_pred",
+          "abs_error",
+          "squared_error"
+        ]
+      }
+    },
+    {
+      "id": "POST02_METHOD_PREDICTIONS",
+      "check": "Each of the four methods has exactly 336 prediction rows, all Test",
+      "passed": true,
+      "observed": {
+        "persistence": 336,
+        "historical_same_month_mean": 336,
+        "ols": 336,
+        "random_forest": 336
+      }
+    },
+    {
+      "id": "POST03_SAME_TEST_ROWS",
+      "check": "All four methods predict the same ordered Test rows and y_true",
+      "passed": true,
+      "observed": "all four methods share the 336 locked rows in identical order"
+    },
+    {
+      "id": "POST04_ERROR_FIELDS",
+      "check": "Residual/absolute/squared error columns recompute exactly",
+      "passed": true,
+      "observed": "recomputed"
+    },
+    {
+      "id": "POST05_OVERALL_MAE_RMSE",
+      "check": "All four overall MAE and RMSE values recompute from the 336 predictions",
+      "passed": true,
+      "observed": {
+        "persistence": {
+          "mae": 6.497619047619047,
+          "rmse": 8.486999862534857
+        },
+        "historical_same_month_mean": {
+          "mae": 5.199880952380953,
+          "rmse": 6.222588268711402
+        },
+        "ols": {
+          "mae": 5.2122526170297006,
+          "rmse": 6.136438243929639
+        },
+        "random_forest": {
+          "mae": 5.45311565925943,
+          "rmse": 7.054692978036293
+        }
+      }
+    },
+    {
+      "id": "POST06_COMPARISON_FORMULAS",
+      "check": "All four comparisons satisfy delta=baseline-model and relative=(baseline-model)/baseline*100",
+      "passed": true,
+      "observed": [
+        {
+          "comparison_id": "ols_vs_persistence",
+          "delta_mae": 1.2853664305893462,
+          "delta_rmse": 2.3505616186052176,
+          "relative_mae_improvement_pct": 19.78211435864879,
+          "relative_rmse_improvement_pct": 27.696025175887804
+        },
+        {
+          "comparison_id": "ols_vs_historical_same_month_mean",
+          "delta_mae": -0.0123716646487475,
+          "delta_rmse": 0.0861500247817623,
+          "relative_mae_improvement_pct": -0.2379220747944756,
+          "relative_rmse_improvement_pct": 1.384472522711239
+        },
+        {
+          "comparison_id": "random_forest_vs_persistence",
+          "delta_mae": 1.044503388359617,
+          "delta_rmse": 1.4323068844985638,
+          "relative_mae_improvement_pct": 16.075171238953434,
+          "relative_rmse_improvement_pct": 16.876480590289173
+        },
+        {
+          "comparison_id": "random_forest_vs_historical_same_month_mean",
+          "delta_mae": -0.2532347068784766,
+          "delta_rmse": -0.8321047093248914,
+          "relative_mae_improvement_pct": -4.870009702097583,
+          "relative_rmse_improvement_pct": -13.37232472070994
+        }
+      ]
+    },
+    {
+      "id": "POST07_DISTRICT_GROUPS",
+      "check": "By-district table has all 16 districts x 4 methods; each group has n=21 (all 21 Test months per district)",
+      "passed": true,
+      "observed": {
+        "rows": 64,
+        "districts": 16,
+        "n_rows_values": [
+          21
+        ]
+      }
+    },
+    {
+      "id": "POST08_MONTH_GROUPS",
+      "check": "By-natural-month table has all 12 months x 4 methods; n=32 for Jan-Sep and n=16 for Oct-Dec",
+      "passed": true,
+      "observed": {
+        "rows": 48,
+        "n_rows_values": [
+          16,
+          32
+        ]
+      }
+    },
+    {
+      "id": "POST09_MONTH_GROUPS_NMONTHS",
+      "check": "By-month n_months reflects available distinct months (Jan-Sep have 2 years, Oct-Dec have 1)",
+      "passed": true,
+      "observed": {
+        "1": [
+          2
+        ],
+        "2": [
+          2
+        ],
+        "3": [
+          2
+        ],
+        "4": [
+          2
+        ],
+        "5": [
+          2
+        ],
+        "6": [
+          2
+        ],
+        "7": [
+          2
+        ],
+        "8": [
+          2
+        ],
+        "9": [
+          2
+        ],
+        "10": [
+          1
+        ],
+        "11": [
+          1
+        ],
+        "12": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "POST10_BOOTSTRAP_SHAPE",
+      "check": "Circular block index matrix is 5000 x 21 with valid indices 0..20",
+      "passed": true,
+      "observed": {
+        "shape": [
+          5000,
+          21
+        ],
+        "min": 0,
+        "max": 20
+      }
+    },
+    {
+      "id": "POST11_BOOTSTRAP_BLOCK_STRUCTURE",
+      "check": "Every one of the 7 drawn blocks is a circular consecutive 3-month block; blocks concatenate in draw order",
+      "passed": true,
+      "observed": "verified all 5000 x 21 assignments"
+    },
+    {
+      "id": "POST12_BOOTSTRAP_REPRODUCIBLE",
+      "check": "Bootstrap month indices reproduce exactly from seed 42 and the preregistered vectorized PCG64 call",
+      "passed": true,
+      "observed": "seed=42; same array"
+    },
+    {
+      "id": "POST13_BOOTSTRAP_METHOD_REPLICATES",
+      "check": "Bootstrap method records contain 4 methods x 5000 replicates with n=336",
+      "passed": true,
+      "observed": {
+        "rows": 20000,
+        "per_method": {
+          "historical_same_month_mean": 5000,
+          "ols": 5000,
+          "persistence": 5000,
+          "random_forest": 5000
+        }
+      }
+    },
+    {
+      "id": "POST14_BOOTSTRAP_COMPARISON_REPLICATES",
+      "check": "Bootstrap comparison records contain all four ids x 5000 replicates with finite deltas",
+      "passed": true,
+      "observed": {
+        "rows": 20000,
+        "per_comparison": {
+          "ols_vs_historical_same_month_mean": 5000,
+          "ols_vs_persistence": 5000,
+          "random_forest_vs_historical_same_month_mean": 5000,
+          "random_forest_vs_persistence": 5000
+        }
+      }
+    },
+    {
+      "id": "POST15_STABILITY_PERCENTILES",
+      "check": "All 16 stored stability endpoints equal numpy.quantile linear 2.5/97.5 percentiles of replicate deltas",
+      "passed": true,
+      "observed": "all 4 comparisons x 2 metrics x 2 endpoints"
+    },
+    {
+      "id": "POST16_TIER_RULES",
+      "check": "All four tier assignments match the frozen Section 5.3 rule exactly",
+      "passed": true,
+      "observed": [
+        {
+          "comparison_id": "ols_vs_persistence",
+          "delta_mae": 1.2853664305893462,
+          "delta_rmse": 2.3505616186052176,
+          "delta_mae_p025": -0.4858152572676924,
+          "tier_id": "possible_improvement_uncertain",
+          "tier_label_zh": "提示可能改善，但不确定"
+        },
+        {
+          "comparison_id": "ols_vs_historical_same_month_mean",
+          "delta_mae": -0.0123716646487475,
+          "delta_rmse": 0.0861500247817623,
+          "delta_mae_p025": -1.518214192012634,
+          "tier_id": "no_improvement_shown",
+          "tier_label_zh": "未显示改善"
+        },
+        {
+          "comparison_id": "random_forest_vs_persistence",
+          "delta_mae": 1.044503388359617,
+          "delta_rmse": 1.4323068844985638,
+          "delta_mae_p025": -0.8360529440590199,
+          "tier_id": "possible_improvement_uncertain",
+          "tier_label_zh": "提示可能改善，但不确定"
+        },
+        {
+          "comparison_id": "random_forest_vs_historical_same_month_mean",
+          "delta_mae": -0.2532347068784766,
+          "delta_rmse": -0.8321047093248914,
+          "delta_mae_p025": -2.0898180269004105,
+          "tier_id": "no_improvement_shown",
+          "tier_label_zh": "未显示改善"
+        }
+      ]
+    },
+    {
+      "id": "POST17_ALL_METHODS_RETAINED",
+      "check": "All four preregistered methods are retained; none dropped or added",
+      "passed": true,
+      "observed": {
+        "methods": [
+          "persistence",
+          "historical_same_month_mean",
+          "ols",
+          "random_forest"
+        ]
+      }
+    },
+    {
+      "id": "POST18_TEST_ROWS_COMPLETE",
+      "check": "No district/month was dropped or duplicated: the Test panel is complete and all 336 rows are equal-weight",
+      "passed": true,
+      "observed": {
+        "n": 336,
+        "districts": 16,
+        "months": 21
+      }
+    },
+    {
+      "id": "POST19_RUN_COUNT_BATCH",
+      "check": "Registry has exactly 16 rows: the 12 prior validation runs plus exactly four locked_test successes from this one batch",
+      "passed": true,
+      "observed": {
+        "rows": 16,
+        "stage_counts": {
+          "validation": 12,
+          "locked_test": 4
+        },
+        "status_counts": {
+          "success": 16
+        }
+      }
+    },
+    {
+      "id": "POST20_SINGLE_LAUNCH_BATCH",
+      "check": "The four locked_test rows all carry the same batch_id and one clean launch commit snapshot",
+      "passed": true,
+      "observed": {
+        "batch_ids": [
+          "P5-LOCKED-TEST-BATCH-01"
+        ],
+        "dirty": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "commits": [
+          "203c940072133320e6a4672757c544a6db49ca54"
+        ]
+      }
+    },
+    {
+      "id": "POST21_RUN_METHODS",
+      "check": "The four locked_test rows cover all four distinct methods, each as a successful prediction run",
+      "passed": true,
+      "observed": {
+        "models": [
+          "persistence",
+          "historical_same_month_mean",
+          "ols",
+          "random_forest"
+        ]
+      }
+    },
+    {
+      "id": "POST22_RUN_PREDICTIONS",
+      "check": "Each locked_test run has a 336-row predictions.csv matching the combined method subset",
+      "passed": true,
+      "observed": {
+        "persistence": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence/predictions.csv",
+        "historical_same_month_mean": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean/predictions.csv",
+        "ols": "experiments/runs/p5test-20261227T185743-01-locked-test-ols/predictions.csv",
+        "random_forest": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest/predictions.csv"
+      }
+    },
+    {
+      "id": "POST23_FROZEN_FINGERPRINTS",
+      "check": "After scoring, 21 of 22 original lock-fingerprinted files are byte-identical; only experiments/registry.csv changes by design (12 -> 16 rows)",
+      "passed": true,
+      "observed": {
+        "matched": 21,
+        "changed": [
+          "experiments/registry.csv"
+        ]
+      }
+    },
+    {
+      "id": "POST24_SIGNED_LOCK_UNCHANGED",
+      "check": "The signed lock remains byte-identical with its historic false/0 snapshot counters; live counters are in a separate execution record",
+      "passed": true,
+      "observed": {
+        "signed_lock_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+        "live_execution_record": "docs/04_results/p5_locked_test_execution.json"
+      }
+    },
+    {
+      "id": "POST25_TABLES_8",
+      "check": "All eight P5 tables are present with their preregistered row counts",
+      "passed": true,
+      "observed": {
+        "overall_metrics": 4,
+        "comparisons": 4,
+        "metrics_by_district": 64,
+        "metrics_by_natural_month": 48,
+        "stability_summary": 4,
+        "stability_method_replicates": 20000,
+        "stability_comparison_replicates": 20000,
+        "stability_block_starts": 5000
+      }
+    },
+    {
+      "id": "POST26_FIGURES_4",
+      "check": "All four P5 PNG figures exist and are 1800 x 1300",
+      "passed": true,
+      "observed": {
+        "overall_error": [
+          1800,
+          1300
+        ],
+        "stability_ranges": [
+          1800,
+          1300
+        ],
+        "district_errors": [
+          1800,
+          1300
+        ],
+        "month_errors": [
+          1800,
+          1300
+        ]
+      }
+    },
+    {
+      "id": "POST27_EXECUTION_FILE",
+      "check": "Live execution record states one allowed, one completed locked_test, test_seen=true and the single batch",
+      "passed": true,
+      "observed": {
+        "execution_index": 1,
+        "completed": 1
+      }
+    }
+  ],
+  "check_totals": {
+    "total_checks": 27,
+    "passed": 27,
+    "failed": []
+  },
+  "check_scope_note": "27 recovered artifact-only postchecks. The 18 live-run preflight checks were not persisted as individual objects and are not counted here.",
+  "gate_assessment": {
+    "gate": "G5",
+    "outcome": "G5_PASSED",
+    "conditions": {
+      "single_valid_locked_test": true,
+      "all_numbers_traceable_to_predictions": true,
+      "conclusion_tiers_correct": true,
+      "no_undisclosed_data_model_or_scope_change": true
+    },
+    "all_conditions_passed": true,
+    "blocked": false,
+    "note": "G5 is an agent-adjudicated evidence gate, not an author sign-off gate; G7 remains an author checkpoint."
+  },
+  "leakage_recheck": {
+    "source": "fresh P5 validate_dataset call",
+    "total_checks": 27,
+    "passed": 27,
+    "failed": [],
+    "outcome": "G3_PASSED",
+    "file": {
+      "path": "docs/04_results/p5_leakage_recheck.json",
+      "sha256": "9301cd30018ef38722490d7ea8864b58f7e4c52ed22d1f55538dbaff060986e5",
+      "bytes": 23230
+    }
+  },
+  "outputs": {
+    "predictions": {
+      "path": "results/predictions/locked_test_predictions.csv",
+      "sha256": "739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef",
+      "bytes": 133364,
+      "rows": 1344
+    },
+    "tables": [
+      {
+        "key": "overall_metrics",
+        "path": "results/rq3/tables/p5_overall_metrics.csv",
+        "sha256": "ab1840ae737dc0650d27e23fc8c46d1a172907249cc82f409f741c00b4237e36",
+        "bytes": 413,
+        "rows": 4,
+        "columns": [
+          "method_id",
+          "method_label_zh",
+          "n",
+          "n_districts",
+          "n_months",
+          "mae",
+          "rmse",
+          "split"
+        ]
+      },
+      {
+        "key": "comparisons",
+        "path": "results/rq3/tables/p5_comparisons.csv",
+        "sha256": "6f0abf44ad720aa6759c2fd83edc2e4f9927e4db1d33792b6201f4b06e111717",
+        "bytes": 1395,
+        "rows": 4,
+        "columns": [
+          "comparison_id",
+          "model_id",
+          "baseline_id",
+          "model_label_zh",
+          "baseline_label_zh",
+          "candidate_id",
+          "n",
+          "model_mae",
+          "baseline_mae",
+          "delta_mae",
+          "relative_mae_improvement_pct",
+          "model_rmse",
+          "baseline_rmse",
+          "delta_rmse",
+          "relative_rmse_improvement_pct",
+          "point_mae_lower",
+          "point_rmse_lower",
+          "metrics_directions_conflict"
+        ]
+      },
+      {
+        "key": "metrics_by_district",
+        "path": "results/rq3/tables/p5_metrics_by_district.csv",
+        "sha256": "e5691c3700170a7bd1023893886e0c11e71a516b6896606b01042ab28299380c",
+        "bytes": 6161,
+        "rows": 64,
+        "columns": [
+          "group_type",
+          "district",
+          "method_id",
+          "method_label_zh",
+          "n_rows",
+          "n_months",
+          "mae",
+          "rmse"
+        ]
+      },
+      {
+        "key": "metrics_by_natural_month",
+        "path": "results/rq3/tables/p5_metrics_by_natural_month.csv",
+        "sha256": "28dfaa1905a764078f34d5f41c1cc6fe0260e85349c38554460bb74cdb58856e",
+        "bytes": 4369,
+        "rows": 48,
+        "columns": [
+          "group_type",
+          "natural_month",
+          "method_id",
+          "method_label_zh",
+          "n_rows",
+          "n_months",
+          "mae",
+          "rmse"
+        ]
+      },
+      {
+        "key": "stability_summary",
+        "path": "results/rq3/tables/p5_stability_summary.csv",
+        "sha256": "ba952acba57e04c2313e1f3987899715ac045a1733dd6b9124ddbd681b6757a6",
+        "bytes": 2031,
+        "rows": 4,
+        "columns": [
+          "comparison_id",
+          "model_id",
+          "baseline_id",
+          "model_label_zh",
+          "baseline_label_zh",
+          "candidate_id",
+          "n",
+          "model_mae",
+          "baseline_mae",
+          "delta_mae",
+          "relative_mae_improvement_pct",
+          "model_rmse",
+          "baseline_rmse",
+          "delta_rmse",
+          "relative_rmse_improvement_pct",
+          "point_mae_lower",
+          "point_rmse_lower",
+          "metrics_directions_conflict",
+          "delta_mae_p025",
+          "delta_mae_p975",
+          "delta_rmse_p025",
+          "delta_rmse_p975",
+          "bootstrap_replicates",
+          "tier_id",
+          "tier_label_zh"
+        ]
+      },
+      {
+        "key": "stability_method_replicates",
+        "path": "results/rq3/tables/p5_stability_method_replicates.csv",
+        "sha256": "4042f9461cb07011f03c02cd035e90d7d24b6b975592a79b228fdadb0706c400",
+        "bytes": 1178949,
+        "rows": 20000,
+        "columns": [
+          "replicate",
+          "method_id",
+          "n",
+          "mae",
+          "rmse"
+        ]
+      },
+      {
+        "key": "stability_comparison_replicates",
+        "path": "results/rq3/tables/p5_stability_comparison_replicates.csv",
+        "sha256": "a4f5b69b3e599d5b2e7e6d4ed7074e2ab2fe6b895220d2232357372a865e6beb",
+        "bytes": 2069246,
+        "rows": 20000,
+        "columns": [
+          "replicate",
+          "comparison_id",
+          "model_id",
+          "baseline_id",
+          "delta_mae",
+          "delta_rmse"
+        ]
+      },
+      {
+        "key": "stability_block_starts",
+        "path": "results/rq3/tables/p5_stability_block_starts.csv",
+        "sha256": "611eacbad13431e509cd15f92e33c84a1dbfa716344d9d19a27e73a15cc8b1de",
+        "bytes": 392561,
+        "rows": 5000,
+        "columns": [
+          "replicate",
+          "block_1_start_index_zero_based",
+          "block_1_start_month",
+          "block_2_start_index_zero_based",
+          "block_2_start_month",
+          "block_3_start_index_zero_based",
+          "block_3_start_month",
+          "block_4_start_index_zero_based",
+          "block_4_start_month",
+          "block_5_start_index_zero_based",
+          "block_5_start_month",
+          "block_6_start_index_zero_based",
+          "block_6_start_month",
+          "block_7_start_index_zero_based",
+          "block_7_start_month"
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "key": "overall_error",
+        "path": "results/rq3/figures/p5_overall_error.png",
+        "sha256": "50e0a0e47deaae3397b6fba19f503cdf3e7b06320ab6ee7fc360b463adae078e",
+        "bytes": 163721,
+        "width": 1800,
+        "height": 1300,
+        "format": "PNG"
+      },
+      {
+        "key": "stability_ranges",
+        "path": "results/rq3/figures/p5_stability_ranges.png",
+        "sha256": "1baa4af8b318f0c5195ed7787463324f2dd85199a2958f9ffe8bbd298d6874a8",
+        "bytes": 182033,
+        "width": 1800,
+        "height": 1300,
+        "format": "PNG"
+      },
+      {
+        "key": "district_errors",
+        "path": "results/rq3/figures/p5_district_errors.png",
+        "sha256": "58bf1e57220ae8c49ffc9eaf80c48b47317f58c50e6c3084f92c90f7869d1cb1",
+        "bytes": 272125,
+        "width": 1800,
+        "height": 1300,
+        "format": "PNG"
+      },
+      {
+        "key": "month_errors",
+        "path": "results/rq3/figures/p5_month_errors.png",
+        "sha256": "7ec5d64dd75b3127b2de8bc4cd04aa273dadbb05cca83fbbd0211ebfe811171e",
+        "bytes": 188384,
+        "width": 1800,
+        "height": 1300,
+        "format": "PNG"
+      }
+    ],
+    "leakage_recheck": {
+      "path": "docs/04_results/p5_leakage_recheck.json",
+      "sha256": "9301cd30018ef38722490d7ea8864b58f7e4c52ed22d1f55538dbaff060986e5",
+      "bytes": 23230
+    },
+    "execution_record": {
+      "path": "docs/04_results/p5_locked_test_execution.json",
+      "sha256": "bb00243d390775df72eec98a6cfff76deed8106892925bddf1b8a9e0107abfb9",
+      "bytes": 6481
+    },
+    "attempt_record": {
+      "path": "experiments/p5_locked_test_attempt.json",
+      "sha256": "f1bba88bfb4e2ef77986529c23985462f7cacd09a2a0741e8af1af3dff28f6bd",
+      "bytes": 1042
+    },
+    "postcheck_recovery_record": {
+      "path": "docs/04_results/p5_postcheck_recovery.json",
+      "sha256": "de8288dd59b4482e8b8e0d808e11da585b595fe962c58d4fde91ae904aa3db3f",
+      "bytes": 4468
+    }
+  },
+  "post_recovery_fingerprint_audit": [
+    {
+      "path": "docs/00_protocol/research_protocol.md",
+      "expected_sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+      "actual_sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+      "expected_bytes": 33258,
+      "actual_bytes": 33258,
+      "match": true
+    },
+    {
+      "path": "configs/study.json",
+      "expected_sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da",
+      "actual_sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da",
+      "expected_bytes": 9028,
+      "actual_bytes": 9028,
+      "match": true
+    },
+    {
+      "path": "configs/p4_validation.json",
+      "expected_sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+      "actual_sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+      "expected_bytes": 6253,
+      "actual_bytes": 6253,
+      "match": true
+    },
+    {
+      "path": "data/processed/forecast_dataset.csv",
+      "expected_sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+      "actual_sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+      "expected_bytes": 150769,
+      "actual_bytes": 150769,
+      "match": true
+    },
+    {
+      "path": "data/processed/pm25_panel.csv",
+      "expected_sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+      "actual_sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+      "expected_bytes": 58499,
+      "actual_bytes": 58499,
+      "match": true
+    },
+    {
+      "path": "docs/05_data/forecast_dataset_metadata.json",
+      "expected_sha256": "58f8253165133d430027595eed5ed7b82b58f6108939922087ad34ca4fbd9062",
+      "actual_sha256": "58f8253165133d430027595eed5ed7b82b58f6108939922087ad34ca4fbd9062",
+      "expected_bytes": 20354,
+      "actual_bytes": 20354,
+      "match": true
+    },
+    {
+      "path": "docs/05_data/forecast_split_manifest.json",
+      "expected_sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb",
+      "actual_sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb",
+      "expected_bytes": 1525,
+      "actual_bytes": 1525,
+      "match": true
+    },
+    {
+      "path": "docs/05_data/forecast_split_manifest.csv",
+      "expected_sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376",
+      "actual_sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376",
+      "expected_bytes": 31707,
+      "actual_bytes": 31707,
+      "match": true
+    },
+    {
+      "path": "docs/04_results/p4_validation.json",
+      "expected_sha256": "b82e0b120b7b22ea55437df17adab69fa5539e3c1d1a7518a2abfc78a8d76687",
+      "actual_sha256": "b82e0b120b7b22ea55437df17adab69fa5539e3c1d1a7518a2abfc78a8d76687",
+      "expected_bytes": 30796,
+      "actual_bytes": 30796,
+      "match": true
+    },
+    {
+      "path": "docs/04_results/p4_leakage_recheck.json",
+      "expected_sha256": "656cea3cb84c7e37f7111675565d2d31a84d1e6b5fa9310d0d0a4fd1ea2834d0",
+      "actual_sha256": "656cea3cb84c7e37f7111675565d2d31a84d1e6b5fa9310d0d0a4fd1ea2834d0",
+      "expected_bytes": 22207,
+      "actual_bytes": 22207,
+      "match": true
+    },
+    {
+      "path": "docs/04_results/p4_rf_grid.csv",
+      "expected_sha256": "fa3afe060717f215c3193ee697e80ace2acd44ea44009b8073d9054cc25b1c10",
+      "actual_sha256": "fa3afe060717f215c3193ee697e80ace2acd44ea44009b8073d9054cc25b1c10",
+      "expected_bytes": 1116,
+      "actual_bytes": 1116,
+      "match": true
+    },
+    {
+      "path": "docs/04_results/p4_method_validation.csv",
+      "expected_sha256": "88bcd1818093a5b01a764b86b976d742d96b79e10297be92611f4a968a963637",
+      "actual_sha256": "88bcd1818093a5b01a764b86b976d742d96b79e10297be92611f4a968a963637",
+      "expected_bytes": 446,
+      "actual_bytes": 446,
+      "match": true
+    },
+    {
+      "path": "docs/04_results/p4_validation_comparisons.csv",
+      "expected_sha256": "b6b9253ecbc66f76c7b73cade151eb65814ea6c6c06e402aa7b7f4aa4bf60861",
+      "actual_sha256": "b6b9253ecbc66f76c7b73cade151eb65814ea6c6c06e402aa7b7f4aa4bf60861",
+      "expected_bytes": 1270,
+      "actual_bytes": 1270,
+      "match": true
+    },
+    {
+      "path": "docs/04_results/p4_validation_report.md",
+      "expected_sha256": "fef45c9e3852306da8597f0145ebaa5add6fc1474badd58717bf2d902df2a1f1",
+      "actual_sha256": "fef45c9e3852306da8597f0145ebaa5add6fc1474badd58717bf2d902df2a1f1",
+      "expected_bytes": 3220,
+      "actual_bytes": 3220,
+      "match": true
+    },
+    {
+      "path": "experiments/registry.csv",
+      "expected_sha256": "0a8827b04eb7b93a6c2f083bde41ed5bf9999771eecb15cb9330eea015e94d6b",
+      "actual_sha256": "4c5f70137e93fde80a7409a9ba0bca4292e7036fd62481c64642e95f46be89ba",
+      "expected_bytes": 14863,
+      "actual_bytes": 21008,
+      "match": false
+    },
+    {
+      "path": "src/saqra/modeling.py",
+      "expected_sha256": "aa237364604ae1677a9525fdae7ce941e0a3892aa36a932ce674f56172861955",
+      "actual_sha256": "aa237364604ae1677a9525fdae7ce941e0a3892aa36a932ce674f56172861955",
+      "expected_bytes": 10994,
+      "actual_bytes": 10994,
+      "match": true
+    },
+    {
+      "path": "src/saqra/experiment_log.py",
+      "expected_sha256": "f7ac0fbc8e640738c01d05dc1401e27b3ae2364947a38e48f4329c1fcd8a0e34",
+      "actual_sha256": "f7ac0fbc8e640738c01d05dc1401e27b3ae2364947a38e48f4329c1fcd8a0e34",
+      "expected_bytes": 14028,
+      "actual_bytes": 14028,
+      "match": true
+    },
+    {
+      "path": "src/saqra/forecast_data.py",
+      "expected_sha256": "d0affa78404d0d846201b6c378694e462a027dbb1a91f40534f9c2c0c19e48fd",
+      "actual_sha256": "d0affa78404d0d846201b6c378694e462a027dbb1a91f40534f9c2c0c19e48fd",
+      "expected_bytes": 31802,
+      "actual_bytes": 31802,
+      "match": true
+    },
+    {
+      "path": "src/saqra/data.py",
+      "expected_sha256": "cde12c5166a75f6a5ebb1aad973393ee9074656476b1cffbf212479d73d3aa49",
+      "actual_sha256": "cde12c5166a75f6a5ebb1aad973393ee9074656476b1cffbf212479d73d3aa49",
+      "expected_bytes": 5056,
+      "actual_bytes": 5056,
+      "match": true
+    },
+    {
+      "path": "src/saqra/descriptive.py",
+      "expected_sha256": "1f644eb7e8007e1eed902ab9a000599746d3aaea7e4b4824212dbe46143decc5",
+      "actual_sha256": "1f644eb7e8007e1eed902ab9a000599746d3aaea7e4b4824212dbe46143decc5",
+      "expected_bytes": 17092,
+      "actual_bytes": 17092,
+      "match": true
+    },
+    {
+      "path": "scripts/p04_validate_models.py",
+      "expected_sha256": "2b87764b49c8f8502366ab868f60122f9aae2aa46d6f00f26e6700cf2b359665",
+      "actual_sha256": "2b87764b49c8f8502366ab868f60122f9aae2aa46d6f00f26e6700cf2b359665",
+      "expected_bytes": 33181,
+      "actual_bytes": 33181,
+      "match": true
+    },
+    {
+      "path": "requirements.txt",
+      "expected_sha256": "b9f43d80d03891e4c71978e47fd6e69e79db9a8423764e5620fcc1024f2fa619",
+      "actual_sha256": "b9f43d80d03891e4c71978e47fd6e69e79db9a8423764e5620fcc1024f2fa619",
+      "expected_bytes": 256,
+      "actual_bytes": 256,
+      "match": true
+    }
+  ],
+  "post_run_fingerprint_changes": [
+    {
+      "path": "experiments/registry.csv",
+      "expected_sha256": "0a8827b04eb7b93a6c2f083bde41ed5bf9999771eecb15cb9330eea015e94d6b",
+      "actual_sha256": "4c5f70137e93fde80a7409a9ba0bca4292e7036fd62481c64642e95f46be89ba",
+      "expected_bytes": 14863,
+      "actual_bytes": 21008,
+      "match": false
+    }
+  ],
+  "independent_run_records": [
+    {
+      "method_id": "persistence",
+      "run_id": "p5test-20261227T185742-01-locked-test-persistence",
+      "run_dir": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence",
+      "run_json": {
+        "path": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence/run.json",
+        "sha256": "9d8c6e7040ef8d3321453ea39bac31ddf1f587b44af65805718e99235abf4a83",
+        "bytes": 4700
+      },
+      "predictions": {
+        "path": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence/predictions.csv",
+        "sha256": "62c93a7401ea010b8339b5e718f777fa50e58cac8e01314e222aed8e61600bad",
+        "bytes": 23508
+      },
+      "metrics_json": {
+        "path": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence/metrics.json",
+        "sha256": "32ec630108be18d0348e45bb0daa3c72ce15cec382b77ca7be512457901c3ebb",
+        "bytes": 357
+      }
+    },
+    {
+      "method_id": "historical_same_month_mean",
+      "run_id": "p5test-20261227T185743-01-locked-test-historical-same-month-mean",
+      "run_dir": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean",
+      "run_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean/run.json",
+        "sha256": "1b40eacae9a9205fbafe9dea7f16d21cfed127983ecd459dc351a2dc13bfd75f",
+        "bytes": 4858
+      },
+      "predictions": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean/predictions.csv",
+        "sha256": "314a40b1b72ea849ca5505574e6a3dcb0d610ab40d6274ceef0a2f0780261ce2",
+        "bytes": 36058
+      },
+      "metrics_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean/metrics.json",
+        "sha256": "a76bd073ce91978ae08a1fd36044289c97ea37a36a74d567650c3317ae395ece",
+        "bytes": 381
+      }
+    },
+    {
+      "method_id": "ols",
+      "run_id": "p5test-20261227T185743-01-locked-test-ols",
+      "run_dir": "experiments/runs/p5test-20261227T185743-01-locked-test-ols",
+      "run_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-ols/run.json",
+        "sha256": "e00201403c8cda7d9a19688add18721d9d7191c2e997943149a81deba16cfb8b",
+        "bytes": 4740
+      },
+      "predictions": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-ols/predictions.csv",
+        "sha256": "2dd8591cce7ffb2ccffdbf814561b9784ec43421b77bfda967475c7d18c30667",
+        "bytes": 36156
+      },
+      "metrics_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-ols/metrics.json",
+        "sha256": "5f3e81fde5f709071238b9dcba1b8847095fc91d75e34dff034ce41d293f7088",
+        "bytes": 362
+      }
+    },
+    {
+      "method_id": "random_forest",
+      "run_id": "p5test-20261227T185743-01-locked-test-random-forest",
+      "run_dir": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest",
+      "run_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest/run.json",
+        "sha256": "0e9eb1776ed1010f729c852955557d49ea54bf80c5d5982e9e26fec6d13c28c0",
+        "bytes": 4939
+      },
+      "predictions": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest/predictions.csv",
+        "sha256": "93b671704ac8c3ed57acd323e6477e3a53f34cf993c8e7bc496465337ac138c8",
+        "bytes": 37933
+      },
+      "metrics_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest/metrics.json",
+        "sha256": "f7b66366b4a02b2b8b52ac2d229755da785adc03b212af435dac93fe48b9e38d",
+        "bytes": 361
+      }
+    }
+  ],
+  "signed_lock_policy": "Signed lock immutable: pre-run snapshot test_seen=false/completed=0 retained unchanged. Live execution is recorded in p5_locked_test_execution.json: completed=1, test_seen=true, execution_index=1.",
+  "recovery": {
+    "record": {
+      "path": "docs/04_results/p5_postcheck_recovery.json",
+      "sha256": "de8288dd59b4482e8b8e0d808e11da585b595fe962c58d4fde91ae904aa3db3f",
+      "bytes": 4468
+    },
+    "incident_type": "post-check programming error after completed single scoring pass",
+    "original_command_exit_code": 1,
+    "no_second_scoring_pass": true,
+    "preflight_count_not_persisted": 18,
+    "recovered_postcheck_total": 27,
+    "post_scoring_presentation_repair": {
+      "what": "After inspecting rendered single-pass figures, two layout-only defects were fixed and all four figures were re-rendered from the already stored tables: the Jing'an district label appeared twice, and stability point labels crossed the zero line/markers.",
+      "script": "src/saqra/p5_plots.py",
+      "original_sha256": "a0fb43073d560645e161e04d9ba29ff8941138099c4d67974020c2f5d76ae10d",
+      "post_fix_sha256": "ad68147602a5bf7f5c658ac3b1da41302323fb9041172985a0eef5899f892929",
+      "changes": [
+        "added the correct Jing'an Chinese-name mapping and avoid duplicate district label",
+        "place stability numeric labels beside the point away from zero, with paper-coloured stroke"
+      ],
+      "changed_analysis_logic": false,
+      "tables_or_predictions_changed": false,
+      "rerendered_from_persisted_tables_only": true,
+      "p5_evaluation_sha256_unchanged": "a02d24448732113c7e6276fd390c3e665d440339c84c00ff645622cf03298c5b"
+    }
+  },
+  "notes": [
+    "Validation results from P4 are not Test results and were not re-used as Test scores.",
+    "Stability 95% range is a percentile range of bootstrap deltas, not a formal significance interval.",
+    "The single scoring pass completed before a post-check programming error. This results file was assembled from the persisted single-pass artifacts, without any model fit, prediction, or bootstrap call."
+  ]
+}

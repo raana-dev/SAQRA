@@ -106,6 +106,13 @@ class P5AdmissionContractTest(unittest.TestCase):
         self.assertEqual(p["locked_inputs"]["fingerprint_count"], 22)
         self.assertEqual(p["locked_inputs"]["mismatches"], [])
         for rel, rec in self.lock["file_fingerprints"].items():
+            if rel == "experiments/registry.csv":
+                # The signed lock captured 12 validation rows; the allowed four locked_test rows were added later.
+                self.assertEqual(rec["sha256"], "0a8827b04eb7b93a6c2f083bde41ed5bf9999771eecb15cb9330eea015e94d6b")
+                self.assertEqual(rec["bytes"], 14863)
+                self.assertEqual(_sha(ROOT / rel), "4c5f70137e93fde80a7409a9ba0bca4292e7036fd62481c64642e95f46be89ba")
+                self.assertEqual((ROOT / rel).stat().st_size, 21008)
+                continue
             self.assertEqual(_sha(ROOT / rel), rec["sha256"], rel)
             self.assertEqual((ROOT / rel).stat().st_size, rec["bytes"], rel)
         self.assertEqual(p["locked_inputs"]["test_lock_json"]["sha256"], _sha(LOCK_JSON))
@@ -113,20 +120,23 @@ class P5AdmissionContractTest(unittest.TestCase):
         self.assertEqual(p["git"]["baseline_head"], "0af3f80956e9d6e8a64eab2e072242005aa3d9df")
         self.assertIs(p["git"]["worktree_clean_at_admission_start"], True)
 
-    def test_no_locked_test_run_is_recorded_and_prior_validation_is_intact(self):
+    def test_prior_validation_is_intact_after_locked_test_runs(self):
         with (ROOT / "experiments/registry.csv").open(encoding="utf-8", newline="") as fh:
             rows = list(csv.DictReader(fh))
-        self.assertEqual(len(rows), 12)
-        self.assertTrue(all(r["stage"] == "validation" for r in rows))
+        self.assertEqual(len(rows), 16)
+        val = [r for r in rows if r["stage"] == "validation"]
+        locked = [r for r in rows if r["stage"] == "locked_test"]
+        self.assertEqual(len(val), 12)
+        self.assertEqual(len(locked), 4)
         self.assertTrue(all(r["status"] == "success" for r in rows))
-        self.assertFalse(any(r["stage"] == "locked_test" for r in rows))
-        self.assertEqual(len(list((ROOT / "experiments/runs").iterdir())), 12)
+        self.assertTrue(all(r["phase"] == "P5" for r in locked))
+        self.assertEqual(len(list((ROOT / "experiments/runs").iterdir())), 16)
         self.assertEqual(self.report["check_totals"]["failed"], [])
         self.assertEqual(self.report["state_at_check"]["G4_signoff"], "confirmed")
 
-    def test_state_is_p4_closed_after_g4_author_confirmation_and_p5_planned(self):
+    def test_state_is_p5_complete_after_locked_test_and_p6_planned(self):
         st = self.state
-        self.assertEqual(st["current_phase"], "P4")
+        self.assertEqual(st["current_phase"], "P5")
         self.assertEqual(st["protocol_version"], "0.3")
         self.assertEqual(st["plan_version"], "1.0")
         self.assertEqual(st["phases"]["P4"]["status"], "done")
@@ -140,13 +150,16 @@ class P5AdmissionContractTest(unittest.TestCase):
         self.assertEqual(g4["confirmed_by"], "author")
         self.assertEqual(g4["record"], "docs/01_tracking/gates/G4.md")
         p5 = st["phases"]["P5"]
-        self.assertEqual(p5["status"], "planned")
-        self.assertEqual(p5["gate_status"], "pending")
+        self.assertEqual(p5["status"], "done")
+        self.assertEqual(p5["gate_status"], "passed")
         self.assertIn("docs/06_environment/p5_entry_readiness.json", p5["evidence"])
         self.assertTrue(p5["entry_readiness"]["entry_ready"])
         self.assertEqual(p5["entry_readiness"]["outcome"], "P5_ENTRY_READY")
-        self.assertIs(p5["entry_readiness"]["p5_started"], False)
-        self.assertEqual(p5["entry_readiness"]["awaiting"], "explicit author P5 start instruction")
+        self.assertIs(p5["entry_readiness"]["p5_started"], True)
+        self.assertEqual(p5["entry_readiness"]["locked_test_runs_completed"], 1)
+        self.assertIs(p5["entry_readiness"]["test_seen"], True)
+        self.assertEqual(st["phases"]["P6"]["status"], "planned")
+        self.assertEqual(st["phases"]["P6"]["gate_status"], "pending")
         for rel in p5["evidence"]:
             self.assertTrue((ROOT / rel).is_file(), rel)
 

@@ -46,7 +46,7 @@ COMP_SHORT = {
 DISTRICT_ZH = {
     "Changning": "长宁区", "Chongming": "崇明区", "Fengxian": "奉贤区",
     "Hongkou": "虹口区", "Huangpu": "黄浦区", "Jiading": "嘉定区",
-    "Jingan": "静安区", "Jinshan": "金山区", "Minhang": "闵行区",
+    "Jingan": "静安区", "Jing'an": "静安区", "Jinshan": "金山区", "Minhang": "闵行区",
     "Pudong": "浦东新区", "Putuo": "普陀区", "Qingpu": "青浦区",
     "Songjiang": "松江区", "Xuhui": "徐汇区", "Yangpu": "杨浦区",
     "Baoshan": "宝山区",
@@ -237,7 +237,24 @@ def _stability_figure(st: pd.DataFrame, out_dir: Path) -> Path:
             draw.line((xl, cy - 12, xl, cy + 12), fill=color, width=4)
             draw.line((xh, cy - 12, xh, cy + 12), fill=color, width=4)
             draw.ellipse((xp - 9, cy - 9, xp + 9, cy + 9), fill=color, outline=INK, width=2)
-            draw.text((xp, cy - 18), f"{float(vals[i]):.3f}", font=_font(17, True), fill=color, anchor="mb")
+            label = f"{float(vals[i]):.3f}"
+            label_font = _font(17, True)
+            tw = draw.textlength(label, font=label_font)
+            gap = 15
+            # Place the numeric label on the side away from zero so the solid
+            # reference line and the marker do not cut through the digits.
+            if float(vals[i]) >= 0:
+                if xp + gap + tw <= b - 2:
+                    tx, anchor = xp + gap, "lb"
+                else:
+                    tx, anchor = xp - gap, "rb"
+            else:
+                if xp - gap - tw >= a + 2:
+                    tx, anchor = xp - gap, "rb"
+                else:
+                    tx, anchor = xp + gap, "lb"
+            draw.text((tx, cy - 12), label, font=label_font, fill=color, anchor=anchor,
+                      stroke_width=3, stroke_fill=PAPER)
     draw.text((70, foot - 54), "● 点估计；横线端点为 Δ 的2.5%与97.5%分位。稳定性范围不是显著性检验或正式置信区间。", font=_font(20), fill=MUTED)
     path = out_dir / "p5_stability_ranges.png"
     img.save(path, format="PNG")

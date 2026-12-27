@@ -1,0 +1,10 @@
+{
+  "batch_id": "P5-LOCKED-TEST-BATCH-01",
+  "eval_rows": 336,
+  "eval_split": "Test",
+  "feature_count": 31,
+  "fit_rows": 960,
+  "fit_split": "Train union Val",
+  "locked_parameters_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+  "rule": "prediction = lag1 (no fitting)"
+}

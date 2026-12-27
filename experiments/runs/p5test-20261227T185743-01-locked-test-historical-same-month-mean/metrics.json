@@ -1,0 +1,16 @@
+{
+  "batch_id": "P5-LOCKED-TEST-BATCH-01",
+  "final_fit_rows": 960,
+  "mae": 5.199880952380953,
+  "method_id": "historical_same_month_mean",
+  "method_label_zh": "历史同月均值基线",
+  "n": 336,
+  "n_districts": 16,
+  "n_months": 21,
+  "phase": "P5",
+  "primary_metric": "MAE",
+  "rmse": 6.222588268711402,
+  "split": "Test",
+  "stage": "locked_test",
+  "test_seen": true
+}

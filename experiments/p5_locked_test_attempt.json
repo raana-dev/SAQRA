@@ -1,0 +1,22 @@
+{
+  "schema_version": "p5-locked-test-attempt-v1",
+  "artifact_id": "SAQRA-P5-LOCKED-TEST-ATTEMPT",
+  "attempt_id": "P5-LOCKED-TEST-ATTEMPT-01",
+  "batch_id": "P5-LOCKED-TEST-BATCH-01",
+  "recorded_at": "2026-12-27T18:57:40+08:00",
+  "status": "claimed_for_single_scoring",
+  "authorization": {
+    "granted_by": "author",
+    "message": "准许进入Phase5，按协议执行",
+    "authorized_at": "2026-12-27T18:46:31+08:00",
+    "scope": "P5 only; P6 requires separate explicit author instruction",
+    "status": "granted"
+  },
+  "lock_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+  "config_sha256": "e12e4f654ef9c5c61416b1f55058a53722758d9340b549de4e50d86d0ffb63f9",
+  "git_commit": "203c940072133320e6a4672757c544a6db49ca54",
+  "git_worktree_dirty_at_claim": false,
+  "allowed_locked_test_scoring_passes": 1,
+  "finished_scoring_passes": 0,
+  "note": "Exclusive one-shot P5 locked-test claim. Presence of this file permanently blocks another scoring attempt. This file is evidence, not a retry switch."
+}

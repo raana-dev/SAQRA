@@ -1,0 +1,16 @@
+{
+  "batch_id": "P5-LOCKED-TEST-BATCH-01",
+  "final_fit_rows": 960,
+  "mae": 5.2122526170297006,
+  "method_id": "ols",
+  "method_label_zh": "普通线性回归（OLS）",
+  "n": 336,
+  "n_districts": 16,
+  "n_months": 21,
+  "phase": "P5",
+  "primary_metric": "MAE",
+  "rmse": 6.136438243929639,
+  "split": "Test",
+  "stage": "locked_test",
+  "test_seen": true
+}

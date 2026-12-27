@@ -1,0 +1,3 @@
+[2026-12-27T18:57:43+08:00] run allocated; validation stage; worktree_dirty=False; wip=False
+[2026-12-27T18:57:43+08:00] P5 locked_test stage confirmed (one scoring batch P5-LOCKED-TEST-BATCH-01; the generic allocator log line above is only frozen logger wording); test rows=336; method=persistence
+[2026-12-27T18:57:43+08:00] finalized status=success

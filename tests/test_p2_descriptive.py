@@ -336,9 +336,9 @@ class P2DescriptiveContractTest(unittest.TestCase):
         for rec in self.validation["inputs"].values():
             self.assertEqual(rec["sha256"], sha256_file(ROOT / rec["path"]), rec["path"])
 
-    def test_state_records_p2_g2_closed_and_p3_closed_with_p4_author_confirmed(self):
+    def test_state_records_p2_g2_closed_and_p5_complete(self):
         self.assertEqual(self.state["protocol_version"], "0.3")
-        self.assertEqual(self.state["current_phase"], "P4")
+        self.assertEqual(self.state["current_phase"], "P5")
         self.assertEqual(self.state["phases"]["P2"]["status"], "done")
         self.assertEqual(self.state["phases"]["P2"]["gate_status"], "passed")
         self.assertGreaterEqual(len(self.state["phases"]["P2"]["evidence"]), 3)
@@ -354,6 +354,8 @@ class P2DescriptiveContractTest(unittest.TestCase):
         self.assertEqual(self.state["awaiting_student"], [])
         self.assertEqual(self.state["phases"]["P0"]["status"], "done")
         self.assertEqual(self.state["phases"]["P1"]["gate_status"], "passed")
+        self.assertEqual(self.state["phases"]["P5"]["status"], "done")
+        self.assertEqual(self.state["phases"]["P5"]["gate_status"], "passed")
 
 
 if __name__ == "__main__":

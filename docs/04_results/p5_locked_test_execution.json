@@ -1,0 +1,143 @@
+{
+  "schema_version": "p5-locked-test-execution-v1",
+  "artifact_id": "SAQRA-P5-LOCKED-TEST-EXECUTION",
+  "phase": "P5",
+  "completed_at": "2026-12-27T18:57:43+08:00",
+  "started_at": "2026-12-27T18:57:40+08:00",
+  "authorization": {
+    "granted_by": "author",
+    "message": "准许进入Phase5，按协议执行",
+    "authorized_at": "2026-12-27T18:46:31+08:00",
+    "scope": "P5 only; P6 requires separate explicit author instruction",
+    "status": "granted"
+  },
+  "authorized": true,
+  "execution_index": 1,
+  "locked_test_runs_allowed": 1,
+  "locked_test_runs_completed": 1,
+  "test_seen": true,
+  "single_scoring_batch": true,
+  "single_scoring_batch_id": "P5-LOCKED-TEST-BATCH-01",
+  "scoring_passes": 1,
+  "run_ids": [
+    "p5test-20261227T185742-01-locked-test-persistence",
+    "p5test-20261227T185743-01-locked-test-historical-same-month-mean",
+    "p5test-20261227T185743-01-locked-test-ols",
+    "p5test-20261227T185743-01-locked-test-random-forest"
+  ],
+  "run_directories": [
+    "experiments/runs/p5test-20261227T185742-01-locked-test-persistence",
+    "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean",
+    "experiments/runs/p5test-20261227T185743-01-locked-test-ols",
+    "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest"
+  ],
+  "run_records": [
+    {
+      "method_id": "persistence",
+      "run_id": "p5test-20261227T185742-01-locked-test-persistence",
+      "run_dir": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence",
+      "run_json": {
+        "path": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence/run.json",
+        "sha256": "9d8c6e7040ef8d3321453ea39bac31ddf1f587b44af65805718e99235abf4a83",
+        "bytes": 4700
+      },
+      "predictions": {
+        "path": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence/predictions.csv",
+        "sha256": "62c93a7401ea010b8339b5e718f777fa50e58cac8e01314e222aed8e61600bad",
+        "bytes": 23508
+      },
+      "metrics_json": {
+        "path": "experiments/runs/p5test-20261227T185742-01-locked-test-persistence/metrics.json",
+        "sha256": "32ec630108be18d0348e45bb0daa3c72ce15cec382b77ca7be512457901c3ebb",
+        "bytes": 357
+      }
+    },
+    {
+      "method_id": "historical_same_month_mean",
+      "run_id": "p5test-20261227T185743-01-locked-test-historical-same-month-mean",
+      "run_dir": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean",
+      "run_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean/run.json",
+        "sha256": "1b40eacae9a9205fbafe9dea7f16d21cfed127983ecd459dc351a2dc13bfd75f",
+        "bytes": 4858
+      },
+      "predictions": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean/predictions.csv",
+        "sha256": "314a40b1b72ea849ca5505574e6a3dcb0d610ab40d6274ceef0a2f0780261ce2",
+        "bytes": 36058
+      },
+      "metrics_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-historical-same-month-mean/metrics.json",
+        "sha256": "a76bd073ce91978ae08a1fd36044289c97ea37a36a74d567650c3317ae395ece",
+        "bytes": 381
+      }
+    },
+    {
+      "method_id": "ols",
+      "run_id": "p5test-20261227T185743-01-locked-test-ols",
+      "run_dir": "experiments/runs/p5test-20261227T185743-01-locked-test-ols",
+      "run_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-ols/run.json",
+        "sha256": "e00201403c8cda7d9a19688add18721d9d7191c2e997943149a81deba16cfb8b",
+        "bytes": 4740
+      },
+      "predictions": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-ols/predictions.csv",
+        "sha256": "2dd8591cce7ffb2ccffdbf814561b9784ec43421b77bfda967475c7d18c30667",
+        "bytes": 36156
+      },
+      "metrics_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-ols/metrics.json",
+        "sha256": "5f3e81fde5f709071238b9dcba1b8847095fc91d75e34dff034ce41d293f7088",
+        "bytes": 362
+      }
+    },
+    {
+      "method_id": "random_forest",
+      "run_id": "p5test-20261227T185743-01-locked-test-random-forest",
+      "run_dir": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest",
+      "run_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest/run.json",
+        "sha256": "0e9eb1776ed1010f729c852955557d49ea54bf80c5d5982e9e26fec6d13c28c0",
+        "bytes": 4939
+      },
+      "predictions": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest/predictions.csv",
+        "sha256": "93b671704ac8c3ed57acd323e6477e3a53f34cf993c8e7bc496465337ac138c8",
+        "bytes": 37933
+      },
+      "metrics_json": {
+        "path": "experiments/runs/p5test-20261227T185743-01-locked-test-random-forest/metrics.json",
+        "sha256": "f7b66366b4a02b2b8b52ac2d229755da785adc03b212af435dac93fe48b9e38d",
+        "bytes": 361
+      }
+    }
+  ],
+  "clean_git_commit": "203c940072133320e6a4672757c544a6db49ca54",
+  "git_worktree_dirty_at_claim": false,
+  "git_state_launch_snapshot": {
+    "head": "203c940072133320e6a4672757c544a6db49ca54",
+    "branch": "main",
+    "dirty": false,
+    "wip": false,
+    "porcelain": [],
+    "porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "note": "wip=true means the worktree had unstaged/uncommitted changes at launch; validation runs are not locked-test runs."
+  },
+  "attempt_record": {
+    "path": "experiments/p5_locked_test_attempt.json",
+    "sha256": "f1bba88bfb4e2ef77986529c23985462f7cacd09a2a0741e8af1af3dff28f6bd",
+    "bytes": 1042
+  },
+  "claim_recorded_at": "2026-12-27T18:57:40+08:00",
+  "lock_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+  "config_sha256": "e12e4f654ef9c5c61416b1f55058a53722758d9340b549de4e50d86d0ffb63f9",
+  "signed_lock_snapshot_unchanged": true,
+  "signed_lock_counter_note": "The signed lock is an immutable pre-execution snapshot: its test_seen=false and locked_test_runs_completed=0 fields are not overwritten. This live execution record is the authoritative counter: completed=1, test_seen=true, execution_index=1.",
+  "leakage_recheck": {
+    "path": "docs/04_results/p5_leakage_recheck.json",
+    "sha256": "9301cd30018ef38722490d7ea8864b58f7e4c52ed22d1f55538dbaff060986e5",
+    "bytes": 23230
+  },
+  "prediction_rows": 1344
+}

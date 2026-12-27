@@ -1,0 +1,1 @@
+python scripts/p05_locked_test.py

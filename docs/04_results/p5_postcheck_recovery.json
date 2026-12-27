@@ -1,0 +1,97 @@
+{
+  "schema_version": "p5-postcheck-recovery-v1",
+  "artifact_id": "SAQRA-P5-POSTCHECK-RECOVERY",
+  "phase": "P5",
+  "recorded_at": "2026-12-27T19:00:47+08:00",
+  "status": "RECOVERED_ARTIFACT_ONLY_VALIDATION",
+  "incident": {
+    "when": "2026-12-27T18:57:43+08:00",
+    "stage": "_post_checks",
+    "during_check": "POST08_MONTH_GROUPS",
+    "error_type": "TypeError",
+    "error_message": "'bool' object is not iterable",
+    "root_cause": "`all(int(...) == 32)` passed a bool to built-in all(); the parentheses omitted the iterable. The same defect was on the Oct-Dec n=16 check line.",
+    "traceback": [
+      "Traceback (most recent call last):",
+      "  File \"C:\\Academic\\dsci_SAQRA\\scripts\\p05_locked_test.py\", line 524, in main",
+      "    results = run_locked_test()",
+      "  File \"C:\\Academic\\dsci_SAQRA\\scripts\\p05_locked_test.py\", line 455, in run_locked_test",
+      "    post_checks = _post_checks(...)",
+      "  File \"C:\\Academic\\dsci_SAQRA\\scripts\\p05_locked_test.py\", line 274, in _post_checks",
+      "    month_ok = month_ok and all(int(month.loc[month[\"natural_month\"].le(9), \"n_rows\"].unique()[0]) == 32)",
+      "TypeError: 'bool' object is not iterable"
+    ],
+    "scoring_was_already_complete": true,
+    "scoring_artifacts_already_persisted": [
+      "locked_test_predictions.csv",
+      "8 rq3 tables",
+      "4 figures",
+      "4 locked_test run directories",
+      "execution record",
+      "attempt record",
+      "leakage recheck"
+    ]
+  },
+  "correction": {
+    "script": "scripts/p05_locked_test.py",
+    "original_scoring_code_sha256": "fea816ae9e54c5c6ad2869d30100f3f255e9d5d72f9ad231bbeb485eaf9c2a6d",
+    "post_fix_code_sha256": "29bb9abc4af73722d25d2bb1b707bea8f7229082776fc3d06c865cfd06754a7d",
+    "lines_changed": [
+      274,
+      275
+    ],
+    "before": "month_ok = month_ok and all(int(month.loc[...].unique()[0]) == 32/16)",
+    "after": "month_ok = month_ok and int(month.loc[...].unique()[0]) == 32/16",
+    "only_postcheck_predicate_changed": true,
+    "model_fit_called": false,
+    "prediction_recomputed": false,
+    "bootstrap_resampled": false,
+    "config_lock_data_unchanged": true,
+    "postcheck_fixed_after_single_pass": true
+  },
+  "post_scoring_presentation_repair": {
+    "what": "After inspecting rendered single-pass figures, two layout-only defects were fixed and all four figures were re-rendered from the already stored tables: the Jing'an district label appeared twice, and stability point labels crossed the zero line/markers.",
+    "script": "src/saqra/p5_plots.py",
+    "original_sha256": "a0fb43073d560645e161e04d9ba29ff8941138099c4d67974020c2f5d76ae10d",
+    "post_fix_sha256": "ad68147602a5bf7f5c658ac3b1da41302323fb9041172985a0eef5899f892929",
+    "changes": [
+      "added the correct Jing'an Chinese-name mapping and avoid duplicate district label",
+      "place stability numeric labels beside the point away from zero, with paper-coloured stroke"
+    ],
+    "changed_analysis_logic": false,
+    "tables_or_predictions_changed": false,
+    "rerendered_from_persisted_tables_only": true,
+    "p5_evaluation_sha256_unchanged": "a02d24448732113c7e6276fd390c3e665d440339c84c00ff645622cf03298c5b"
+  },
+  "validation": {
+    "mode": "read persisted outputs only; re-ran _post_checks validation predicates only",
+    "postcheck_totals": {
+      "total_checks": 27,
+      "passed": 27,
+      "failed": []
+    },
+    "all_postchecks_passed": true,
+    "scoring_passes": 1,
+    "locked_test_registry_rows": 4,
+    "registry_rows": 16,
+    "fingerprint_audit": {
+      "n": 22,
+      "matched": 21,
+      "changed": [
+        "experiments/registry.csv"
+      ]
+    },
+    "preflight_before_scoring": {
+      "passed_in_live_run_before_claim": true,
+      "original_individual_check_objects_persisted": false,
+      "original_check_count": 18,
+      "note": "The exclusive claim and completed execution prove the preflight gate passed. The 18 original check objects were not persisted before the exception and are not re-created or counted in check_totals."
+    }
+  },
+  "limitations": [
+    "The original command exited 1; it did not write p5_locked_test_results.json.",
+    "The 45-check original total (18 preflight + 27 postcheck) was never persisted.",
+    "Only the 27 artifact-only postchecks are recorded in the recovered results check_totals.",
+    "The scoring pass was not repeated. Recovery did not call any fitting, prediction, or bootstrap function."
+  ]
+}

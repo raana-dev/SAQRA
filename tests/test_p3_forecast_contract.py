@@ -236,10 +236,10 @@ class P3ForecastContractTest(unittest.TestCase):
         self.assertEqual(self.state["phases"]["P4"]["gate_status"], "passed")
         self.assertTrue(self.state["phases"]["P4"]["evidence"])
 
-    def test_state_records_p3_g3_closed_with_p4_closed_after_author_g4(self):
+    def test_state_records_p3_g3_closed_with_p5_complete_after_locked_test(self):
         s = self.state
         self.assertEqual(s["protocol_version"], "0.3")
-        self.assertEqual(s["current_phase"], "P4")
+        self.assertEqual(s["current_phase"], "P5")
         self.assertEqual(s["phases"]["P3"]["status"], "done")
         self.assertEqual(s["phases"]["P3"]["gate_status"], "passed")
         self.assertEqual(s["phases"]["P3"]["effort_pct"], 10)
@@ -253,6 +253,8 @@ class P3ForecastContractTest(unittest.TestCase):
         self.assertEqual(s["awaiting_student"], [])
         self.assertEqual(s["phases"]["P1"]["status"], "done")
         self.assertEqual(s["phases"]["P2"]["status"], "done")
+        self.assertEqual(s["phases"]["P5"]["status"], "done")
+        self.assertEqual(s["phases"]["P5"]["gate_status"], "passed")
 
 
 if __name__ == "__main__":

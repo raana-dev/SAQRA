@@ -180,19 +180,25 @@ class P4ValidationContractTest(unittest.TestCase):
     def test_registry_columns_and_twelve_immutable_validation_runs(self):
         reg = self.registry
         self.assertEqual(list(reg.columns), list(REGISTRY_COLUMNS))
-        self.assertEqual(len(reg), 12)
-        self.assertEqual(reg["run_id"].nunique(), 12)
-        self.assertEqual(set(reg["stage"]), {"validation"})
-        self.assertEqual(set(reg["status"]), {"success"})
-        self.assertEqual(set(reg["phase"]), {"P4"})
-        self.assertTrue((reg["worktree_dirty"] == "1").all())
-        self.assertTrue((reg["git_commit"] == "81d6d877e6853ec43ee46ed3205e23ffd9ac2e84").all())
-        self.assertFalse(reg["stage"].isin(["locked_test", "post_test_diagnostic", "exploratory"]).any())
+        self.assertEqual(len(reg), 16)
+        self.assertEqual(reg["run_id"].nunique(), 16)
+        val = reg[reg["stage"] == "validation"].reset_index(drop=True)
+        self.assertEqual(len(val), 12)
+        self.assertEqual(set(val["stage"]), {"validation"})
+        self.assertEqual(set(val["status"]), {"success"})
+        self.assertEqual(set(val["phase"]), {"P4"})
+        self.assertTrue((val["worktree_dirty"] == "1").all())
+        self.assertTrue((val["git_commit"] == "81d6d877e6853ec43ee46ed3205e23ffd9ac2e84").all())
+        locked = reg[reg["stage"] == "locked_test"]
+        self.assertEqual(len(locked), 4)
+        self.assertEqual(set(locked["phase"]), {"P5"})
+        self.assertEqual(set(locked["status"]), {"success"})
+        self.assertTrue((locked["worktree_dirty"] == "0").all())
         self.assertEqual(
-            set(reg["run_id"]),
+            set(val["run_id"]),
             {e["run_id"] for e in self.entries},
         )
-        self.assertEqual(len(list((ROOT / "experiments/runs").iterdir())), 12)
+        self.assertEqual(len(list((ROOT / "experiments/runs").iterdir())), 16)
         for e in self.entries:
             rd = ROOT / e["run_dir"]
             for name in [
@@ -217,7 +223,7 @@ class P4ValidationContractTest(unittest.TestCase):
             self.assertEqual(rj["environment"]["python"], "3.12.14")
             self.assertEqual(rj["environment"]["scikit-learn"], "1.8.0")
             self.assertEqual(rj["seed"], 42 if e["method_id"] == "random_forest" else None)
-            row = reg.set_index("run_id").loc[e["run_id"]]
+            row = val.set_index("run_id").loc[e["run_id"]]
             self.assertEqual(json.loads(row["metrics_json"]), rj["metrics"])
             self.assertEqual(row["predictions_path"], e["predictions"]["path"])
 
@@ -383,7 +389,9 @@ class P4ValidationContractTest(unittest.TestCase):
         self.assertEqual(lk["gate_assessment"]["outcome"], self.p4["leakage_recheck"]["outcome"])
         self.assertEqual(sha256_file(LEAK_PATH), self.p4["leakage_recheck"]["sha256"])
         self.assertIs(self.p4["test_seen"], False)
-        self.assertEqual((self.registry["stage"] == "locked_test").sum(), 0)
+        locked = self.registry[self.registry["stage"] == "locked_test"]
+        self.assertEqual(len(locked), 4)
+        self.assertEqual(set(locked["phase"]), {"P5"})
         for e in self.entries:
             frame = self.pred[e["candidate_id"]]
             self.assertTrue(frame["target_date"].str.startswith("2023-").all())
@@ -413,9 +421,9 @@ class P4ValidationContractTest(unittest.TestCase):
         for rel in ["src/saqra/modeling.py", "src/saqra/experiment_log.py", "scripts/p04_validate_models.py"]:
             self.assertTrue((ROOT / rel).exists())
 
-    def test_state_records_p4_done_after_author_g4_and_p5_not_started(self):
+    def test_state_records_p4_done_after_author_g4_and_p5_closed(self):
         st = self.state
-        self.assertEqual(st["current_phase"], "P4")
+        self.assertEqual(st["current_phase"], "P5")
         self.assertEqual(st["protocol_version"], "0.3")
         p4 = st["phases"]["P4"]
         p5 = st["phases"]["P5"]
@@ -424,8 +432,11 @@ class P4ValidationContractTest(unittest.TestCase):
         self.assertTrue(p4["evidence"])
         for rel in p4["evidence"]:
             self.assertTrue((ROOT / rel).exists(), rel)
-        self.assertEqual(p5["status"], "planned")
-        self.assertEqual(p5["gate_status"], "pending")
+        self.assertEqual(p5["status"], "done")
+        self.assertEqual(p5["gate_status"], "passed")
+        self.assertTrue(p5["evidence"])
+        self.assertEqual(st["phases"]["P6"]["status"], "planned")
+        self.assertEqual(st["phases"]["P6"]["gate_status"], "pending")
         self.assertEqual(st["blocked_by"], [])
         self.assertEqual(st["awaiting_student"], [])
         g4 = [s for s in st["signoffs"] if s["id"] == "G4-test-lock"][0]
@@ -484,6 +495,13 @@ class P4ValidationContractTest(unittest.TestCase):
         for rel, rec in lk["file_fingerprints"].items():
             path = ROOT / rel
             self.assertTrue(path.is_file(), rel)
+            if rel == "experiments/registry.csv":
+                # The signed lock captured 12 validation rows; P5 added the four allowed locked_test rows.
+                self.assertEqual(rec["sha256"], "0a8827b04eb7b93a6c2f083bde41ed5bf9999771eecb15cb9330eea015e94d6b")
+                self.assertEqual(rec["bytes"], 14863)
+                self.assertEqual(sha256_file(path), "4c5f70137e93fde80a7409a9ba0bca4292e7036fd62481c64642e95f46be89ba")
+                self.assertEqual(path.stat().st_size, 21008)
+                continue
             self.assertEqual(sha256_file(path), rec["sha256"], rel)
             self.assertEqual(path.stat().st_size, rec["bytes"], rel)
         self.assertEqual(lk["file_fingerprints"]["configs/p4_validation.json"]["sha256"], sha256_file(ROOT / "configs/p4_validation.json"))

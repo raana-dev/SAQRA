@@ -1,0 +1,16 @@
+{
+  "batch_id": "P5-LOCKED-TEST-BATCH-01",
+  "final_fit_rows": 960,
+  "mae": 6.497619047619047,
+  "method_id": "persistence",
+  "method_label_zh": "持续性基线",
+  "n": 336,
+  "n_districts": 16,
+  "n_months": 21,
+  "phase": "P5",
+  "primary_metric": "MAE",
+  "rmse": 8.486999862534857,
+  "split": "Test",
+  "stage": "locked_test",
+  "test_seen": true
+}

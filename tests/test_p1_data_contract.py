@@ -159,9 +159,9 @@ class P1DataContractTest(unittest.TestCase):
         self.assertIn("not directly from a readable official monthly report", statement)
         self.assertIn("without imputation", statement)
 
-    def test_state_records_g1_g2_g3_done_and_p4_closed_after_author_g4(self):
+    def test_state_records_prior_gates_done_and_p5_closed_after_locked_test(self):
         self.assertEqual(self.state["protocol_version"], "0.3")
-        self.assertEqual(self.state["current_phase"], "P4")
+        self.assertEqual(self.state["current_phase"], "P5")
         self.assertEqual(self.state["phases"]["P1"]["status"], "done")
         self.assertEqual(self.state["phases"]["P1"]["gate_status"], "passed")
         self.assertEqual(self.state["blocked_by"], [])
@@ -174,8 +174,8 @@ class P1DataContractTest(unittest.TestCase):
         self.assertEqual(self.state["phases"]["P4"]["status"], "done")
         self.assertEqual(self.state["phases"]["P4"]["gate_status"], "passed")
         self.assertTrue(self.state["phases"]["P4"]["evidence"])
-        self.assertEqual(self.state["phases"]["P5"]["status"], "planned")
-        self.assertEqual(self.state["phases"]["P5"]["gate_status"], "pending")
+        self.assertEqual(self.state["phases"]["P5"]["status"], "done")
+        self.assertEqual(self.state["phases"]["P5"]["gate_status"], "passed")
         self.assertEqual(self.state["phases"]["P0"]["status"], "done")
         self.assertEqual(self.state["phases"]["P0"]["gate_status"], "passed")
 

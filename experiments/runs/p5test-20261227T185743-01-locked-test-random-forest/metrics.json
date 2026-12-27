@@ -1,0 +1,16 @@
+{
+  "batch_id": "P5-LOCKED-TEST-BATCH-01",
+  "final_fit_rows": 960,
+  "mae": 5.45311565925943,
+  "method_id": "random_forest",
+  "method_label_zh": "随机森林回归",
+  "n": 336,
+  "n_districts": 16,
+  "n_months": 21,
+  "phase": "P5",
+  "primary_metric": "MAE",
+  "rmse": 7.054692978036293,
+  "split": "Test",
+  "stage": "locked_test",
+  "test_seen": true
+}

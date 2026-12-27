@@ -1,0 +1,9 @@
+{
+  "branch": "main",
+  "dirty": false,
+  "head": "203c940072133320e6a4672757c544a6db49ca54",
+  "note": "wip=true means the worktree had unstaged/uncommitted changes at launch; validation runs are not locked-test runs.",
+  "porcelain": [],
+  "porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "wip": false
+}

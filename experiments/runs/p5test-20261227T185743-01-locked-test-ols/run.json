@@ -1,0 +1,112 @@
+{
+  "artifact_id": "SAQRA-EXPERIMENT-RUN-v1",
+  "command": "python scripts/p05_locked_test.py",
+  "data_fingerprint": {
+    "batch_id": "P5-LOCKED-TEST-BATCH-01",
+    "code_fingerprints": {
+      "scripts/p05_locked_test.py": "fea816ae9e54c5c6ad2869d30100f3f255e9d5d72f9ad231bbeb485eaf9c2a6d",
+      "src/saqra/p5_evaluation.py": "a02d24448732113c7e6276fd390c3e665d440339c84c00ff645622cf03298c5b",
+      "src/saqra/p5_plots.py": "a0fb43073d560645e161e04d9ba29ff8941138099c4d67974020c2f5d76ae10d"
+    },
+    "config_sha256_meaning": "P5 locked-test config SHA256; p4_config_sha256 is populated only because the frozen P4 experiment_log registry writer reads that legacy key",
+    "dataset": {
+      "bytes": 150769,
+      "path": "data/processed/forecast_dataset.csv",
+      "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+    },
+    "dataset_version": "saqra-forecast-dataset-v1",
+    "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910",
+    "feature_version": "saqra-forecast-features-v1",
+    "lock_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+    "main_panel": {
+      "bytes": 58499,
+      "path": "data/processed/pm25_panel.csv",
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+    },
+    "metadata": {
+      "bytes": 20354,
+      "path": "docs/05_data/forecast_dataset_metadata.json",
+      "sha256": "58f8253165133d430027595eed5ed7b82b58f6108939922087ad34ca4fbd9062"
+    },
+    "p4_config_sha256": "e12e4f654ef9c5c61416b1f55058a53722758d9340b549de4e50d86d0ffb63f9",
+    "p4_validation_config_sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+    "p5_config_sha256": "e12e4f654ef9c5c61416b1f55058a53722758d9340b549de4e50d86d0ffb63f9",
+    "protocol": {
+      "bytes": 33258,
+      "path": "docs/00_protocol/research_protocol.md",
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2"
+    },
+    "split_manifest_csv": {
+      "bytes": 31707,
+      "path": "docs/05_data/forecast_split_manifest.csv",
+      "sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376"
+    },
+    "split_manifest_json": {
+      "bytes": 1525,
+      "path": "docs/05_data/forecast_split_manifest.json",
+      "sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb"
+    },
+    "split_version": "forecast_split_manifest:0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb"
+  },
+  "environment": {
+    "Pillow": "12.3.0",
+    "joblib": "1.6.0",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "python_executable": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "error": null,
+  "finished_at": "2026-12-27T18:57:43+08:00",
+  "git": {
+    "branch": "main",
+    "dirty": false,
+    "head": "203c940072133320e6a4672757c544a6db49ca54",
+    "note": "wip=true means the worktree had unstaged/uncommitted changes at launch; validation runs are not locked-test runs.",
+    "porcelain": [],
+    "porcelain_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wip": false
+  },
+  "metrics": {
+    "batch_id": "P5-LOCKED-TEST-BATCH-01",
+    "final_fit_rows": 960,
+    "mae": 5.2122526170297006,
+    "method_id": "ols",
+    "method_label_zh": "普通线性回归（OLS）",
+    "n": 336,
+    "n_districts": 16,
+    "n_months": 21,
+    "phase": "P5",
+    "primary_metric": "MAE",
+    "rmse": 6.136438243929639,
+    "split": "Test",
+    "stage": "locked_test",
+    "test_seen": true
+  },
+  "model": "ols",
+  "notes": "P5 locked-test; batch=P5-LOCKED-TEST-BATCH-01; one scoring batch of 4 methods; clean launch snapshot; test_seen=true.",
+  "parameters": {
+    "batch_id": "P5-LOCKED-TEST-BATCH-01",
+    "eval_rows": 336,
+    "eval_split": "Test",
+    "feature_count": 31,
+    "fit_intercept": true,
+    "fit_rows": 960,
+    "fit_split": "Train union Val",
+    "locked_parameters_sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+    "rule": "ordinary least squares with intercept and no additional regularisation"
+  },
+  "phase": "P5",
+  "purpose": "P5 single locked-test scoring batch P5-LOCKED-TEST-BATCH-01: final Train union Val refit and fixed Test scoring for ols; one scoring pass total",
+  "run_dir": "experiments/runs/p5test-20261227T185743-01-locked-test-ols",
+  "run_id": "p5test-20261227T185743-01-locked-test-ols",
+  "schema_version": 1,
+  "seed": null,
+  "stage": "locked_test",
+  "started_at": "2026-12-27T18:57:43+08:00",
+  "status": "success"
+}
