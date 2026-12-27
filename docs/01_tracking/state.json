@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "plan_version": "1.0",
+  "protocol_version": "0.1-draft",
+  "updated_at": "2026-12-27T13:10:52+08:00",
+  "current_phase": "P1",
+  "current_task": "P1：数据体检（G0 已由作者确认，P0 已关闭，开始查找并核验 NESDC 原始数据）",
+  "next_action": "获取 NESDC 数据集的来源页、许可、原始文件与说明；核验 original 表/单位/区划/时间覆盖；生成标准化面板与质量报告，提交 G1",
+  "phases": {
+    "P0": {
+      "status": "done",
+      "effort_pct": 5,
+      "gate": "G0",
+      "gate_status": "passed",
+      "entry": "作者批准计划",
+      "deliverable": "研究协议 v0.1、追踪骨架、G0 记录",
+      "evidence": [
+        "docs/00_protocol/research_protocol.md",
+        "docs/01_tracking/state.json",
+        "docs/01_tracking/trace.jsonl",
+        "docs/01_tracking/decisions.jsonl",
+        "docs/01_tracking/claims.csv",
+        "docs/01_tracking/handoff.md",
+        "docs/01_tracking/gates/G0.md"
+      ]
+    },
+    "P1": {
+      "status": "in_progress",
+      "effort_pct": 12,
+      "gate": "G1",
+      "gate_status": "pending",
+      "entry": "G0 通过",
+      "deliverable": "原件与 SHA-256、来源/许可记录、质量报告、标准化面板、G1",
+      "evidence": []
+    },
+    "P2": {
+      "status": "planned",
+      "effort_pct": 16,
+      "gate": "G2",
+      "gate_status": "pending",
+      "entry": "G1 通过",
+      "deliverable": "RQ1/RQ2 表图、事实备忘、抽查记录、G2",
+      "evidence": []
+    },
+    "P3": {
+      "status": "planned",
+      "effort_pct": 10,
+      "gate": "G3",
+      "gate_status": "pending",
+      "entry": "G1 通过；P2 口径已冻结，按流程在 G2 后进入",
+      "deliverable": "forecast_dataset.csv、数据字典、切分清单、自动泄漏测试、G3",
+      "evidence": []
+    },
+    "P4": {
+      "status": "planned",
+      "effort_pct": 17,
+      "gate": "G4",
+      "gate_status": "pending",
+      "entry": "G3 通过",
+      "deliverable": "验证运行记录、9 组选参记录、测试锁定清单、G4 签字",
+      "evidence": []
+    },
+    "P5": {
+      "status": "planned",
+      "effort_pct": 13,
+      "gate": "G5",
+      "gate_status": "pending",
+      "entry": "G4 已锁定",
+      "deliverable": "锁定测试运行、总体/分组指标、预测、稳定性结果、RQ3 说明、G5",
+      "evidence": []
+    },
+    "P6": {
+      "status": "planned",
+      "effort_pct": 10,
+      "gate": "G6",
+      "gate_status": "pending",
+      "entry": "P5 完成；可同时对 P2 产物",
+      "deliverable": "自动测试报告、干净重跑日志、独立复算报告、作者审查记录、G6",
+      "evidence": []
+    },
+    "P7": {
+      "status": "planned",
+      "effort_pct": 17,
+      "gate": "G7",
+      "gate_status": "pending",
+      "entry": "G5、G6 通过",
+      "deliverable": "论文、完整可复现包、最终审查记录、归档版本",
+      "evidence": []
+    }
+  },
+  "blocked_by": [],
+  "awaiting_student": [],
+  "open_risks": [
+    "数据尚未取得：可获取性、许可、字段、单位、覆盖与 original 表的数据生产口径均为 P1 待核实项。",
+    "开题报告的 135 个月 / 2,160 行 / 全部可计算是待复核预期，不是既成事实。",
+    "开题报告参考文献的 DOI、作者、年份未在 P0 独立核验。"
+  ],
+  "signoffs": [
+    {
+      "id": "G0-scope",
+      "phase": "P0",
+      "required_by": "author",
+      "status": "confirmed",
+      "record": "docs/01_tracking/gates/G0.md",
+      "confirmed_at": "2026-12-27T13:10:04+08:00"
+    },
+    {
+      "id": "G4-test-lock",
+      "phase": "P4",
+      "required_by": "author",
+      "status": "pending",
+      "expected_record": "docs/00_protocol/test_lock_v1.md"
+    },
+    {
+      "id": "G7-final-acceptance",
+      "phase": "P7",
+      "required_by": "author",
+      "status": "pending"
+    }
+  ],
+  "notes": "2026-12-27 13:10:04 作者确认 G0 六项（原话「确认G0。进入phase1」，见 gates/G0.md §4）；G0 passed，P0 done，P1 in_progress。2026-12-27：按作者指示，角色称谓统一为「作者」；plan 规定的 state 字段名 awaiting_student 保留不改。"
+}
