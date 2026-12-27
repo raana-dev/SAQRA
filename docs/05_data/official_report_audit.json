@@ -1,0 +1,4271 @@
+{
+  "schema_version": 1,
+  "audit_id": "p1-official-report-audit-20261227",
+  "audit_date": "2026-12-27",
+  "scope": "Cross-check of the NESDC District-level_Data(original) PM2.5_mean values against the 135 Shanghai Municipal Ecology and Environment Bureau monthly air-quality reports listed in the workbook Data sources sheet [1]-[135].",
+  "snapshot_note": "All HTTP checks were performed on 2026-12-27 (Asia/Shanghai) from the research environment. URLs reflect the workbook source list; the workbook cites Access dates of 3 November 2025 (older entries have different dates).",
+  "what_this_is": "A limited public-source cross-check of aggregated monthly averages, not verification of raw monitoring measurements and not a blind double data-entry audit.",
+  "source_list": {
+    "sheet": "Data sources",
+    "total_entries": 136,
+    "monthly_report_entries": 135,
+    "other_entries": [
+      {
+        "ref": 136,
+        "url": "https://sthj.sh.gov.cn",
+        "description": "Shanghai Air Quality Real-time Publishing Platform: Historical Data Query System; no specific page/API or retrieval date stated beyond an accessed date of 3 November 2025 in the workbook"
+      }
+    ],
+    "monthly_urls_checked": 135
+  },
+  "method": [
+    "Fetched each [1]-[135] URL and attempted to parse the PM2.5 monthly-average column from the report table.",
+    "A first simple row-sequence regex assumed PM2.5 immediately after district name. Four months (2021-01, 2022-03, 2022-04, 2024-06) had a different column order and were reparsed with header-aware logic; final mismatches were zero.",
+    "Checked the 16 workbook district labels against the official report value for the same month/district. Pre-2016 months contain 17 official statistical units, including Zhabei; the extra unit is not a value in the NESDC original table.",
+    "For 2020-03 the URL listed as [67] returned HTTP 200 but only an empty page shell; a second same-department official page was located and its 16 PM2.5 values matched.",
+    "For 2015-01 the [129] URL returned HTTP 404; a secondary mirror of the report gave 17 values, of which the 16 that map to dataset district labels all matched."
+  ],
+  "header_aware_reparse": {
+    "months": [
+      "2021-01",
+      "2022-03",
+      "2022-04",
+      "2024-06"
+    ],
+    "reason": "Column order varied (for example AQI good-rate % before PM2.5 in some tables); initial regex mismatches were parsing artifacts, not disagreeing data.",
+    "results": {
+      "2021-01": {
+        "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210302/374976cc0889465786923d3bc8321b25.html",
+        "n_values": 16,
+        "matched": 16,
+        "mismatches": [],
+        "official_values_pm25": [
+          [
+            "崇明区",
+            36
+          ],
+          [
+            "黄浦区",
+            37
+          ],
+          [
+            "浦东新区",
+            38
+          ],
+          [
+            "奉贤区",
+            38
+          ],
+          [
+            "虹口区",
+            38
+          ],
+          [
+            "静安区",
+            38
+          ],
+          [
+            "闵行区",
+            39
+          ],
+          [
+            "松江区",
+            39
+          ],
+          [
+            "长宁区",
+            39
+          ],
+          [
+            "嘉定区",
+            40
+          ],
+          [
+            "宝山区",
+            40
+          ],
+          [
+            "杨浦区",
+            40
+          ],
+          [
+            "徐汇区",
+            40
+          ],
+          [
+            "普陀区",
+            41
+          ],
+          [
+            "金山区",
+            43
+          ],
+          [
+            "青浦区",
+            44
+          ]
+        ]
+      },
+      "2022-03": {
+        "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220424/b19aed00b757436eae02de6d089087fc.html",
+        "n_values": 16,
+        "matched": 16,
+        "mismatches": [],
+        "official_values_pm25": [
+          [
+            "长宁区",
+            28
+          ],
+          [
+            "浦东新区",
+            28
+          ],
+          [
+            "奉贤区",
+            28
+          ],
+          [
+            "崇明区",
+            29
+          ],
+          [
+            "普陀区",
+            30
+          ],
+          [
+            "黄浦区",
+            30
+          ],
+          [
+            "虹口区",
+            30
+          ],
+          [
+            "金山区",
+            30
+          ],
+          [
+            "宝山区",
+            31
+          ],
+          [
+            "杨浦区",
+            31
+          ],
+          [
+            "静安区",
+            31
+          ],
+          [
+            "徐汇区",
+            31
+          ],
+          [
+            "闵行区",
+            31
+          ],
+          [
+            "松江区",
+            33
+          ],
+          [
+            "嘉定区",
+            33
+          ],
+          [
+            "青浦区",
+            33
+          ]
+        ]
+      },
+      "2022-04": {
+        "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220525/6d9646fe9a494a4b8cfff98c96f56d6c.html",
+        "n_values": 13,
+        "matched": 13,
+        "mismatches": [],
+        "official_values_pm25": [
+          [
+            "浦东新区",
+            22
+          ],
+          [
+            "普陀区",
+            23
+          ],
+          [
+            "徐汇区",
+            24
+          ],
+          [
+            "闵行区",
+            24
+          ],
+          [
+            "奉贤区",
+            24
+          ],
+          [
+            "宝山区",
+            24
+          ],
+          [
+            "黄浦区",
+            24
+          ],
+          [
+            "杨浦区",
+            24
+          ],
+          [
+            "金山区",
+            25
+          ],
+          [
+            "静安区",
+            25
+          ],
+          [
+            "嘉定区",
+            26
+          ],
+          [
+            "青浦区",
+            26
+          ],
+          [
+            "松江区",
+            27
+          ]
+        ]
+      },
+      "2024-06": {
+        "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240717/b6e30efbdce14d7a9e86dbe44e136e87.html",
+        "n_values": 16,
+        "matched": 16,
+        "mismatches": [],
+        "official_values_pm25": [
+          [
+            "奉贤区",
+            19
+          ],
+          [
+            "崇明区",
+            18
+          ],
+          [
+            "长宁区",
+            18
+          ],
+          [
+            "杨浦区",
+            19
+          ],
+          [
+            "虹口区",
+            20
+          ],
+          [
+            "宝山区",
+            20
+          ],
+          [
+            "金山区",
+            20
+          ],
+          [
+            "普陀区",
+            20
+          ],
+          [
+            "浦东新区",
+            21
+          ],
+          [
+            "黄浦区",
+            21
+          ],
+          [
+            "徐汇区",
+            21
+          ],
+          [
+            "静安区",
+            21
+          ],
+          [
+            "闵行区",
+            21
+          ],
+          [
+            "嘉定区",
+            24
+          ],
+          [
+            "松江区",
+            23
+          ],
+          [
+            "青浦区",
+            23
+          ]
+        ]
+      }
+    }
+  },
+  "alternate_official_page": {
+    "month": "2020-03",
+    "listed_report_ref": 67,
+    "listed_report_url": "https://sthj.sh.gov.cn/hbzhywpt1272/hbzhywpt1023/20200525/2383c798173e460187949243751c81fe.html",
+    "listed_report_issue": "HTTP 200 but only a short page shell with no table",
+    "replacement_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/8308ff7145db4bfd91015e79aa9dd1ef.html",
+    "replacement_http_status": 200,
+    "official_units": 16,
+    "pm25_values_compared": 16,
+    "matched": 16,
+    "mismatches": 0,
+    "note": "Same official domain and department; does not overwrite the source list in the workbook."
+  },
+  "secondary_mirror": {
+    "month": "2015-01",
+    "primary_report_ref": 129,
+    "primary_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150215/0024-93822.html",
+    "primary_http_status": 404,
+    "url": "http://sh148.org/web/shlaw/35787.htm",
+    "http_status": 200,
+    "title": "市环保局公布2015年1月上海市空气质量月报",
+    "source_label": "上海市政府",
+    "official_units_reported_in_mirror": 17,
+    "dc_axis": "PM2.5 values compared after excluding Zhabei: 16 matched, 0 mismatched",
+    "matched": 16,
+    "note": "Non-official secondary mirror used only as corroboration because the official URL is unavailable; not counted as a primary official check."
+  },
+  "administrative_boundary": {
+    "months": [
+      "2014-07",
+      "2014-08",
+      "2014-09",
+      "2014-10",
+      "2014-11",
+      "2014-12",
+      "2015-01",
+      "2015-02",
+      "2015-03",
+      "2015-04",
+      "2015-05",
+      "2015-06",
+      "2015-07",
+      "2015-08",
+      "2015-09",
+      "2015-10",
+      "2015-11",
+      "2015-12"
+    ],
+    "month_count": 18,
+    "dataset_rows_in_window": 288,
+    "official_report_units_per_month": 17,
+    "dataset_district_rows_per_month": 16,
+    "finding": "During 2014-07..2015-12 the official reports separately list former Jing'an and Zhabei. In every checked month the dataset label Jing'an matches the official pre-merger Jing'an value (not an average of Jing'an and Zhabei); Zhabei is absent from the dataset original sheet. From 2016-01 the reports show 16 district units and match. Thus Jing'an does not denote one consistent administrative geography across the panel; calling all rows the current 16 districts or a backcast to current 16 districts is not supported.",
+    "quote": {
+      "month": "2015-12",
+      "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160120/0024-97415.html",
+      "text": "为保证数据可比，本月静安区与闸北区仍分别统计。"
+    },
+    "example": {
+      "month": "2015-12",
+      "dataset_jingan": 81,
+      "official_old_jingan": 81,
+      "official_zhabei": 88,
+      "not_the_post_merge_16_district_definition": true
+    },
+    "source_evidence_note": "All 18 months: primary pages except 2015-01 (mirror only) show 17 units. Workbook 2015-12 Jing'an=81 equals old Jing'an=81, while Zhabei=88 is absent."
+  },
+  "source_metadata_anomaly": {
+    "month": "2014-10",
+    "affected_district": "Yangpu",
+    "row_Sources": "[133]",
+    "other_15_districts_Sources": "[132]",
+    "explanation": "[133] is the September 2014 monthly report, whereas [132] is October 2014. Yangpu's 2014-10 PM2.5 nevertheless matched the October report (this is a citation-label inconsistency, not a value mismatch).",
+    "impact": "Minor bookkeeping anomaly; flag but no numerical change."
+  },
+  "official_quotes": [
+    {
+      "month": "2022-04",
+      "question": "Why do three official values not appear?",
+      "text": "2022年4月，长宁区、崇明区和虹口区因受新冠疫情影响，当月空气质量监测数据有效天数不足，因此未对上述三个区开展环境空气质量评价。",
+      "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220525/6d9646fe9a494a4b8cfff98c96f56d6c.html"
+    },
+    {
+      "month": "2015-12",
+      "text": "为保证数据可比，本月静安区与闸北区仍分别统计。",
+      "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160120/0024-97415.html"
+    },
+    {
+      "month": "2022-06",
+      "text": "官方月报表中虹口区的 PM2.5 月均浓度显示为缺失（表格该行以 “- -” 表示）。",
+      "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220720/ea96cfafee83416189965c9e1f23af30.html"
+    },
+    {
+      "month": "2022-07",
+      "text": "官方月报表中虹口区的 PM2.5 月均浓度显示为缺失（表格该行以 “- -” 表示）。",
+      "url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220824/0c2f9f15800041f2a0aea88a83a7c928.html"
+    }
+  ],
+  "monthly_report_audit": [
+    {
+      "month": "2014-07",
+      "dataset_source_ref_sets": [
+        [
+          135
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20140826/0024-92054.html"
+      ],
+      "monthly_report_ref": 135,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20140826/0024-92054.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2014-08",
+      "dataset_source_ref_sets": [
+        [
+          134
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20140916/0024-92156.html"
+      ],
+      "monthly_report_ref": 134,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20140916/0024-92156.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2014-09",
+      "dataset_source_ref_sets": [
+        [
+          133
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20141020/0024-92591.html"
+      ],
+      "monthly_report_ref": 133,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20141020/0024-92591.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2014-10",
+      "dataset_source_ref_sets": [
+        [
+          132
+        ],
+        [
+          133
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20141117/0024-92958.html",
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20141020/0024-92591.html"
+      ],
+      "monthly_report_ref": 132,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20141117/0024-92958.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2014-11",
+      "dataset_source_ref_sets": [
+        [
+          131
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20141221/0024-93349.html"
+      ],
+      "monthly_report_ref": 131,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20141221/0024-93349.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2014-12",
+      "dataset_source_ref_sets": [
+        [
+          130
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150115/0024-93548.html"
+      ],
+      "monthly_report_ref": 130,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150115/0024-93548.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-01",
+      "dataset_source_ref_sets": [
+        [
+          129
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150215/0024-93822.html"
+      ],
+      "monthly_report_ref": 129,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150215/0024-93822.html",
+      "http_status": 404,
+      "initial_scan": {
+        "n": 0,
+        "extra": false,
+        "missing": [
+          "Baoshan",
+          "Changning",
+          "Chongming",
+          "Fengxian",
+          "Hongkou",
+          "Huangpu",
+          "Jiading",
+          "Jing'an",
+          "Jinshan",
+          "Minhang",
+          "Pudong",
+          "Putuo",
+          "Qingpu",
+          "Songjiang",
+          "Xuhui",
+          "Yangpu"
+        ],
+        "mismatch_count": 0
+      },
+      "verification_basis": "secondary_mirror_only",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "secondary_mirror_url": "http://sh148.org/web/shlaw/35787.htm",
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-02",
+      "dataset_source_ref_sets": [
+        [
+          128
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150319/0024-94164.html"
+      ],
+      "monthly_report_ref": 128,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150319/0024-94164.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-03",
+      "dataset_source_ref_sets": [
+        [
+          127
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150419/0024-94474.html"
+      ],
+      "monthly_report_ref": 127,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150419/0024-94474.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-04",
+      "dataset_source_ref_sets": [
+        [
+          126
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150518/0024-94902.html"
+      ],
+      "monthly_report_ref": 126,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150518/0024-94902.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-05",
+      "dataset_source_ref_sets": [
+        [
+          125
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150618/0024-95283.html"
+      ],
+      "monthly_report_ref": 125,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150618/0024-95283.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-06",
+      "dataset_source_ref_sets": [
+        [
+          124
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150719/0024-97026.html"
+      ],
+      "monthly_report_ref": 124,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150719/0024-97026.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-07",
+      "dataset_source_ref_sets": [
+        [
+          123
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150820/0024-95908.html"
+      ],
+      "monthly_report_ref": 123,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150820/0024-95908.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-08",
+      "dataset_source_ref_sets": [
+        [
+          122
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150921/0024-96223.html"
+      ],
+      "monthly_report_ref": 122,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20150921/0024-96223.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-09",
+      "dataset_source_ref_sets": [
+        [
+          121
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20151021/0024-96472.html"
+      ],
+      "monthly_report_ref": 121,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20151021/0024-96472.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-10",
+      "dataset_source_ref_sets": [
+        [
+          120
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20151117/0024-96690.html"
+      ],
+      "monthly_report_ref": 120,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20151117/0024-96690.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-11",
+      "dataset_source_ref_sets": [
+        [
+          119
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20151216/0024-96998.html"
+      ],
+      "monthly_report_ref": 119,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20151216/0024-96998.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2015-12",
+      "dataset_source_ref_sets": [
+        [
+          118
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160120/0024-97415.html"
+      ],
+      "monthly_report_ref": 118,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160120/0024-97415.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 17,
+        "extra": true,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 17,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "admin_boundary_flag": "legacy_17_unit_reporting; dataset Jing'an is legacy Jing'an; Zhabei omitted"
+    },
+    {
+      "month": "2016-01",
+      "dataset_source_ref_sets": [
+        [
+          117
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160218/0024-97740.html"
+      ],
+      "monthly_report_ref": 117,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160218/0024-97740.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-02",
+      "dataset_source_ref_sets": [
+        [
+          116
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160320/0024-98144.html"
+      ],
+      "monthly_report_ref": 116,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160320/0024-98144.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-03",
+      "dataset_source_ref_sets": [
+        [
+          115
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160419/0024-98487.html"
+      ],
+      "monthly_report_ref": 115,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160419/0024-98487.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-04",
+      "dataset_source_ref_sets": [
+        [
+          114
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160517/0024-98816.html"
+      ],
+      "monthly_report_ref": 114,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160517/0024-98816.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-05",
+      "dataset_source_ref_sets": [
+        [
+          113
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160619/0024-99278.html"
+      ],
+      "monthly_report_ref": 113,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160619/0024-99278.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-06",
+      "dataset_source_ref_sets": [
+        [
+          112
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160718/0024-99800.html"
+      ],
+      "monthly_report_ref": 112,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160718/0024-99800.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-07",
+      "dataset_source_ref_sets": [
+        [
+          111
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160816/0024-100232.html"
+      ],
+      "monthly_report_ref": 111,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160816/0024-100232.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-08",
+      "dataset_source_ref_sets": [
+        [
+          110
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160917/0024-100580.html"
+      ],
+      "monthly_report_ref": 110,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20160917/0024-100580.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-09",
+      "dataset_source_ref_sets": [
+        [
+          109
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20161013/0024-100813.html"
+      ],
+      "monthly_report_ref": 109,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20161013/0024-100813.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-10",
+      "dataset_source_ref_sets": [
+        [
+          108
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20161116/0024-101408.html"
+      ],
+      "monthly_report_ref": 108,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20161116/0024-101408.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-11",
+      "dataset_source_ref_sets": [
+        [
+          107
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20161212/0024-102106.html"
+      ],
+      "monthly_report_ref": 107,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20161212/0024-102106.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2016-12",
+      "dataset_source_ref_sets": [
+        [
+          106
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170115/0024-102604.html"
+      ],
+      "monthly_report_ref": 106,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170115/0024-102604.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-01",
+      "dataset_source_ref_sets": [
+        [
+          105
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170215/0024-103038.html"
+      ],
+      "monthly_report_ref": 105,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170215/0024-103038.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-02",
+      "dataset_source_ref_sets": [
+        [
+          104
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170316/0024-103379.html"
+      ],
+      "monthly_report_ref": 104,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170316/0024-103379.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-03",
+      "dataset_source_ref_sets": [
+        [
+          103
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170416/0024-103829.html"
+      ],
+      "monthly_report_ref": 103,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170416/0024-103829.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-04",
+      "dataset_source_ref_sets": [
+        [
+          102
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170517/0024-104365.html"
+      ],
+      "monthly_report_ref": 102,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170517/0024-104365.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-05",
+      "dataset_source_ref_sets": [
+        [
+          101
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170618/0024-104725.html"
+      ],
+      "monthly_report_ref": 101,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170618/0024-104725.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-06",
+      "dataset_source_ref_sets": [
+        [
+          100
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170716/0024-105159.html"
+      ],
+      "monthly_report_ref": 100,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170716/0024-105159.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-07",
+      "dataset_source_ref_sets": [
+        [
+          99
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170817/0024-105597.html"
+      ],
+      "monthly_report_ref": 99,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170817/0024-105597.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-08",
+      "dataset_source_ref_sets": [
+        [
+          98
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170914/0024-106198.html"
+      ],
+      "monthly_report_ref": 98,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20170914/0024-106198.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-09",
+      "dataset_source_ref_sets": [
+        [
+          97
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20171018/0024-106623.html"
+      ],
+      "monthly_report_ref": 97,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20171018/0024-106623.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-10",
+      "dataset_source_ref_sets": [
+        [
+          96
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20171119/0024-107085.html"
+      ],
+      "monthly_report_ref": 96,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20171119/0024-107085.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-11",
+      "dataset_source_ref_sets": [
+        [
+          95
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20171220/0024-107562.html"
+      ],
+      "monthly_report_ref": 95,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20171220/0024-107562.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2017-12",
+      "dataset_source_ref_sets": [
+        [
+          94
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180129/0024-108384.html"
+      ],
+      "monthly_report_ref": 94,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180129/0024-108384.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-01",
+      "dataset_source_ref_sets": [
+        [
+          93
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180226/0024-108887.html"
+      ],
+      "monthly_report_ref": 93,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180226/0024-108887.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-02",
+      "dataset_source_ref_sets": [
+        [
+          92
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180321/0024-109392.html"
+      ],
+      "monthly_report_ref": 92,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180321/0024-109392.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-03",
+      "dataset_source_ref_sets": [
+        [
+          91
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180424/0024-110205.html"
+      ],
+      "monthly_report_ref": 91,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180424/0024-110205.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-04",
+      "dataset_source_ref_sets": [
+        [
+          90
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180523/0024-110737.html"
+      ],
+      "monthly_report_ref": 90,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180523/0024-110737.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-05",
+      "dataset_source_ref_sets": [
+        [
+          89
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180619/0024-111336.html"
+      ],
+      "monthly_report_ref": 89,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180619/0024-111336.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-06",
+      "dataset_source_ref_sets": [
+        [
+          88
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180723/0024-111963.html"
+      ],
+      "monthly_report_ref": 88,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180723/0024-111963.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-07",
+      "dataset_source_ref_sets": [
+        [
+          87
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180822/0024-112713.html"
+      ],
+      "monthly_report_ref": 87,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180822/0024-112713.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-08",
+      "dataset_source_ref_sets": [
+        [
+          86
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180920/0024-113204.html"
+      ],
+      "monthly_report_ref": 86,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20180920/0024-113204.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-09",
+      "dataset_source_ref_sets": [
+        [
+          85
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20181028/0024-113675.html"
+      ],
+      "monthly_report_ref": 85,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20181028/0024-113675.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-10",
+      "dataset_source_ref_sets": [
+        [
+          84
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20181126/0024-114156.html"
+      ],
+      "monthly_report_ref": 84,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20181126/0024-114156.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-11",
+      "dataset_source_ref_sets": [
+        [
+          83
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20181225/0024-114572.html"
+      ],
+      "monthly_report_ref": 83,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20181225/0024-114572.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2018-12",
+      "dataset_source_ref_sets": [
+        [
+          82
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190127/0024-115079.html"
+      ],
+      "monthly_report_ref": 82,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190127/0024-115079.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-01",
+      "dataset_source_ref_sets": [
+        [
+          81
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190226/0024-115608.html"
+      ],
+      "monthly_report_ref": 81,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190226/0024-115608.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-02",
+      "dataset_source_ref_sets": [
+        [
+          80
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/1d16b98a05254b668dae558133f040e9.html"
+      ],
+      "monthly_report_ref": 80,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/1d16b98a05254b668dae558133f040e9.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-03",
+      "dataset_source_ref_sets": [
+        [
+          79
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190423/0024-116319.html"
+      ],
+      "monthly_report_ref": 79,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190423/0024-116319.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-04",
+      "dataset_source_ref_sets": [
+        [
+          78
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/7f6fb5357e61457c983b08936428f442.html"
+      ],
+      "monthly_report_ref": 78,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/7f6fb5357e61457c983b08936428f442.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-05",
+      "dataset_source_ref_sets": [
+        [
+          77
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190625/0024-117262.html"
+      ],
+      "monthly_report_ref": 77,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190625/0024-117262.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-06",
+      "dataset_source_ref_sets": [
+        [
+          76
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190716/0024-117572.html"
+      ],
+      "monthly_report_ref": 76,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190716/0024-117572.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-07",
+      "dataset_source_ref_sets": [
+        [
+          75
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/6b7fca7c163b47c29ba88f498269ee0f.html"
+      ],
+      "monthly_report_ref": 75,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/6b7fca7c163b47c29ba88f498269ee0f.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-08",
+      "dataset_source_ref_sets": [
+        [
+          74
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190922/0024-118582.html"
+      ],
+      "monthly_report_ref": 74,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20190922/0024-118582.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-09",
+      "dataset_source_ref_sets": [
+        [
+          73
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/34ee3cca2a4244508a38e73d0765b75d.html"
+      ],
+      "monthly_report_ref": 73,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/34ee3cca2a4244508a38e73d0765b75d.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-10",
+      "dataset_source_ref_sets": [
+        [
+          72
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20191128/0024-139911.html"
+      ],
+      "monthly_report_ref": 72,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20191128/0024-139911.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-11",
+      "dataset_source_ref_sets": [
+        [
+          71
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20191229/0024-140269.html"
+      ],
+      "monthly_report_ref": 71,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20191229/0024-140269.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2019-12",
+      "dataset_source_ref_sets": [
+        [
+          70
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20200121/0024-140574.html"
+      ],
+      "monthly_report_ref": 70,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20200121/0024-140574.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-01",
+      "dataset_source_ref_sets": [
+        [
+          69
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20200226/0024-140926.html"
+      ],
+      "monthly_report_ref": 69,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20200226/0024-140926.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-02",
+      "dataset_source_ref_sets": [
+        [
+          68
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/13ba98d9f7c1492a95f4cf9b197c28d0.html"
+      ],
+      "monthly_report_ref": 68,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/13ba98d9f7c1492a95f4cf9b197c28d0.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-03",
+      "dataset_source_ref_sets": [
+        [
+          67
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1272/hbzhywpt1023/20200525/2383c798173e460187949243751c81fe.html"
+      ],
+      "monthly_report_ref": 67,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1272/hbzhywpt1023/20200525/2383c798173e460187949243751c81fe.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 0,
+        "extra": false,
+        "missing": [
+          "Huangpu",
+          "Jing'an",
+          "Xuhui",
+          "Changning",
+          "Putuo",
+          "Hongkou",
+          "Yangpu",
+          "Baoshan",
+          "Minhang",
+          "Pudong",
+          "Jiading",
+          "Jinshan",
+          "Songjiang",
+          "Fengxian",
+          "Qingpu",
+          "Chongming"
+        ],
+        "mismatch_count": 0
+      },
+      "verification_basis": "official_alternate_page",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "replacement_official_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/8308ff7145db4bfd91015e79aa9dd1ef.html"
+    },
+    {
+      "month": "2020-04",
+      "dataset_source_ref_sets": [
+        [
+          66
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/b200eb00aee94b89ac7bbd555e656d55.html"
+      ],
+      "monthly_report_ref": 66,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/b200eb00aee94b89ac7bbd555e656d55.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-05",
+      "dataset_source_ref_sets": [
+        [
+          65
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/09701d93f5a44b99b518c6638b6253f5.html"
+      ],
+      "monthly_report_ref": 65,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/09701d93f5a44b99b518c6638b6253f5.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-06",
+      "dataset_source_ref_sets": [
+        [
+          64
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/66d9b07b962940e2828c39f8a5bcc0b5.html"
+      ],
+      "monthly_report_ref": 64,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/66d9b07b962940e2828c39f8a5bcc0b5.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-07",
+      "dataset_source_ref_sets": [
+        [
+          63
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/d8aff1d05b2e453a9e2f30982121c084.html"
+      ],
+      "monthly_report_ref": 63,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/d8aff1d05b2e453a9e2f30982121c084.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-08",
+      "dataset_source_ref_sets": [
+        [
+          62
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/7fd54dd09b374d77b221600737917b5e.html"
+      ],
+      "monthly_report_ref": 62,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/7fd54dd09b374d77b221600737917b5e.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-09",
+      "dataset_source_ref_sets": [
+        [
+          61
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/kqzlyb/20201030/e89e0a7e2d5f42b082b24ed963f7c14f.html"
+      ],
+      "monthly_report_ref": 61,
+      "monthly_report_url": "https://sthj.sh.gov.cn/kqzlyb/20201030/e89e0a7e2d5f42b082b24ed963f7c14f.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-10",
+      "dataset_source_ref_sets": [
+        [
+          60
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20201124/e8a188be8f0b4eb78005f4e394b481be.html"
+      ],
+      "monthly_report_ref": 60,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20201124/e8a188be8f0b4eb78005f4e394b481be.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-11",
+      "dataset_source_ref_sets": [
+        [
+          59
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20201225/6c7f91c853904d318367614b85d1118e.html"
+      ],
+      "monthly_report_ref": 59,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20201225/6c7f91c853904d318367614b85d1118e.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2020-12",
+      "dataset_source_ref_sets": [
+        [
+          58
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210125/a2502336062846d6871609ac9ef0c946.html"
+      ],
+      "monthly_report_ref": 58,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210125/a2502336062846d6871609ac9ef0c946.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-01",
+      "dataset_source_ref_sets": [
+        [
+          57
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210302/374976cc0889465786923d3bc8321b25.html"
+      ],
+      "monthly_report_ref": 57,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210302/374976cc0889465786923d3bc8321b25.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 16
+      },
+      "verification_basis": "header_aware_reparse",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "reparse": {
+        "n_values": 16,
+        "matched": 16,
+        "official_values_pm25": [
+          [
+            "崇明区",
+            36
+          ],
+          [
+            "黄浦区",
+            37
+          ],
+          [
+            "浦东新区",
+            38
+          ],
+          [
+            "奉贤区",
+            38
+          ],
+          [
+            "虹口区",
+            38
+          ],
+          [
+            "静安区",
+            38
+          ],
+          [
+            "闵行区",
+            39
+          ],
+          [
+            "松江区",
+            39
+          ],
+          [
+            "长宁区",
+            39
+          ],
+          [
+            "嘉定区",
+            40
+          ],
+          [
+            "宝山区",
+            40
+          ],
+          [
+            "杨浦区",
+            40
+          ],
+          [
+            "徐汇区",
+            40
+          ],
+          [
+            "普陀区",
+            41
+          ],
+          [
+            "金山区",
+            43
+          ],
+          [
+            "青浦区",
+            44
+          ]
+        ],
+        "mismatches": []
+      }
+    },
+    {
+      "month": "2021-02",
+      "dataset_source_ref_sets": [
+        [
+          56
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210401/ad0d8c0bd3134239ac73202573f4275e.html"
+      ],
+      "monthly_report_ref": 56,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210401/ad0d8c0bd3134239ac73202573f4275e.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-03",
+      "dataset_source_ref_sets": [
+        [
+          55
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210430/ba07993d25184de88b20d0597e7b393d.html"
+      ],
+      "monthly_report_ref": 55,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210430/ba07993d25184de88b20d0597e7b393d.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-04",
+      "dataset_source_ref_sets": [
+        [
+          54
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210526/771a3c89cfe64ad5812c9512dc976f22.html"
+      ],
+      "monthly_report_ref": 54,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210526/771a3c89cfe64ad5812c9512dc976f22.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-05",
+      "dataset_source_ref_sets": [
+        [
+          53
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210621/08737bc8f8f746bf8cd7b714fbdad34c.html"
+      ],
+      "monthly_report_ref": 53,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210621/08737bc8f8f746bf8cd7b714fbdad34c.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-06",
+      "dataset_source_ref_sets": [
+        [
+          52
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210722/3cad913cee35442188f3f954aa5c2498.html"
+      ],
+      "monthly_report_ref": 52,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210722/3cad913cee35442188f3f954aa5c2498.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-07",
+      "dataset_source_ref_sets": [
+        [
+          51
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210818/237ddd19bd5b4bb9a7925364138113e4.html"
+      ],
+      "monthly_report_ref": 51,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210818/237ddd19bd5b4bb9a7925364138113e4.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-08",
+      "dataset_source_ref_sets": [
+        [
+          50
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210926/c4c4f00bbc52477d9e5bca5aed6bdebf.html"
+      ],
+      "monthly_report_ref": 50,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20210926/c4c4f00bbc52477d9e5bca5aed6bdebf.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-09",
+      "dataset_source_ref_sets": [
+        [
+          49
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20211025/d91d700bc9774ef0bc154305ec438361.html"
+      ],
+      "monthly_report_ref": 49,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20211025/d91d700bc9774ef0bc154305ec438361.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-10",
+      "dataset_source_ref_sets": [
+        [
+          48
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20211123/9b61a65999d14670a7a6d34fdd559fec.html"
+      ],
+      "monthly_report_ref": 48,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20211123/9b61a65999d14670a7a6d34fdd559fec.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-11",
+      "dataset_source_ref_sets": [
+        [
+          47
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20211222/ca4d7c9694b54b66978b1bc4f2dad08f.html"
+      ],
+      "monthly_report_ref": 47,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20211222/ca4d7c9694b54b66978b1bc4f2dad08f.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2021-12",
+      "dataset_source_ref_sets": [
+        [
+          46
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220119/526fd6a3b731423fa6779b85292e7c58.html"
+      ],
+      "monthly_report_ref": 46,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220119/526fd6a3b731423fa6779b85292e7c58.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-01",
+      "dataset_source_ref_sets": [
+        [
+          45,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220222/51cf1561ee5444c4a2ba62b6b8042e6a.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 45,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220222/51cf1561ee5444c4a2ba62b6b8042e6a.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-02",
+      "dataset_source_ref_sets": [
+        [
+          44,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220331/f931fbf1ac084580b91d0302bf1d38aa.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 44,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220331/f931fbf1ac084580b91d0302bf1d38aa.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-03",
+      "dataset_source_ref_sets": [
+        [
+          43,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220424/b19aed00b757436eae02de6d089087fc.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 43,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220424/b19aed00b757436eae02de6d089087fc.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 16
+      },
+      "verification_basis": "header_aware_reparse",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "reparse": {
+        "n_values": 16,
+        "matched": 16,
+        "official_values_pm25": [
+          [
+            "长宁区",
+            28
+          ],
+          [
+            "浦东新区",
+            28
+          ],
+          [
+            "奉贤区",
+            28
+          ],
+          [
+            "崇明区",
+            29
+          ],
+          [
+            "普陀区",
+            30
+          ],
+          [
+            "黄浦区",
+            30
+          ],
+          [
+            "虹口区",
+            30
+          ],
+          [
+            "金山区",
+            30
+          ],
+          [
+            "宝山区",
+            31
+          ],
+          [
+            "杨浦区",
+            31
+          ],
+          [
+            "静安区",
+            31
+          ],
+          [
+            "徐汇区",
+            31
+          ],
+          [
+            "闵行区",
+            31
+          ],
+          [
+            "松江区",
+            33
+          ],
+          [
+            "嘉定区",
+            33
+          ],
+          [
+            "青浦区",
+            33
+          ]
+        ],
+        "mismatches": []
+      }
+    },
+    {
+      "month": "2022-04",
+      "dataset_source_ref_sets": [
+        [
+          42,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220525/6d9646fe9a494a4b8cfff98c96f56d6c.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 42,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220525/6d9646fe9a494a4b8cfff98c96f56d6c.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 13,
+        "extra": false,
+        "missing": [
+          "Changning",
+          "Hongkou",
+          "Chongming"
+        ],
+        "mismatch_count": 13
+      },
+      "verification_basis": "header_aware_reparse",
+      "official_units": 16,
+      "matched_to_dataset": 13,
+      "official_pm25_not_reported": [
+        "Changning",
+        "Hongkou",
+        "Chongming"
+      ],
+      "final_mismatches": [],
+      "reparse": {
+        "n_values": 13,
+        "matched": 13,
+        "official_values_pm25": [
+          [
+            "浦东新区",
+            22
+          ],
+          [
+            "普陀区",
+            23
+          ],
+          [
+            "徐汇区",
+            24
+          ],
+          [
+            "闵行区",
+            24
+          ],
+          [
+            "奉贤区",
+            24
+          ],
+          [
+            "宝山区",
+            24
+          ],
+          [
+            "黄浦区",
+            24
+          ],
+          [
+            "杨浦区",
+            24
+          ],
+          [
+            "金山区",
+            25
+          ],
+          [
+            "静安区",
+            25
+          ],
+          [
+            "嘉定区",
+            26
+          ],
+          [
+            "青浦区",
+            26
+          ],
+          [
+            "松江区",
+            27
+          ]
+        ],
+        "mismatches": []
+      }
+    },
+    {
+      "month": "2022-05",
+      "dataset_source_ref_sets": [
+        [
+          41,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220623/24cdf2d2635944cea64b5bd5be4f0d4e.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 41,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220623/24cdf2d2635944cea64b5bd5be4f0d4e.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-06",
+      "dataset_source_ref_sets": [
+        [
+          40,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220720/ea96cfafee83416189965c9e1f23af30.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 40,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220720/ea96cfafee83416189965c9e1f23af30.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 15,
+        "extra": false,
+        "missing": [
+          "Hongkou"
+        ],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 15,
+      "official_pm25_not_reported": [
+        "Hongkou"
+      ],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-07",
+      "dataset_source_ref_sets": [
+        [
+          39,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220824/0c2f9f15800041f2a0aea88a83a7c928.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 39,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220824/0c2f9f15800041f2a0aea88a83a7c928.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 15,
+        "extra": false,
+        "missing": [
+          "Hongkou"
+        ],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 15,
+      "official_pm25_not_reported": [
+        "Hongkou"
+      ],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-08",
+      "dataset_source_ref_sets": [
+        [
+          38,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220929/a1b9a8cff42849a88ea7d286084a1255.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 38,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20220929/a1b9a8cff42849a88ea7d286084a1255.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-09",
+      "dataset_source_ref_sets": [
+        [
+          37,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20221021/57bdfca2f019453d88e38e28149c11b5.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 37,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20221021/57bdfca2f019453d88e38e28149c11b5.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-10",
+      "dataset_source_ref_sets": [
+        [
+          36,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20221128/5abefa6d8c0d4e2b94e2b2af88a5fdeb.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 36,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20221128/5abefa6d8c0d4e2b94e2b2af88a5fdeb.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-11",
+      "dataset_source_ref_sets": [
+        [
+          35,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20221227/d0d72b225f6b47279f57a1c1cc3fc339.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 35,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20221227/d0d72b225f6b47279f57a1c1cc3fc339.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2022-12",
+      "dataset_source_ref_sets": [
+        [
+          34,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230118/df53487b4d5d4b83acded0d0f90cb6d6.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 34,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230118/df53487b4d5d4b83acded0d0f90cb6d6.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-01",
+      "dataset_source_ref_sets": [
+        [
+          33,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230223/64844cfca95a4aeca8b6ea1bd5003c6c.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 33,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230223/64844cfca95a4aeca8b6ea1bd5003c6c.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-02",
+      "dataset_source_ref_sets": [
+        [
+          32,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230328/d7f6cad3a36e42de8ea98019e1feb6c8.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 32,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230328/d7f6cad3a36e42de8ea98019e1feb6c8.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-03",
+      "dataset_source_ref_sets": [
+        [
+          31,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230423/1a61a01c7c3c419e8b1ad9f133c5865b.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 31,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230423/1a61a01c7c3c419e8b1ad9f133c5865b.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-04",
+      "dataset_source_ref_sets": [
+        [
+          30,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230531/86e226dcd68547a4b15e32de2ba516f5.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 30,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230531/86e226dcd68547a4b15e32de2ba516f5.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-05",
+      "dataset_source_ref_sets": [
+        [
+          29,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230628/06bbec63bc364b17a466c8971e4a864c.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 29,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230628/06bbec63bc364b17a466c8971e4a864c.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-06",
+      "dataset_source_ref_sets": [
+        [
+          28,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230731/ca914ebe5fe54de18fdeefda0eab3148.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 28,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230731/ca914ebe5fe54de18fdeefda0eab3148.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-07",
+      "dataset_source_ref_sets": [
+        [
+          27,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230823/3edb4e7ab35441c486a14380ffc9e571.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 27,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230823/3edb4e7ab35441c486a14380ffc9e571.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-08",
+      "dataset_source_ref_sets": [
+        [
+          26,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230927/52d118d067a54011a7231d1179cfb0b3.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 26,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20230927/52d118d067a54011a7231d1179cfb0b3.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-09",
+      "dataset_source_ref_sets": [
+        [
+          25,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20231025/e97b6abab6dd40fd8996e8657995834b.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 25,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20231025/e97b6abab6dd40fd8996e8657995834b.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-10",
+      "dataset_source_ref_sets": [
+        [
+          24,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20231127/965f89024d2e45819496e0383f1a2734.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 24,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20231127/965f89024d2e45819496e0383f1a2734.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2023-11",
+      "dataset_source_ref_sets": [
+        [
+          23,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20231227/2409dc9011974f7a8c301a27e3721a4b.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 23,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20231227/2409dc9011974f7a8c301a27e3721a4b.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-01",
+      "dataset_source_ref_sets": [
+        [
+          21,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240314/9bae4a554cd749deb9bcd02e93b8d20e.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 22,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240226/203cd67bbc2046c8929281fd1536f273.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-02",
+      "dataset_source_ref_sets": [
+        [
+          20,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240314/9bae4a554cd749deb9bcd02e93b8d20e.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 21,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240314/9bae4a554cd749deb9bcd02e93b8d20e.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-02",
+      "dataset_source_ref_sets": [
+        [
+          20,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240314/9bae4a554cd749deb9bcd02e93b8d20e.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 21,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240314/9bae4a554cd749deb9bcd02e93b8d20e.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-03",
+      "dataset_source_ref_sets": [
+        [
+          19,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240422/9f81105167eb441dab21ef766c152dcb.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 19,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240422/9f81105167eb441dab21ef766c152dcb.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-04",
+      "dataset_source_ref_sets": [
+        [
+          18,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240520/ea50b93c0a904702850b5646aa52f75f.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 18,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240520/ea50b93c0a904702850b5646aa52f75f.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-05",
+      "dataset_source_ref_sets": [
+        [
+          17,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240628/bd2e6d0f962b462494d4633a0021c226.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 17,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240628/bd2e6d0f962b462494d4633a0021c226.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-06",
+      "dataset_source_ref_sets": [
+        [
+          16,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240717/b6e30efbdce14d7a9e86dbe44e136e87.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 16,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240717/b6e30efbdce14d7a9e86dbe44e136e87.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 0,
+        "extra": false,
+        "missing": [
+          "Huangpu",
+          "Jing'an",
+          "Xuhui",
+          "Changning",
+          "Putuo",
+          "Hongkou",
+          "Yangpu",
+          "Baoshan",
+          "Minhang",
+          "Pudong",
+          "Jiading",
+          "Jinshan",
+          "Songjiang",
+          "Fengxian",
+          "Qingpu",
+          "Chongming"
+        ],
+        "mismatch_count": 0
+      },
+      "verification_basis": "header_aware_reparse",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": [],
+      "reparse": {
+        "n_values": 16,
+        "matched": 16,
+        "official_values_pm25": [
+          [
+            "奉贤区",
+            19
+          ],
+          [
+            "崇明区",
+            18
+          ],
+          [
+            "长宁区",
+            18
+          ],
+          [
+            "杨浦区",
+            19
+          ],
+          [
+            "虹口区",
+            20
+          ],
+          [
+            "宝山区",
+            20
+          ],
+          [
+            "金山区",
+            20
+          ],
+          [
+            "普陀区",
+            20
+          ],
+          [
+            "浦东新区",
+            21
+          ],
+          [
+            "黄浦区",
+            21
+          ],
+          [
+            "徐汇区",
+            21
+          ],
+          [
+            "静安区",
+            21
+          ],
+          [
+            "闵行区",
+            21
+          ],
+          [
+            "嘉定区",
+            24
+          ],
+          [
+            "松江区",
+            23
+          ],
+          [
+            "青浦区",
+            23
+          ]
+        ],
+        "mismatches": []
+      }
+    },
+    {
+      "month": "2024-07",
+      "dataset_source_ref_sets": [
+        [
+          15,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240828/7e24d6a4d98b4527af1e89431d905d76.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 15,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240828/7e24d6a4d98b4527af1e89431d905d76.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-08",
+      "dataset_source_ref_sets": [
+        [
+          14,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240924/f345e0504a8a481da9c37f0749307351.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 14,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20240924/f345e0504a8a481da9c37f0749307351.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-09",
+      "dataset_source_ref_sets": [
+        [
+          13,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20241023/cae15162f22a48f68c6a1e18b2361ff8.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 13,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20241023/cae15162f22a48f68c6a1e18b2361ff8.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-10",
+      "dataset_source_ref_sets": [
+        [
+          12,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20241125/90457e77f2de49ddbf3ccb2db601c34f.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 12,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20241125/90457e77f2de49ddbf3ccb2db601c34f.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-11",
+      "dataset_source_ref_sets": [
+        [
+          11,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20241217/b8bb9038a4274ddbaa30f368b26d23e6.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 11,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20241217/b8bb9038a4274ddbaa30f368b26d23e6.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2024-12",
+      "dataset_source_ref_sets": [
+        [
+          10,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250113/8cef4d0aa67c41dc9d63af95fb39e85c.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 10,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250113/8cef4d0aa67c41dc9d63af95fb39e85c.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-01",
+      "dataset_source_ref_sets": [
+        [
+          9,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250224/8e7fe484109d4ae29c335726311467bc.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 9,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250224/8e7fe484109d4ae29c335726311467bc.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-02",
+      "dataset_source_ref_sets": [
+        [
+          8,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250317/a6362ecb3ea448278db0c12a84d9563a.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 8,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250317/a6362ecb3ea448278db0c12a84d9563a.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-03",
+      "dataset_source_ref_sets": [
+        [
+          7,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250427/5a17e7643fd444bcafb57bd2cb6778c6.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 7,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250427/5a17e7643fd444bcafb57bd2cb6778c6.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-04",
+      "dataset_source_ref_sets": [
+        [
+          6,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250528/d34b851f87534d6fac069589d71d92a1.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 6,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250528/d34b851f87534d6fac069589d71d92a1.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-05",
+      "dataset_source_ref_sets": [
+        [
+          5,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250612/4b50274595a04e4285abf03836d12452.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 5,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250612/4b50274595a04e4285abf03836d12452.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-06",
+      "dataset_source_ref_sets": [
+        [
+          4,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250717/786366cfaaae4180a43dde4fdb99f6a3.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 4,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250717/786366cfaaae4180a43dde4fdb99f6a3.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-07",
+      "dataset_source_ref_sets": [
+        [
+          3,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250825/6202a3d197c641a7b1f07786eb4410de.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 3,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250825/6202a3d197c641a7b1f07786eb4410de.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-08",
+      "dataset_source_ref_sets": [
+        [
+          2,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250911/dcca3dfdcaa943cd86af236373aaeaee.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 2,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20250911/dcca3dfdcaa943cd86af236373aaeaee.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    },
+    {
+      "month": "2025-09",
+      "dataset_source_ref_sets": [
+        [
+          1,
+          136
+        ]
+      ],
+      "dataset_source_urls": [
+        "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20251021/5b1e7a9afaf946ba940dbab57fdefb9d.html",
+        "https://sthj.sh.gov.cn"
+      ],
+      "monthly_report_ref": 1,
+      "monthly_report_url": "https://sthj.sh.gov.cn/hbzhywpt1143/hbzhywpt5156/20251021/5b1e7a9afaf946ba940dbab57fdefb9d.html",
+      "http_status": 200,
+      "initial_scan": {
+        "n": 16,
+        "extra": false,
+        "missing": [],
+        "mismatch_count": 0
+      },
+      "verification_basis": "direct_monthly_report",
+      "official_units": 16,
+      "matched_to_dataset": 16,
+      "official_pm25_not_reported": [],
+      "final_mismatches": []
+    }
+  ],
+  "summary": {
+    "months_in_source_list": 135,
+    "original_urls_http_200": 134,
+    "original_urls_http_404": 1,
+    "months_readable_from_original_url_after_header_reparse": 133,
+    "months_verified_after_official_alternate_page": 1,
+    "months_verified_only_from_secondary_mirror": 1,
+    "months_compared_against_primary_or_alternate_official_report": 134,
+    "official_report_values_compared": 2139,
+    "official_report_values_matched": 2139,
+    "official_report_values_mismatched": 0,
+    "official_pm25_values_not_reported_by_any_readable_official_monthly_report": 5,
+    "secondary_mirror_values_compared": 16,
+    "secondary_mirror_values_matched": 16,
+    "total_dataset_values": 2160,
+    "dataset_values_supported_by_primary_or_alternate_official_report": 2139,
+    "dataset_values_supported_only_by_secondary_mirror": 16,
+    "dataset_values_supported_only_by_source_136": 5,
+    "values_still_without_independent_monthly_report_support": 5,
+    "legacy_17_unit_months": 18,
+    "legacy_17_unit_dataset_rows": 288,
+    "verification_basis_counts": {
+      "direct_monthly_report": 129,
+      "secondary_mirror_only": 1,
+      "official_alternate_page": 1,
+      "header_aware_reparse": 4
+    }
+  }
+}

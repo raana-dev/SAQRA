@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "config_version": "p1-20261227",
+  "plan_version": "1.0",
+  "protocol_version": "0.1",
+  "dataset": {
+    "name": "2014年7月至2025年9月上海市及16个行政区时空连续空气质量数据集",
+    "short_name": "NESDC Shanghai 16-district air quality dataset, 2014-07 to 2025-09",
+    "authors": [
+      "邓伟",
+      "杨海霖",
+      "上海海事大学"
+    ],
+    "publisher": "国家生态科学数据中心",
+    "release_year": 2026,
+    "nesdc_detail_url": "https://www.nesdc.org.cn/sdo/detail?id=6ae95c1a7e281726cbd2b414",
+    "paper_doi": "10.1038/s41597-026-07922-9",
+    "cstr": "https://cstr.cn/15732.11.nesdc.ecodb.rs.airquality.shanghai",
+    "citation": "邓伟；杨海霖；上海海事大学. 2014年7月至2025年9月上海市及16个行政区时空连续空气质量数据集[DS/OL]. 国家生态科学数据中心, 2026. https://doi.org/10.1038/s41597-026-07922-9. https://cstr.cn/15732.11.nesdc.ecodb.rs.airquality.shanghai.",
+    "zenodo_version_record": 18017958,
+    "zenodo_concept_record": 18017957,
+    "zenodo_version_doi": "10.5281/zenodo.18017958",
+    "zenodo_concept_doi": "10.5281/zenodo.18017957",
+    "zenodo_record_url": "https://zenodo.org/records/18017958",
+    "zenodo_license_id": "cc-by-4.0",
+    "nesdc_license_display": "CC BY-NC 4.0",
+    "access_date": "2026-12-27",
+    "raw_path": "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx",
+    "raw_sheet": "District-level_Data(original)",
+    "raw_sha256": "693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2",
+    "raw_md5": "487b070ae4892854bee198e6e50af2e5",
+    "raw_bytes": 327296
+  },
+  "raw_fields": {
+    "year": "Year",
+    "month": "Month",
+    "district": "District",
+    "pm25": "PM2.5_mean"
+  },
+  "standard_columns": [
+    "date",
+    "year",
+    "month",
+    "district",
+    "pm25_ugm3"
+  ],
+  "units": {
+    "pm25_ugm3": "µg/m³"
+  },
+  "district_order": [
+    "Huangpu",
+    "Jing'an",
+    "Xuhui",
+    "Changning",
+    "Putuo",
+    "Hongkou",
+    "Yangpu",
+    "Baoshan",
+    "Minhang",
+    "Pudong",
+    "Jiading",
+    "Jinshan",
+    "Songjiang",
+    "Fengxian",
+    "Qingpu",
+    "Chongming"
+  ],
+  "district_zh_names": {
+    "Huangpu": "黄浦区",
+    "Jing'an": "静安区",
+    "Xuhui": "徐汇区",
+    "Changning": "长宁区",
+    "Putuo": "普陀区",
+    "Hongkou": "虹口区",
+    "Yangpu": "杨浦区",
+    "Baoshan": "宝山区",
+    "Minhang": "闵行区",
+    "Pudong": "浦东新区",
+    "Jiading": "嘉定区",
+    "Jinshan": "金山区",
+    "Songjiang": "松江区",
+    "Fengxian": "奉贤区",
+    "Qingpu": "青浦区",
+    "Chongming": "崇明区"
+  },
+  "panel_date_rule": "first day of the target month, stored as YYYY-MM-DD",
+  "panel_sort": [
+    "date:ascending",
+    "district:district_order"
+  ],
+  "windows": {
+    "D_all": {
+      "start": "2014-07-01",
+      "end": "2025-09-01",
+      "expected_months": 135,
+      "expected_rows": 2160
+    },
+    "D_full": {
+      "start": "2015-01-01",
+      "end": "2024-12-01",
+      "expected_months": 120,
+      "expected_rows": 1920
+    },
+    "Train": {
+      "start": "2019-01-01",
+      "end": "2022-12-01",
+      "expected_months": 48,
+      "expected_rows": 768
+    },
+    "Val": {
+      "start": "2023-01-01",
+      "end": "2023-12-01",
+      "expected_months": 12,
+      "expected_rows": 192
+    },
+    "Test": {
+      "start": "2024-01-01",
+      "end": "2025-09-01",
+      "expected_months": 21,
+      "expected_rows": 336
+    }
+  },
+  "quality_bounds": {
+    "pm25_ugm3_min_exclusive": 0,
+    "pm25_ugm3_max_sanity_inclusive": 500
+  },
+  "random_state": 42
+}

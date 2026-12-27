@@ -1,0 +1,7 @@
+# Raw source is local-only until the data-licence question in docs/05_data/provenance.md is resolved.
+data/raw/*.xlsx
+data/processed/pm25_panel.csv
+
+# Python caches
+__pycache__/
+*.pyc
