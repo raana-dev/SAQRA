@@ -265,15 +265,16 @@ class P5LockedTestContract(unittest.TestCase):
         self.assertEqual(res["recovery"]["post_scoring_presentation_repair"]["changed_analysis_logic"], False)
         self.assertEqual(res["recovery"]["post_scoring_presentation_repair"]["tables_or_predictions_changed"], False)
 
-    def test_07_final_state_g5_closed_and_p6_not_started(self):
-        self.assertEqual(self.state["current_phase"], "P5")
+    def test_07_final_state_g5_closed_and_p6_phase6_1_in_progress(self):
+        self.assertEqual(self.state["current_phase"], "P6")
         p5 = self.state["phases"]["P5"]
         p6 = self.state["phases"]["P6"]
         self.assertEqual(p5["status"], "done")
         self.assertEqual(p5["gate_status"], "passed")
         self.assertTrue(p5["evidence"])
-        self.assertEqual(p6["status"], "planned")
+        self.assertEqual(p6["status"], "in_progress")
         self.assertEqual(p6["gate_status"], "pending")
+        self.assertTrue(p6["evidence"])
         self.assertEqual(self.state["blocked_by"], [])
         self.assertEqual(self.state["awaiting_student"], [])
         self.assertTrue((ROOT / "docs/01_tracking/gates/G5.md").is_file())

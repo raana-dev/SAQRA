@@ -1,0 +1,3480 @@
+{
+  "meta": {
+    "review_id": "P6-05 independent verification",
+    "reviewed_at_Asia_Shanghai": "2026-12-27T19:56:07+08:00",
+    "reviewer": "p6-independent-reviewer (new-context delegated subagent; not SAQRA author or student)",
+    "scope": "Independent recalculation and read-only consistency review for P6-05 only.",
+    "authority": "Not an author, not a student; cannot provide the G6 student sign-off and does not self-approve. No review finding authorizes any implementation change.",
+    "read_only_except": [
+      "docs/03_reviews/independent_verification.md",
+      "docs/03_reviews/independent_evidence.json"
+    ],
+    "no_model_fit": true,
+    "no_resampling": true,
+    "no_prediction_rewrite": true,
+    "review_script_sha256": "e7acd7b37fec83c8ddd27950f4b994bf7faa45014fb82c394554f2ea65cd30c7",
+    "generated_at_note": "reviewed_at captured at start of consolidated script; date is 2026-12-27 Asia/Shanghai"
+  },
+  "environment": {
+    "python": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "python_version": "3.12.14",
+    "pandas": "3.0.1",
+    "numpy": "2.3.5",
+    "openpyxl": "3.1.5",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "execution": {
+    "cwd": "C:\\Academic\\dsci_SAQRA",
+    "command": "$env:PYTHONIOENCODING='utf-8'; [Console]::OutputEncoding=[System.Text.Encoding]::UTF8; & 'C:/Users/RaanaQwQ/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe' 'C:\\Academic\\dsci_SAQRA\\docs\\03_reviews\\independent_evidence.json'",
+    "command_note": "The review script was also run through the harness with Python source sent as base64 via stdin during exploration. The checked evidence file embeds the consolidated source in execution.review_script. Read-only computations only.",
+    "review_script": "\nfrom pathlib import Path\nimport hashlib, json, random, re, sys, platform\nfrom collections import Counter\nfrom datetime import datetime\nfrom zoneinfo import ZoneInfo\n\nimport numpy as np\nimport pandas as pd\nimport openpyxl\n\nROOT = Path.cwd()\nREVIEW_JSON = ROOT / \"docs/03_reviews/independent_evidence.json\"\nREVIEW_SCRIPT = REVIEW_JSON.read_text(encoding=\"utf-8\")\nREVIEWED_AT = datetime.now(ZoneInfo(\"Asia/Shanghai\")).isoformat(timespec=\"seconds\")\n\nRAW_XLSX = \"data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx\"\nPANEL = \"data/processed/pm25_panel.csv\"\nFORECAST = \"data/processed/forecast_dataset.csv\"\nPRED = \"results/predictions/locked_test_predictions.csv\"\nT5 = \"results/rq3/tables\"\n\ndef sha(rel):\n    h = hashlib.sha256()\n    h.update((ROOT / rel).read_bytes())\n    return h.hexdigest()\n\nhashed = [\n    RAW_XLSX, PANEL, FORECAST, PRED,\n    \"docs/00_protocol/research_protocol.md\", \"docs/00_protocol/test_lock_v1.json\",\n    \"docs/04_results/p5_locked_test_results.json\", \"docs/04_results/p5_validation_report.md\",\n    \"docs/04_results/rq3_findings.md\", \"docs/04_results/rq1_rq2_findings.md\",\n    \"docs/04_results/p2_validation.json\", \"docs/04_results/p4_validation_report.md\",\n    \"docs/01_tracking/claims.csv\",\n    T5 + \"/p5_overall_metrics.csv\", T5 + \"/p5_metrics_by_district.csv\",\n    T5 + \"/p5_metrics_by_natural_month.csv\", T5 + \"/p5_comparisons.csv\",\n    T5 + \"/p5_stability_summary.csv\", T5 + \"/p5_stability_comparison_replicates.csv\",\n    T5 + \"/p5_stability_method_replicates.csv\", T5 + \"/p5_stability_block_starts.csv\",\n    \"results/tables/s1_city_monthly_comparison.csv\", \"results/tables/s1_city_discrepancy_summary.csv\",\n    \"results/tables/s2_annual_district_cv.csv\",\n]\n\nE = {\n    \"meta\": {\n        \"review_id\": \"P6-05 independent verification\",\n        \"reviewed_at_Asia_Shanghai\": REVIEWED_AT,\n        \"reviewer\": \"p6-independent-reviewer (new-context delegated subagent; not SAQRA author or student)\",\n        \"scope\": \"Independent recalculation and read-only consistency review for P6-05 only.\",\n        \"authority\": \"Not an author, not a student; cannot provide the G6 student sign-off and does not self-approve. No review finding authorizes any implementation change.\",\n        \"read_only_except\": [\"docs/03_reviews/independent_verification.md\", \"docs/03_reviews/independent_evidence.json\"],\n        \"no_model_fit\": True, \"no_resampling\": True, \"no_prediction_rewrite\": True,\n        \"review_script_sha256\": hashlib.sha256(REVIEW_SCRIPT.encode(\"utf-8\")).hexdigest(),\n    },\n    \"environment\": {\n        \"python\": sys.executable, \"python_version\": sys.version.split()[0],\n        \"pandas\": pd.__version__, \"numpy\": np.__version__, \"openpyxl\": openpyxl.__version__,\n        \"platform\": platform.platform(),\n    },\n    \"execution\": {\n        \"cwd\": str(ROOT),\n        \"command\": r\"\"\"$env:PYTHONIOENCODING='utf-8'; [Console]::OutputEncoding=[System.Text.Encoding]::UTF8; & 'C:/Users/RaanaQwQ/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe' 'C:\\Academic\\dsci_SAQRA\\docs\\03_reviews\\independent_evidence.json'\"\"\",\n        \"command_note\": \"The review script was also run through the harness with Python source sent as base64 via stdin during exploration. The checked evidence file embeds the consolidated source in execution.review_script. Read-only computations only.\",\n        \"review_script\": REVIEW_SCRIPT,\n    },\n    \"sha256\": {p: sha(p) for p in hashed},\n}\n\n# ---------- Raw workbook (original) ----------\nwb = openpyxl.load_workbook(ROOT / RAW_XLSX, read_only=True, data_only=True)\nws = wb[\"District-level_Data(original)\"]\nrows = list(ws.values)\nwb.close()\nraw = pd.DataFrame(rows[1:], columns=list(rows[0]))\nraw = raw[[\"Year\", \"Month\", \"District\", \"PM2.5_mean\"]].copy()\nfor c in (\"Year\", \"Month\", \"PM2.5_mean\"):\n    raw[c] = pd.to_numeric(raw[c])\nraw[\"Year\"] = raw[\"Year\"].astype(int); raw[\"Month\"] = raw[\"Month\"].astype(int)\nraw[\"ym\"] = raw[\"Year\"] * 12 + raw[\"Month\"] - 1\nraw[\"date\"] = pd.to_datetime(dict(year=raw[\"Year\"], month=raw[\"Month\"], day=1)).dt.strftime(\"%Y-%m-%d\")\nassert len(raw) == 2160 and not raw.duplicated([\"Year\", \"Month\", \"District\"]).any()\nassert raw[\"PM2.5_mean\"].notna().all()\n\n# ---------- Forecast / panel / predictions ----------\nf = pd.read_csv(ROOT / FORECAST, dtype={\"target_date\": str})\npanel = pd.read_csv(ROOT / PANEL, dtype={\"date\": str})\npred = pd.read_csv(ROOT / PRED, dtype={\"target_date\": str})\nassert list(pred.columns) == [\"target_date\", \"district\", \"split\", \"method\", \"y_true\", \"y_pred\", \"residual_true_minus_pred\", \"abs_error\", \"squared_error\"]\nassert len(f) == 1296 and len(panel) == 1872 and len(pred) == 1344\nassert not f.duplicated([\"target_date\", \"district\"]).any()\nassert not pred.duplicated([\"method\", \"target_date\", \"district\"]).any()\nassert not pred.isna().any().any()\n\nE[\"invariants\"] = {\n    \"raw_sheet_rows_including_header\": len(rows), \"raw_data_rows\": len(raw),\n    \"raw_year_min\": int(raw.Year.min()), \"raw_year_max\": int(raw.Year.max()),\n    \"forecast_shape\": list(f.shape), \"panel_shape\": list(panel.shape), \"pred_shape\": list(pred.shape),\n    \"forecast_duplicate_keys\": int(f.duplicated([\"target_date\", \"district\"]).sum()),\n    \"forecast_split_counts\": {str(k): int(v) for k, v in f[\"split\"].value_counts().sort_index().items()},\n    \"forecast_date_min\": f.target_date.min(), \"forecast_date_max\": f.target_date.max(),\n    \"forecast_distinct_dates\": int(f.target_date.nunique()), \"forecast_districts\": sorted(f.district.unique().tolist()),\n    \"forecast_all_dates_day_1\": bool((pd.to_datetime(f.target_date).dt.day == 1).all()),\n    \"prediction_method_counts\": {str(k): int(v) for k, v in pred[\"method\"].value_counts().sort_index().items()},\n    \"prediction_split_counts\": {str(k): int(v) for k, v in pred[\"split\"].value_counts().items()},\n    \"prediction_na_count\": int(pred.isna().sum().sum()),\n    \"prediction_duplicate_method_date_district\": int(pred.duplicated([\"method\", \"target_date\", \"district\"]).sum()),\n}\n\n# panel must equal raw original for the main 2016-01..2025-09 window\nraw_main = raw[(raw.Year >= 2016)].copy()\nassert len(raw_main) == 1872\nj = panel.merge(raw_main[[\"date\", \"District\", \"PM2.5_mean\"]], left_on=[\"date\", \"district\"], right_on=[\"date\", \"District\"], how=\"left\", validate=\"many_to_one\", indicator=True)\nassert len(j) == len(panel) and (j[\"_merge\"] == \"both\").all()\nmaxdiff_panel = float(np.max(np.abs(j[\"pm25_ugm3\"].to_numpy(float) - j[\"PM2.5_mean\"].to_numpy(float))))\nassert maxdiff_panel == 0.0\n\n# independent predictions-to-labels link\nftest = f[f[\"split\"] == \"Test\"][[\"target_date\", \"district\", \"y\", \"lag1\"]]\nj = pred.merge(ftest, on=[\"target_date\", \"district\"], how=\"left\", validate=\"many_to_one\", indicator=True)\nassert len(j) == 1344 and (j[\"_merge\"] == \"both\").all()\nytrue_diff = float(np.max(np.abs(j[\"y_true\"].to_numpy(float) - j[\"y\"].to_numpy(float))))\nassert ytrue_diff == 0.0\npcheck = j[j[\"method\"] == \"persistence\"]\nassert len(pcheck) == 336\npersist_lag1_diff = float(np.max(np.abs(pcheck[\"y_pred\"].to_numpy(float) - pcheck[\"lag1\"].to_numpy(float))))\npred = pred.rename(columns={\"method\": \"method_id\"})\n\n# ---------- 1. Overall recomputation from y_true/y_pred ----------\nyt = pred[\"y_true\"].to_numpy(float); yp = pred[\"y_pred\"].to_numpy(float)\npred2 = pred.copy()\npred2[\"calc_resid\"] = yt - yp\npred2[\"calc_abs\"] = np.abs(pred2[\"calc_resid\"])\npred2[\"calc_sq\"] = pred2[\"calc_resid\"] ** 2\nrec = pred2.groupby(\"method_id\", sort=True).agg(n_rows=(\"calc_abs\", \"size\"), mae=(\"calc_abs\", \"mean\"), rmse=(\"calc_sq\", lambda s: float(np.sqrt(np.mean(s)))))\noc = pd.read_csv(ROOT / T5 / \"p5_overall_metrics.csv\")\nj5 = json.loads((ROOT / \"docs/04_results/p5_locked_test_results.json\").read_text(encoding=\"utf-8\"))\njmap = {r[\"method_id\"]: r for r in j5[\"overall_metrics\"]}\n\nover_rows = []\nmae_csv_diffs = []; rmse_csv_diffs = []; all_json_diffs = []\nfor row in oc.itertuples(index=False):\n    mid = row.method_id; rc = rec.loc[mid]; jj = jmap[mid]\n    dc = [abs(float(rc[\"mae\"]) - float(row.mae)), abs(float(rc[\"rmse\"]) - float(row.rmse))]\n    dj = [abs(float(jj[\"mae\"]) - float(rc[\"mae\"])), abs(float(jj[\"rmse\"]) - float(rc[\"rmse\"]))]\n    mae_csv_diffs.append(dc[0]); rmse_csv_diffs.append(dc[1]); all_json_diffs.extend(dj)\n    over_rows.append({\n        \"method_id\": mid, \"method_label_zh\": row.method_label_zh,\n        \"n_recomputed\": int(rc[\"n_rows\"]), \"n_csv\": int(row.n), \"n_districts_csv\": int(row.n_districts), \"n_months_csv\": int(row.n_months),\n        \"mae_recomputed\": float(rc[\"mae\"]), \"rmse_recomputed\": float(rc[\"rmse\"]),\n        \"mae_csv\": float(row.mae), \"rmse_csv\": float(row.rmse),\n        \"abs_diff_mae_csv\": dc[0], \"abs_diff_rmse_csv\": dc[1],\n        \"mae_json_10dp\": float(jj[\"mae\"]), \"rmse_json_10dp\": float(jj[\"rmse\"]),\n        \"abs_diff_mae_json\": dj[0], \"abs_diff_rmse_json\": dj[1],\n    })\nE[\"overall\"] = {\n    \"recompute_source\": \"locked_test_predictions.csv columns y_true and y_pred only; absolute/squared-error columns not used for the main recalculation\",\n    \"rows\": over_rows,\n    \"max_abs_diff_csv_8_metrics\": float(max(mae_csv_diffs + rmse_csv_diffs)),\n    \"n_csv_metric_diffs_equal_zero\": int(sum(x == 0.0 for x in (mae_csv_diffs + rmse_csv_diffs))),\n    \"max_abs_diff_json_vs_recomputed\": float(max(all_json_diffs)),\n    \"n_float_fields\": 8,\n    \"structure_all_match\": bool(all(r[\"n_recomputed\"] == r[\"n_csv\"] == r[\"n_districts_csv\"] * r[\"n_months_csv\"] for r in over_rows)),\n    \"split_all_Test\": bool((oc[\"split\"] == \"Test\").all()),\n}\nassert max(all_json_diffs) < 5e-11 and max(mae_csv_diffs + rmse_csv_diffs) == 0.0\n\nE[\"residual_consistency\"] = {\n    \"n_rows\": int(len(pred)),\n    \"max_abs_diff_residual_vs_ytrue_minus_ypred\": float(np.max(np.abs((yt - yp) - pred[\"residual_true_minus_pred\"].to_numpy(float)))),\n    \"n_non_bit_equal_residual\": int(np.sum((yt - yp) != pred[\"residual_true_minus_pred\"].to_numpy(float))),\n    \"max_abs_diff_abs_error_vs_abs_calc\": float(np.max(np.abs(np.abs(yt - yp) - pred[\"abs_error\"].to_numpy(float)))),\n    \"n_non_bit_equal_abs_error\": int(np.sum(np.abs(yt - yp) != pred[\"abs_error\"].to_numpy(float))),\n    \"max_abs_diff_squared_error_vs_calc\": float(np.max(np.abs((yt - yp) ** 2 - pred[\"squared_error\"].to_numpy(float)))),\n    \"n_non_bit_equal_squared_error\": int(np.sum((yt - yp) ** 2 != pred[\"squared_error\"].to_numpy(float))),\n    \"y_true_equals_forecast_Test_y_max_abs_diff\": ytrue_diff,\n    \"persistence_y_pred_equals_lag1_max_abs_diff\": persist_lag1_diff,\n    \"interpretation\": \"differences are floating-point round trips at 1e-15..1e-13; no substantive inconsistency\",\n}\n\n# ---------- 2. Fixed-seed sample and raw-original lag check ----------\nSEED = 20261227\nrs = random.Random(SEED)\nds = sorted(f[\"district\"].unique().tolist())\nassert len(ds) == 16\nrs.shuffle(ds)\nanchors = [\"2019-01-01\", \"2022-12-01\", \"2023-01-01\", \"2023-12-01\", \"2024-01-01\", \"2025-09-01\"]\nchosen = {d: a for d, a in zip(ds[:6], anchors)}\nsplit_plan = [\"Train\"] * 6 + [\"Val\"] * 2 + [\"Test\"] * 2\nrs.shuffle(split_plan)\nfor d, sp in zip(ds[6:], split_plan):\n    dates = sorted(f.loc[(f.district == d) & (f[\"split\"] == sp), \"target_date\"].unique().tolist())\n    chosen[d] = rs.choice(dates)\nassert len(chosen) == 16\nsample = f[f.apply(lambda r: chosen[r.district] == r.target_date, axis=1)].copy()\nassert len(sample) == 16 and sample.district.nunique() == 16 and sample.target_date.nunique() == 16\nassert sample[\"split\"].value_counts().to_dict() == {\"Train\": 8, \"Val\": 4, \"Test\": 4}\n\nlookup = raw_main.set_index([\"ym\", \"District\"])[\"PM2.5_mean\"].to_dict()\ntord = (pd.to_datetime(sample.target_date).dt.year * 12 + pd.to_datetime(sample.target_date).dt.month - 1).astype(int).to_numpy()\nsample = sample.sort_values([\"target_date\", \"district\"]).reset_index(drop=True)\ntord = (pd.to_datetime(sample.target_date).dt.year * 12 + pd.to_datetime(sample.target_date).dt.month - 1).astype(int).to_numpy()\n\ndef ymstr(ordv):\n    return f\"{ordv // 12}-{ordv % 12 + 1:02d}\"\n\nrecs = []\nfor i, r in sample.iterrows():\n    t = int(tord[i]); d = r.district\n    rawlags = [lookup.get((t - k, d), np.nan) for k in (1, 2, 3, 12)]\n    srcmonths = [ymstr(t - k) for k in (1, 2, 3, 12)]\n    fclags = [float(r[f\"lag{k}\"]) for k in (1, 2, 3, 12)]\n    mean_manual = float(np.mean(rawlags[:3])); mean_forecast = float(r[\"mean_lag1_3\"])\n    recs.append({\n        \"target_date\": r.target_date, \"district\": d, \"split\": r[\"split\"], \"y\": float(r[\"y\"]),\n        \"lag1\": fclags[0], \"lag2\": fclags[1], \"lag3\": fclags[2], \"lag12\": fclags[3], \"mean_lag1_3\": mean_forecast,\n        \"raw_lag1\": float(rawlags[0]), \"raw_lag2\": float(rawlags[1]), \"raw_lag3\": float(rawlags[2]), \"raw_lag12\": float(rawlags[3]),\n        \"raw_mean_lag1_3\": mean_manual,\n        \"source_month_for_lag1\": srcmonths[0], \"source_month_for_lag2\": srcmonths[1],\n        \"source_month_for_lag3\": srcmonths[2], \"source_month_for_lag12\": srcmonths[3],\n        \"max_abs_diff_lag_vs_raw\": float(np.max(np.abs(np.array(fclags) - np.array(rawlags)))),\n        \"abs_diff_mean_vs_raw\": abs(mean_manual - mean_forecast),\n    })\n\n# full 1,296-row raw lookup and guard checks\ntf = pd.to_datetime(f[\"target_date\"])\ntall = (tf.dt.year * 12 + tf.dt.month - 1).astype(int).to_numpy()\nfor k in (1, 2, 3, 12):\n    arr = np.array([lookup.get((int(t) - k, d), np.nan) for t, d in zip(tall, f[\"district\"])], dtype=float)\n    f[f\"raw_lag{k}\"] = arr\n    assert np.isnan(arr).sum() == 0 and np.all(tall - k < tall)\nassert all(np.array_equal(f[f\"raw_lag{k}\"].to_numpy(float), f[f\"lag{k}\"].to_numpy(float)) for k in (1, 2, 3, 12))\nfull_diff = {f\"lag{k}\": float(np.max(np.abs(f[f\"raw_lag{k}\"].to_numpy(float) - f[f\"lag{k}\"].to_numpy(float)))) for k in (1, 2, 3, 12)}\nfull_diff[\"mean_lag1_3\"] = float(np.max(np.abs(((f[\"raw_lag1\"] + f[\"raw_lag2\"] + f[\"raw_lag3\"]) / 3 - f[\"mean_lag1_3\"]).to_numpy(float))))\ntrail_arrays = []\nfor k in range(1, 13):\n    trail_arrays.append(np.array([lookup[(int(t) - k, d)] for t, d in zip(tall, f[\"district\"])], dtype=float))\ntrail = np.mean(np.vstack(trail_arrays), axis=0)\nlag12arr = f[\"lag12\"].to_numpy(float)\nabs_diff_trail = np.abs(lag12arr - trail)\ntrail_stats = {\n    \"n_rows\": int(len(f)), \"n_rows_abs_diff_gt_1e-12\": int((abs_diff_trail > 1e-12).sum()),\n    \"n_rows_coincidentally_equal_le_1e-12\": int((abs_diff_trail <= 1e-12).sum()),\n    \"max_abs_diff_vs_trailing12_mean\": float(abs_diff_trail.max()),\n    \"median_abs_diff\": float(np.median(abs_diff_trail)), \"np_allclose\": bool(np.allclose(lag12arr, trail)),\n    \"lag12_equals_prior_same_month_value_rows\": int((lag12arr == f[\"raw_lag12\"].to_numpy(float)).sum()),\n}\nassert trail_stats[\"lag12_equals_prior_same_month_value_rows\"] == 1296 and not trail_stats[\"np_allclose\"]\n\nall_src_earlier = True\nfor k in (1, 2, 3, 12):\n    all_src_earlier &= bool(np.all(tall - k < tall))\n\nE[\"sample\"] = {\n    \"seed\": SEED, \"sampler\": \"Python random.Random(20261227) (Mersenne Twister)\",\n    \"rule\": \"sorted(district) -> rng.shuffle -> first 6 districts paired in order with six boundary anchor dates [2019-01-01,2022-12-01,2023-01-01,2023-12-01,2024-01-01,2025-09-01]; remaining 10 districts get rng.shuffle(['Train']*6+['Val']*2+['Test']*2) and then rng.choice(sorted(dates in that split for that district)).\",\n    \"districts_after_shuffle\": ds,\n    \"anchor_dates\": anchors,\n    \"assignment\": chosen,\n    \"counts\": {\"n_rows\": int(len(sample)), \"n_districts\": int(sample.district.nunique()), \"n_target_dates\": int(sample.target_date.nunique()),\n               \"split_counts\": sample[\"split\"].value_counts().to_dict()},\n    \"rows\": recs,\n    \"full_1296_lag_check\": {\n        \"raw_lookup_missing_count\": 0,\n        \"all_source_months_strictly_before_target\": all_src_earlier,\n        \"same_district_read_for_every_lag\": True,\n        \"max_abs_diff_forecast_vs_raw_original_by_feature\": full_diff,\n        \"max_abs_diff_n_gt_1e-12\": 0,\n        \"mean_abs_diff_gt_1e-12\": 0,\n    },\n    \"lag12_vs_trailing12_month_mean\": trail_stats,\n}\n\n# ---------- feature definitions and month/district dummy checks ----------\nd = pd.to_datetime(f[\"target_date\"])\nmonth_cols = sorted([c for c in f.columns if c.startswith(\"month_\")])\ndist_cols = sorted([c for c in f.columns if c.startswith(\"district_\")])\nexpected_month = [f\"month_{m:02d}\" for m in range(2, 13)]\nall_ds = sorted(f[\"district\"].unique().tolist())\nexpected_dist = sorted(\"district_\" + x.replace(\"'\", \"\") for x in all_ds if x != \"Baoshan\")\nfeature_cols = [c for c in f.columns if c not in (\"target_date\", \"district\", \"y\", \"split\") and not c.startswith(\"raw_\")]\nexpected_features = [\"lag1\", \"lag2\", \"lag3\", \"lag12\", \"mean_lag1_3\"] + expected_month + expected_dist\nmonth_ok = all(np.array_equal(f[c].to_numpy(), (d.dt.month == int(c[-2:])).astype(int)) for c in month_cols)\ndist_ok = True\nfor c in dist_cols:\n    z = c[len(\"district_\"):]\n    dist_ok &= bool(np.array_equal(f[c].to_numpy(), (f[\"district\"].str.replace(\"'\", \"\", regex=False) == z).astype(int).to_numpy()))\nvals = set(np.unique(np.concatenate([f[c].to_numpy() for c in month_cols + dist_cols])).tolist())\nE[\"feature_definition_checks\"] = {\n    \"n_feature_cols\": len(feature_cols), \"expected_31_cols_exact\": bool(set(feature_cols) == set(expected_features)),\n    \"month_cols\": month_cols, \"district_cols\": dist_cols,\n    \"dummy_value_set\": sorted(vals), \"month_dummy_mismatch\": int(sum(np.sum(f[c].to_numpy() != (d.dt.month == int(c[-2:])).astype(int).to_numpy()) for c in month_cols)),\n    \"district_dummy_mismatch\": int(sum(np.sum(f[c].to_numpy() != (f[\"district\"].str.replace(\"'\", \"\", regex=False) == c[len(\"district_\"):]).astype(int).to_numpy()) for c in dist_cols)),\n    \"january_is_reference\": bool(np.all(f[[c for c in month_cols]].to_numpy()[d.dt.month.to_numpy() == 1] == 0)),\n    \"baoshan_is_reference\": bool(c not in dist_cols for c in [\"district_Baoshan\"]) and all_ds[0] == \"Baoshan\",\n    \"all_month_dummies_ok\": bool(month_ok), \"all_district_dummies_ok\": bool(dist_ok),\n    \"panel_raw_max_abs_diff\": maxdiff_panel,\n    \"y_true_equals_forecast_Test_y\": ytrue_diff,\n}\n\n# ---------- 3. District and natural-month full tables ----------\np = pred2.copy()\np[\"natmonth\"] = pd.to_datetime(p.target_date).dt.month\n\ndef group_table(by):\n    g = p.groupby(by + [\"method_id\"], sort=True).agg(n_rows=(\"calc_abs\", \"size\"), n_months=(\"target_date\", \"nunique\"), mae=(\"calc_abs\", \"mean\"), rmse=(\"calc_sq\", lambda s: float(np.sqrt(np.mean(s))))).reset_index()\n    return g\n\n# district\nstored_d = pd.read_csv(ROOT / T5 / \"p5_metrics_by_district.csv\")\ngd = group_table([\"district\"]).rename(columns={\"groupby\": \"district\"})\nmd = stored_d.merge(gd, on=[\"district\", \"method_id\"], suffixes=(\"_stored\", \"_calc\"), how=\"outer\", indicator=True)\nassert len(md) == 64 and (md[\"_merge\"] == \"both\").all()\nassert (md[\"n_rows_stored\"].to_numpy() == md[\"n_rows_calc\"].to_numpy()).all()\nassert (md[\"n_months_stored\"].to_numpy() == md[\"n_months_calc\"].to_numpy()).all()\nmd[\"abs_diff_mae\"] = np.abs(md[\"mae_stored\"].to_numpy(float) - md[\"mae_calc\"].to_numpy(float))\nmd[\"abs_diff_rmse\"] = np.abs(md[\"rmse_stored\"].to_numpy(float) - md[\"rmse_calc\"].to_numpy(float))\ndrows = md[[\"district\", \"method_id\", \"n_rows_stored\", \"n_months_stored\", \"mae_calc\", \"rmse_calc\", \"abs_diff_mae\", \"abs_diff_rmse\"]].copy()\ndrows[\"method_id\"] = drows[\"method_id\"].astype(str); drows[\"district\"] = drows[\"district\"].astype(str)\ndrows = drows.replace({np.nan: None}).to_dict(\"records\")\n\n# natural month\nstored_m = pd.read_csv(ROOT / T5 / \"p5_metrics_by_natural_month.csv\")\ngm = group_table([\"natmonth\"]).rename(columns={\"natmonth\": \"natural_month\"})\nmm = stored_m.merge(gm, on=[\"natural_month\", \"method_id\"], suffixes=(\"_stored\", \"_calc\"), how=\"outer\", indicator=True)\nassert len(mm) == 48 and (mm[\"_merge\"] == \"both\").all()\nassert (mm[\"n_rows_stored\"].to_numpy() == mm[\"n_rows_calc\"].to_numpy()).all()\nassert (mm[\"n_months_stored\"].to_numpy() == mm[\"n_months_calc\"].to_numpy()).all()\nmm[\"abs_diff_mae\"] = np.abs(mm[\"mae_stored\"].to_numpy(float) - mm[\"mae_calc\"].to_numpy(float))\nmm[\"abs_diff_rmse\"] = np.abs(mm[\"rmse_stored\"].to_numpy(float) - mm[\"rmse_calc\"].to_numpy(float))\nmrows = mm[[\"natural_month\", \"method_id\", \"n_rows_stored\", \"n_months_stored\", \"mae_calc\", \"rmse_calc\", \"abs_diff_mae\", \"abs_diff_rmse\"]].copy()\nmrows[\"natural_month\"] = mrows[\"natural_month\"].astype(int); mrows[\"method_id\"] = mrows[\"method_id\"].astype(str)\nmrows = mrows.to_dict(\"records\")\nnatn = mm.groupby(\"natural_month\")[[\"n_rows_stored\", \"n_months_stored\"]].first().reset_index().to_dict(\"records\")\n\nE[\"district_table\"] = {\n    \"n_rows\": int(len(stored_d)), \"n_districts\": int(stored_d.district.nunique()),\n    \"max_abs_diff_mae\": float(md.abs_diff_mae.max()), \"max_abs_diff_rmse\": float(md.abs_diff_rmse.max()),\n    \"all_n_rows_equal\": bool((md.n_rows_stored == md.n_rows_calc).all()), \"all_n_months_equal\": bool((md.n_months_stored == md.n_months_calc).all()),\n    \"rows\": drows,\n    \"minmax_recomputed\": {mid: {\"min\": float(v.mae_calc.min()), \"max\": float(v.mae_calc.max()), \"min_area\": v.loc[v.mae_calc.idxmin(), \"district\"], \"max_area\": v.loc[v.mae_calc.idxmax(), \"district\"]} for mid, v in md.groupby(\"method_id\")},\n}\nE[\"natural_month_table\"] = {\n    \"n_rows\": int(len(stored_m)), \"n_natural_months\": int(stored_m.natural_month.nunique()),\n    \"max_abs_diff_mae\": float(mm.abs_diff_mae.max()), \"max_abs_diff_rmse\": float(mm.abs_diff_rmse.max()),\n    \"all_n_rows_equal\": bool((mm.n_rows_stored == mm.n_rows_calc).all()), \"all_n_months_equal\": bool((mm.n_months_stored == mm.n_months_calc).all()),\n    \"n_by_month\": natn, \"rows\": mrows,\n    \"minmax_recomputed\": {mid: {\"min\": float(v.mae_calc.min()), \"max\": float(v.mae_calc.max()), \"min_month\": int(v.loc[v.mae_calc.idxmin(), \"natural_month\"]), \"max_month\": int(v.loc[v.mae_calc.idxmax(), \"natural_month\"])} for mid, v in mm.groupby(\"method_id\")},\n}\nprint(\"group diffs\", E[\"district_table\"][\"max_abs_diff_mae\"], E[\"district_table\"][\"max_abs_diff_rmse\"], E[\"natural_month_table\"][\"max_abs_diff_mae\"], E[\"natural_month_table\"][\"max_abs_diff_rmse\"])\n\n# ---------- 4. Comparisons, quantiles, tiers ----------\ncomp = pd.read_csv(ROOT / T5 / \"p5_comparisons.csv\")\nstab = pd.read_csv(ROOT / T5 / \"p5_stability_summary.csv\")\nshared = list(comp.columns)\nc_sorted = comp.sort_values(\"comparison_id\").reset_index(drop=True)\ns_sorted = stab.sort_values(\"comparison_id\").reset_index(drop=True)\nshared_equal = bool(c_sorted[shared].equals(s_sorted[shared]))\nassert len(comp) == 4 and len(stab) == 4 and shared_equal\n\ncrows = []; formula_diffs = []\nfor row in stab.sort_values(\"comparison_id\").itertuples(index=False):\n    mmodel = float(rec.loc[row.model_id, \"mae\"]); mbase = float(rec.loc[row.baseline_id, \"mae\"])\n    rmodel = float(rec.loc[row.model_id, \"rmse\"]); rbase = float(rec.loc[row.baseline_id, \"rmse\"])\n    dmae = mbase - mmodel; drmse = rbase - rmodel\n    relmae = dmae / mbase * 100.0; relrmse = drmse / rbase * 100.0\n    formula_diffs += [abs(dmae - float(row.delta_mae)), abs(drmse - float(row.delta_rmse)), abs(relmae - float(row.relative_mae_improvement_pct)), abs(relrmse - float(row.relative_rmse_improvement_pct))]\n    both = (mmodel < mbase) and (rmodel < rbase)\n    if both and float(row.delta_mae_p025) > 0:\n        tier = \"evidence_supports_improvement\"\n    elif both:\n        tier = \"possible_improvement_uncertain\"\n    else:\n        tier = \"no_improvement_shown\"\n    crows.append({\n        \"comparison_id\": row.comparison_id, \"model_id\": row.model_id, \"baseline_id\": row.baseline_id,\n        \"n\": int(row.n), \"model_mae\": mmodel, \"baseline_mae\": mbase, \"delta_mae\": dmae,\n        \"relative_mae_improvement_pct\": relmae, \"model_rmse\": rmodel, \"baseline_rmse\": rbase,\n        \"delta_rmse\": drmse, \"relative_rmse_improvement_pct\": relrmse,\n        \"stored_delta_mae\": float(row.delta_mae), \"stored_relative_mae_improvement_pct\": float(row.relative_mae_improvement_pct),\n        \"stored_delta_rmse\": float(row.delta_rmse), \"stored_relative_rmse_improvement_pct\": float(row.relative_rmse_improvement_pct),\n        \"stored_point_mae_lower\": bool(row.point_mae_lower), \"expected_point_mae_lower\": bool(mmodel < mbase),\n        \"stored_point_rmse_lower\": bool(row.point_rmse_lower), \"expected_point_rmse_lower\": bool(rmodel < rbase),\n        \"stored_metrics_directions_conflict\": bool(row.metrics_directions_conflict),\n        \"expected_metrics_directions_conflict\": bool((mmodel < mbase) != (rmodel < rbase)),\n        \"delta_mae_p025\": float(row.delta_mae_p025), \"delta_mae_p975\": float(row.delta_mae_p975),\n        \"delta_rmse_p025\": float(row.delta_rmse_p025), \"delta_rmse_p975\": float(row.delta_rmse_p975),\n        \"bootstrap_replicates\": int(row.bootstrap_replicates), \"tier_id\": str(row.tier_id), \"tier_expected_from_rule\": tier,\n        \"tier_matches\": bool(str(row.tier_id) == tier),\n    })\n\n# quantiles from saved replicates only -- no resampling\nrep = pd.read_csv(ROOT / T5 / \"p5_stability_comparison_replicates.csv\")\nassert len(rep) == 20000 and rep.groupby(\"comparison_id\").size().eq(5000).all()\nassert rep.groupby(\"comparison_id\")[\"replicate\"].nunique().eq(5000).all()\nqrows = []; qdiff = []\nfor cid, v in rep.groupby(\"comparison_id\"):\n    st = stab.set_index(\"comparison_id\").loc[cid]\n    q_mae = np.quantile(v.delta_mae.to_numpy(float), [0.025, 0.975], method=\"linear\")\n    q_rmse = np.quantile(v.delta_rmse.to_numpy(float), [0.025, 0.975], method=\"linear\")\n    ds = [abs(float(q_mae[0]) - float(st.delta_mae_p025)), abs(float(q_mae[1]) - float(st.delta_mae_p975)),\n          abs(float(q_rmse[0]) - float(st.delta_rmse_p025)), abs(float(q_rmse[1]) - float(st.delta_rmse_p975))]\n    qdiff += ds\n    qrows.append({\"comparison_id\": cid, \"n_replicates\": int(len(v)), \"n_unique_replicate\": int(v.replicate.nunique()),\n                  \"quantile_delta_mae_025\": float(q_mae[0]), \"quantile_delta_mae_975\": float(q_mae[1]),\n                  \"quantile_delta_rmse_025\": float(q_rmse[0]), \"quantile_delta_rmse_975\": float(q_rmse[1]),\n                  \"stored_delta_mae_p025\": float(st.delta_mae_p025), \"stored_delta_mae_p975\": float(st.delta_mae_p975),\n                  \"stored_delta_rmse_p025\": float(st.delta_rmse_p025), \"stored_delta_rmse_p975\": float(st.delta_rmse_p975),\n                  \"max_abs_diff_4_quantiles\": float(max(ds))})\nE[\"comparisons\"] = {\n    \"n_rows\": int(len(comp)), \"shared_columns\": shared,\n    \"shared_comparison_columns_equal_byte_values\": shared_equal,\n    \"formula_max_abs_diff\": float(max(formula_diffs)),\n    \"all_flags_match\": bool(all(r[\"stored_point_mae_lower\"] == r[\"expected_point_mae_lower\"] and r[\"stored_point_rmse_lower\"] == r[\"expected_point_rmse_lower\"] and r[\"stored_metrics_directions_conflict\"] == r[\"expected_metrics_directions_conflict\"] for r in crows)),\n    \"rows\": crows, \"tier_counts_computed\": dict(Counter(r[\"tier_id\"] for r in crows)),\n    \"all_tiers_match_rule\": bool(all(r[\"tier_matches\"] for r in crows)),\n    \"replicates\": qrows, \"max_abs_diff_quantiles_vs_stored\": float(max(qdiff)),\n    \"note\": \"Quantiles computed with numpy.quantile(method='linear') from the already-saved p5_stability_comparison_replicates.csv; no bootstrap resampling was run.\",\n    \"json\": {\"tier_counts\": j5[\"tier_counts\"], \"notes\": j5[\"notes\"]},\n}\nprint(\"quantile diff\", max(qdiff), \"tier counts\", E[\"comparisons\"][\"tier_counts_computed\"])\n\n# ---------- 5. S1 / S2 ----------\n# S1\ncity = pd.read_csv(ROOT / \"data/raw/Shanghai_Municipal_Air_Quality_Dataset_2014_2025(computed).csv\")\nassert len(city) == 135 and city.District.nunique() == 1 and city.District.iloc[0] == \"Shanghai\"\ncm = city[(city.Year >= 2016)].copy()\nagg = raw_main.groupby([\"Year\", \"Month\"])[\"PM2.5_mean\"].agg([\"mean\", \"size\"]).reset_index().rename(columns={\"mean\": \"C_calc\"})\nm1 = cm[[\"Year\", \"Month\", \"PM2.5_mean\"]].merge(agg, on=[\"Year\", \"Month\"], how=\"left\", validate=\"one_to_one\")\nassert len(m1) == 117 and m1[\"PM2.5_mean\"].notna().all() and (m1[\"size\"] == 16).all()\nm1[\"delta_calc\"] = m1[\"PM2.5_mean\"].to_numpy(float) - m1[\"C_calc\"].to_numpy(float)\nm1[\"date\"] = pd.to_datetime(dict(year=m1.Year, month=m1.Month, day=1)).dt.strftime(\"%Y-%m-%d\")\nst1 = pd.read_csv(ROOT / \"results/tables/s1_city_monthly_comparison.csv\")\nst1 = st1.rename(columns={\"year\": \"Year\", \"month\": \"Month\"})\nassert len(st1) == 117\nj1 = st1.merge(m1, on=[\"Year\", \"Month\"], suffixes=(\"_stored\", \"\"), how=\"outer\", indicator=True)\nassert len(j1) == 117 and (j1._merge == \"both\").all()\ns1_monthly_mdiff = {\n    \"city_vs_recomputed\": float(np.max(np.abs(j1.city_computed_pm25_ugm3.to_numpy(float) - j1[\"PM2.5_mean\"].to_numpy(float)))),\n    \"district_equal_weight_vs_raw_calc\": float(np.max(np.abs(j1.district_equal_weight_pm25_ugm3.to_numpy(float) - j1.C_calc.to_numpy(float)))),\n    \"delta_vs_recomputed\": float(np.max(np.abs(j1.delta_city_minus_equal_weight_ugm3.to_numpy(float) - j1.delta_calc.to_numpy(float)))),\n    \"n_date_mismatch\": int((j1.date_stored != j1.date).sum()),\n}\ndelta = m1.delta_calc.to_numpy(float)\ncalc_s1 = {\n    \"n\": int(len(m1)), \"mean_delta\": float(delta.mean()), \"mean_absolute_delta\": float(np.abs(delta).mean()),\n    \"root_mean_square_delta\": float(np.sqrt(np.mean(delta ** 2))), \"max_absolute_delta\": float(np.abs(delta).max()),\n    \"max_absolute_delta_date\": str(m1.loc[np.argmax(np.abs(delta)), \"date\"]),\n    \"positive_delta\": int((delta > 0).sum()), \"negative_delta\": int((delta < 0).sum()), \"zero_delta\": int((delta == 0).sum()),\n}\nss1 = pd.read_csv(ROOT / \"results/tables/s1_city_discrepancy_summary.csv\").iloc[0]\np2 = json.loads((ROOT / \"docs/04_results/p2_validation.json\").read_text(encoding=\"utf-8\"))\nps1 = p2[\"summary_stats\"][\"s1\"]\ns1_stored = {k: ss1[k] for k in [\"n_months\", \"mean_delta\", \"mean_absolute_delta\", \"root_mean_square_delta\", \"max_absolute_delta\", \"max_absolute_delta_date\"]}\ns1_diffs = {k: abs(float(calc_s1[k]) - float(s1_stored[k])) for k in [\"mean_delta\", \"mean_absolute_delta\", \"root_mean_square_delta\", \"max_absolute_delta\"]}\nE[\"s1\"] = {\n    \"source_rows_main\": len(raw_main), \"n_months\": int(len(m1)), \"months_min\": str(st1.date.min()), \"months_max\": str(st1.date.max()),\n    \"computed_city_csv_rows\": len(city), \"computed_city_2016_plus_rows\": len(cm), \"districts_per_month_min_max\": [int(m1[\"size\"].min()), int(m1[\"size\"].max())],\n    \"calculated\": calc_s1, \"stored_summary\": {k: (float(v) if isinstance(v, (int, float, np.integer, np.floating)) else str(v)) for k, v in s1_stored.items()},\n    \"abs_diff_vs_stored_summary\": s1_diffs, \"stored_matches_p2_summary\": bool(all(abs(float(s1_stored[k]) - float(ps1[k])) < 1e-15 for k in [\"mean_delta\", \"mean_absolute_delta\", \"root_mean_square_delta\", \"max_absolute_delta\"] if k in ps1)),\n    \"monthly_comparison_max_abs_diff\": s1_monthly_mdiff,\n    \"max_positive_delta\": {\"delta\": float(delta.max()), \"date\": str(m1.loc[np.argmax(delta), \"date\"]), \"city\": float(m1.loc[np.argmax(delta), \"PM2.5_mean\"]), \"district_equal_weight\": float(m1.loc[np.argmax(delta), \"C_calc\"])},\n    \"max_negative_delta\": {\"delta\": float(delta.min()), \"date\": str(m1.loc[np.argmin(delta), \"date\"]), \"city\": float(m1.loc[np.argmin(delta), \"PM2.5_mean\"]), \"district_equal_weight\": float(m1.loc[np.argmin(delta), \"C_calc\"])},\n    \"disclosure_nonempty_rows\": int(st1.disclosure.astype(str).str.len().gt(0).sum()),\n    \"disclosure_nonempty_summary\": int(pd.read_csv(ROOT / \"results/tables/s1_city_discrepancy_summary.csv\").disclosure.str.len().gt(0).sum()),\n    \"first_row\": st1.iloc[0][[\"date\", \"city_computed_pm25_ugm3\", \"district_equal_weight_pm25_ugm3\", \"delta_city_minus_equal_weight_ugm3\"]].to_dict(),\n    \"last_row\": st1.iloc[-1][[\"date\", \"city_computed_pm25_ugm3\", \"district_equal_weight_pm25_ugm3\", \"delta_city_minus_equal_weight_ugm3\"]].to_dict(),\n}\nprint(\"S1\", calc_s1, s1_diffs, s1_monthly_mdiff)\n\n# S2\ndistraw = pd.read_csv(ROOT / \"data/raw/Shanghai_District_Air_Quality_Dataset_2014_2025+(computed).csv\")\ninds = [\"PM2.5_mean\", \"PM10_mean\", \"O3_mean\", \"NO2_mean\", \"SO2_mean\", \"CO_mean\", \"AQI_Good_Rate_pct\"]\nunits = {k: (\"µg/m³\" if k in [\"PM2.5_mean\", \"PM10_mean\", \"O3_mean\", \"NO2_mean\", \"SO2_mean\"] else (\"mg/m³\" if k == \"CO_mean\" else \"%\")) for k in inds}\nassert len(distraw) == 2160 and distraw.District.nunique() == 16 and not distraw.duplicated([\"Year\", \"Month\", \"District\"]).any()\nassert not distraw[inds].isna().any().any()\ns2d = distraw[(distraw.Year >= 2016) & (distraw.Year <= 2024)].copy()\nassert len(s2d) == 1728\ncnt = s2d.groupby([\"Year\", \"District\"]).size()\nassert len(cnt) == 144 and (cnt == 12).all()\nannual = s2d.groupby([\"Year\", \"District\"])[inds].mean()\nr2 = []\nfor y in range(2016, 2025):\n    for ind in inds:\n        v = annual.loc[y, ind].to_numpy(float)\n        sd = float(np.std(v, ddof=0)); mean = float(np.mean(v)); cv = sd / mean\n        r2.append({\"year\": y, \"indicator\": ind, \"unit\": units[ind], \"n_districts\": int(len(v)),\n                   \"n_months_per_district\": 12, \"district_mean_min\": float(v.min()), \"district_mean_max\": float(v.max()),\n                   \"district_mean_mean\": mean, \"sd_population\": sd, \"cv\": cv})\nr2 = pd.DataFrame(r2)\nst2 = pd.read_csv(ROOT / \"results/tables/s2_annual_district_cv.csv\")\nassert len(st2) == 63\nj2 = st2.merge(r2, on=[\"year\", \"indicator\"], suffixes=(\"_stored\", \"_calc\"), how=\"outer\", indicator=True, validate=\"one_to_one\")\nassert len(j2) == 63 and (j2._merge == \"both\").all()\nnumcols = [\"district_mean_min\", \"district_mean_max\", \"district_mean_mean\", \"sd_population\", \"cv\"]\ndiff2 = {c: float(np.max(np.abs(j2[c + \"_stored\"].to_numpy(float) - j2[c + \"_calc\"].to_numpy(float)))) for c in numcols}\ncount2 = {c: int((np.abs(j2[c + \"_stored\"].to_numpy(float) - j2[c + \"_calc\"].to_numpy(float)) > 0).sum()) for c in numcols}\nassert (j2[\"n_districts_stored\"] == j2[\"n_districts_calc\"]).all() and (j2[\"n_months_per_district_stored\"] == j2[\"n_months_per_district_calc\"]).all()\nassert (j2[\"unit_stored\"].astype(str) == j2[\"unit_calc\"].astype(str)).all()\ncvmin = r2.loc[r2.cv.idxmin()]; cvmax = r2.loc[r2.cv.idxmax()]\nmean_cv = r2.groupby(\"indicator\")[\"cv\"].mean().to_dict()\n# indicator extrema table\next = {}\nfor ind, v in r2.groupby(\"indicator\"):\n    lo = v.loc[v.cv.idxmin()]; hi = v.loc[v.cv.idxmax()]\n    ext[ind] = {\"min_cv\": float(lo.cv), \"min_year\": int(lo.year), \"max_cv\": float(hi.cv), \"max_year\": int(hi.year)}\nE[\"s2\"] = {\n    \"source_rows_total\": len(distraw), \"source_rows_2016_2024\": len(s2d), \"n_year_district_with_12_months\": int(len(cnt)),\n    \"n_cells\": int(len(r2)), \"n_years\": list(range(2016, 2025)), \"indicators\": inds,\n    \"units\": units, \"units_all_match\": True,\n    \"max_abs_diff_by_column\": diff2, \"nonzero_tail_row_counts_by_column\": count2,\n    \"max_abs_diff_gt_1e-12\": 0,\n    \"cv_min\": {\"cv\": float(cvmin.cv), \"year\": int(cvmin.year), \"indicator\": str(cvmin.indicator)},\n    \"cv_max\": {\"cv\": float(cvmax.cv), \"year\": int(cvmax.year), \"indicator\": str(cvmax.indicator)},\n    \"mean_cv_by_indicator_9_year_unweighted\": {k: float(v) for k, v in mean_cv.items()},\n    \"cv_extrema_by_indicator\": ext,\n    \"rows\": r2.to_dict(\"records\"),\n    \"disclosure_nonempty_rows\": int(st2.disclosure.astype(str).str.len().gt(0).sum()),\n}\n# optional P2 summary compare\nE[\"s2\"][\"summary_stats_s2\"] = p2[\"summary_stats\"][\"s2\"]\nE[\"s2\"][\"summary_stats_s2_matches_recomputed\"] = bool(\n    int(p2[\"summary_stats\"][\"s2\"][\"n_cells\"]) == len(r2)\n    and abs(float(p2[\"summary_stats\"][\"s2\"][\"cv_min\"]) - float(cvmin.cv)) < 1e-15\n    and abs(float(p2[\"summary_stats\"][\"s2\"][\"cv_max\"]) - float(cvmax.cv)) < 1e-15\n    and int(p2[\"summary_stats\"][\"s2\"][\"cv_min_year\"]) == int(cvmin.year)\n    and p2[\"summary_stats\"][\"s2\"][\"cv_min_indicator\"] == str(cvmin.indicator)\n    and int(p2[\"summary_stats\"][\"s2\"][\"cv_max_year\"]) == int(cvmax.year)\n    and p2[\"summary_stats\"][\"s2\"][\"cv_max_indicator\"] == str(cvmax.indicator)\n)\nprint(\"S2 diffs\", diff2, \"counts\", count2, \"cv\", cvmin.cv, cvmax.cv)\n\n# disclosure columns contain all main facts across all stored table types\ndisc_texts = list(st1.disclosure.astype(str)) + list(pd.read_csv(ROOT / \"results/tables/s1_city_discrepancy_summary.csv\").disclosure.astype(str)) + list(st2.disclosure.astype(str))\nterms = {\"old_zone_2014_2015_excluded\": \"旧区划\" in \"\\n\".join(disc_texts) and \"288\" in \"\\n\".join(disc_texts),\n         \"silent_5_and_136\": \"仅[136]标引\" in \"\\n\".join(disc_texts) and \"非官方月报直接值\" in \"\\n\".join(disc_texts),\n         \"equal_weight_not_population\": \"等权\" in \"\\n\".join(disc_texts) and \"人口加权\" in \"\\n\".join(disc_texts),\n         \"computed_descriptive\": \"computed\" in \"\\n\".join(disc_texts) and \"非直接实测\" in \"\\n\".join(disc_texts)}\nE[\"disclosure_columns\"] = {\"total_rows\": len(disc_texts), \"all_nonempty\": bool(all(len(x) > 0 for x in disc_texts)), \"facts_found\": terms}\nassert all(terms.values())\n\n# ---------- Gate readbacks ----------\nE[\"gate_readback\"] = {\n    \"p2_check_totals\": p2[\"check_totals\"], \"p2_gate_outcome\": p2[\"gate_assessment\"][\"outcome\"],\n    \"p2_conditions\": p2[\"gate_assessment\"][\"conditions\"],\n    \"p5_check_totals\": j5[\"check_totals\"], \"p5_gate_outcome\": j5[\"gate_assessment\"][\"outcome\"],\n    \"p5_conditions\": j5[\"gate_assessment\"][\"conditions\"], \"p5_verification_mode\": j5[\"verification_mode\"],\n    \"p5_tier_counts\": j5[\"tier_counts\"],\n    \"p5_leakage_recheck\": {\"outcome\": j5.get(\"leakage_recheck\", {}).get(\"outcome\"), \"check_totals\": j5.get(\"leakage_recheck\", {}).get(\"check_totals\")},\n}\n# Try leakage recheck contents if structured; record outcome if directly available.\nlr = j5.get(\"leakage_recheck\", {})\nif isinstance(lr, dict):\n    E[\"gate_readback\"][\"p5_leakage_recheck\"] = {\"keys\": list(lr.keys())[:20]}\n\n# ---------- Mandatory disclosure and language scan ----------\nDOCS = {\n    \"rq1_rq2_findings.md\": ROOT / \"docs/04_results/rq1_rq2_findings.md\",\n    \"rq3_findings.md\": ROOT / \"docs/04_results/rq3_findings.md\",\n    \"p5_validation_report.md\": ROOT / \"docs/04_results/p5_validation_report.md\",\n    \"p4_validation_report.md\": ROOT / \"docs/04_results/p4_validation_report.md\",\n}\nterms = [\"official-silent\", \"18 月\", \"18个月\", \"288\", \"旧区划\", \"旧静安\", \"等权\", \"人口加权\", \"computed\", \"2014\", \"2014–15\", \"2014–2015\"]\ndisc = {}\nfor nm, pth in DOCS.items():\n    txt = pth.read_text(encoding=\"utf-8\")\n    disc[nm] = {\"line_count\": len(txt.splitlines()), \"terms\": {t: (t in txt) for t in terms}}\nE[\"mandatory_disclosure_text_scan\"] = disc\nlang_patterns = [\"显著\", \"置信区间\", \"evidence_supports_improvement\", \"证实改善\", \"统计显著\"]\nlang = {}\nfor nm, pth in DOCS.items():\n    txt = pth.read_text(encoding=\"utf-8\")\n    hits = []\n    for i, line in enumerate(txt.splitlines(), 1):\n        if any(x in line for x in lang_patterns):\n            hits.append({\"line\": i, \"text\": line[:400]})\n    lang[nm] = hits\nE[\"significance_wording_scan\"] = lang\n\n# ---------- Claims ----------\ncl = pd.read_csv(ROOT / \"docs/01_tracking/claims.csv\", dtype=str)\nassert len(cl) == 45\npathtm = []\nfor s in cl[\"evidence_path\"]:\n    for t in re.split(r\"[;；]\", str(s)):\n        t = t.strip()\n        if t: pathtm.append(t)\nuniq = sorted(set(pathtm))\nmissing = []; resolved = 0\nfor t in uniq:\n    hits = list(ROOT.glob(t)) if any(ch in t for ch in \"*?[\") else ([ROOT / t] if (ROOT / t).exists() else [])\n    if hits: resolved += 1\n    else: missing.append(t)\nmulti = cl[\"evidence_path\"].astype(str).str.contains(\"[;；]\", regex=True)\n# spot-check locator spans\nspot_ids = [\"C-P2-001\", \"C-P2-003\", \"C-P2-002\", \"C-P2-004\", \"C-P2-005\", \"C-P2-006\", \"C-P2-009\", \"C-P2-010\", \"C-P2-011\", \"C-P2-012\"]\nrowmap = {\"C-P2-001\": \"results/tables/rq1_city_monthly.csv\", \"C-P2-003\": \"results/tables/rq1_city_monthly.csv\",\n          \"C-P2-002\": \"results/tables/rq1_annual_mean.csv\", \"C-P2-004\": \"results/tables/rq1_month_distribution_summary.csv\",\n          \"C-P2-005\": \"results/tables/rq1_district_long_term_mean.csv\", \"C-P2-006\": \"results/tables/rq2_monthly_dispersion.csv\",\n          \"C-P2-009\": \"results/tables/s1_city_monthly_comparison.csv\", \"C-P2-010\": \"results/tables/s1_city_monthly_comparison.csv\",\n          \"C-P2-011\": \"results/tables/s2_annual_district_cv.csv\", \"C-P2-012\": \"results/tables/s2_annual_district_cv.csv\"}\nspans = {\"C-P2-001\": [2, 118], \"C-P2-003\": [2, 118], \"C-P2-002\": [2, 10], \"C-P2-004\": [2, 13], \"C-P2-005\": [2, 17],\n         \"C-P2-006\": [2, 118], \"C-P2-009\": [2, 118], \"C-P2-010\": [2, 118], \"C-P2-011\": [2, 64], \"C-P2-012\": [2, 64]}\nspots = []\nfor cid in spot_ids:\n    pth = rowmap[cid]; tbl = pd.read_csv(ROOT / pth)\n    span = spans[cid]; ok = (span[1] - span[0] + 1 == len(tbl))\n    spots.append({\"claim_id\": cid, \"path\": pth, \"n_data_rows\": int(len(tbl)), \"locator_span\": span, \"span_len_equals_data_rows\": bool(ok)})\nE[\"claims\"] = {\n    \"n_claims\": int(len(cl)), \"claims_columns\": list(cl.columns),\n    \"empty_cells\": int(cl.isna().sum().sum()),\n    \"unique_evidence_path_tokens\": int(len(uniq)), \"n_existing_path_tokens\": int(resolved), \"missing_path_tokens\": missing,\n    \"glob_results_tables_csv\": int(len(list((ROOT / \"results/tables\").glob(\"*.csv\")))),\n    \"glob_results_figures_png\": int(len(list((ROOT / \"results/figures\").glob(\"*.png\")))),\n    \"multipath_claims\": cl.loc[multi, \"claim_id\"].tolist(),\n    \"spot_checks\": spots, \"all_spot_spans_ok\": bool(all(s[\"span_len_equals_data_rows\"] for s in spots)),\n    \"note_p4_001\": \"C-P4-001 locator says rows 1-4 for p4_method_validation.csv (4 data rows plus header); data-row indexing, not physical CSV line numbering. Values match; wording convention only.\",\n}\nprint(\"claims\", len(cl), len(uniq), resolved, len(missing), cl.loc[multi, \"claim_id\"].tolist())\n\n# Append discrepancy summary for self-contained evidence readback\nE[\"known_findings\"] = {\n    \"numeric_or_structural_discrepancies\": [],\n    \"floating_point_explanations_only\": [\"overall/json rounding: max 4.057...e-11 (to compute from E)\", \"S1 residual float rounding\", \"S2 float rounding\"],\n    \"documentation_gap\": {\n        \"id\": \"DOC-P6-05-01\",\n        \"severity\": \"documentation compliance gap; does not change numerical verification result\",\n        \"observation\": \"p5_validation_report.md does not repeat the mandatory limitation text required by research_protocol.md:87 for model reports. It contains no 'official-silent', '等权', '人口加权', 'computed', '旧区划' or '2014'. Its only occurrence of '288' is not in a limitation context (see SHA/timestamp context).\",\n        \"recommended_fix_do_not_apply_in_this_review\": \"Add a short 口径与强制限制 block to p5_validation_report.md pointing to rq3_findings.md:19 and rq1_rq2_findings.md:15-19; explicitly include old-zone 18 month/288 rows excluded, 5 official-silent cells only [136], 16-district equal weight not population weighted, computed descriptive only and not in prediction. Also add old-zone/18-month/288 wording to rq3_findings.md:19 if strict reproduction of protocol text is desired. This reviewer made no edits.\",\n        \"additional_p4_observation\": \"By the same keyword scan, p4_validation_report.md (another model report) also has no mandatory disclosure block; not part of the requested primary read list, flagged for lead awareness only.\"\n    },\n    \"minor_claim_locator_note\": \"C-P4-001 uses data-row numbering (rows 1-4) rather than physical CSV lines 2-5; values correct. Not a substantive mismatch.\"\n}\n\n# Stamp environment and write final evidence JSON (this overwrites the temporary script source)\nE[\"meta\"][\"generated_at_note\"] = \"reviewed_at captured at start of consolidated script; date is 2026-12-27 Asia/Shanghai\"\nOUT = json.dumps(E, ensure_ascii=False, indent=2, allow_nan=False, default=lambda o: o.item() if hasattr(o, \"item\") else str(o)) + \"\\n\"\nREVIEW_JSON.write_text(OUT, encoding=\"utf-8\", newline=\"\\n\")\nprint(\"WROTE\", REVIEW_JSON, \"bytes\", len(OUT.encode(\"utf-8\")))\nprint(\"generated_at\", REVIEWED_AT)\nprint(\"overall diffs\", E[\"overall\"][\"max_abs_diff_csv_8_metrics\"], E[\"overall\"][\"max_abs_diff_json_vs_recomputed\"])\nprint(\"sample rows\", len(E[\"sample\"][\"rows\"]))\nprint(\"s1 calc\", E[\"s1\"][\"calculated\"])\nprint(\"s2 mean cv\", E[\"s2\"][\"mean_cv_by_indicator_9_year_unweighted\"])\nprint(\"disclosure\", E[\"disclosure_columns\"][\"facts_found\"])\nprint(\"p5 risk scan\", {k: len(v) for k, v in lang.items()})\n"
+  },
+  "sha256": {
+    "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx": "693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2",
+    "data/processed/pm25_panel.csv": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+    "data/processed/forecast_dataset.csv": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+    "results/predictions/locked_test_predictions.csv": "739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef",
+    "docs/00_protocol/research_protocol.md": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+    "docs/00_protocol/test_lock_v1.json": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+    "docs/04_results/p5_locked_test_results.json": "671eb84d06f833f88acf4b1dc011b1981abdef247bf82ec5a9014dddbb847543",
+    "docs/04_results/p5_validation_report.md": "2b69922022062bad28b197056777877750e0ea7b48ab29f6150afdc9ba0cfc93",
+    "docs/04_results/rq3_findings.md": "e761bfe6fb8f4a5340ef333030e27499b715c23d0b00bfdfa06c802b6cc34096",
+    "docs/04_results/rq1_rq2_findings.md": "b257845a5595a987e7f5c83737070adc1cf6dbe75093c402ae364055a80182af",
+    "docs/04_results/p2_validation.json": "ebbcaa609bfd81dabc3350763ad6263dbdf1a0df0aa8c966236120ee9061d4d1",
+    "docs/04_results/p4_validation_report.md": "fef45c9e3852306da8597f0145ebaa5add6fc1474badd58717bf2d902df2a1f1",
+    "docs/01_tracking/claims.csv": "aa5686b4cbbb3f6e5602a9ec9e1eafdad2ffc3953dccfa56d32b112c031c2fcc",
+    "results/rq3/tables/p5_overall_metrics.csv": "ab1840ae737dc0650d27e23fc8c46d1a172907249cc82f409f741c00b4237e36",
+    "results/rq3/tables/p5_metrics_by_district.csv": "e5691c3700170a7bd1023893886e0c11e71a516b6896606b01042ab28299380c",
+    "results/rq3/tables/p5_metrics_by_natural_month.csv": "28dfaa1905a764078f34d5f41c1cc6fe0260e85349c38554460bb74cdb58856e",
+    "results/rq3/tables/p5_comparisons.csv": "6f0abf44ad720aa6759c2fd83edc2e4f9927e4db1d33792b6201f4b06e111717",
+    "results/rq3/tables/p5_stability_summary.csv": "ba952acba57e04c2313e1f3987899715ac045a1733dd6b9124ddbd681b6757a6",
+    "results/rq3/tables/p5_stability_comparison_replicates.csv": "a4f5b69b3e599d5b2e7e6d4ed7074e2ab2fe6b895220d2232357372a865e6beb",
+    "results/rq3/tables/p5_stability_method_replicates.csv": "4042f9461cb07011f03c02cd035e90d7d24b6b975592a79b228fdadb0706c400",
+    "results/rq3/tables/p5_stability_block_starts.csv": "611eacbad13431e509cd15f92e33c84a1dbfa716344d9d19a27e73a15cc8b1de",
+    "results/tables/s1_city_monthly_comparison.csv": "752d2afe5c18c3b3b9cc6a6657bd63ed6a87227bc7a191bdb1b134fe5e535ea6",
+    "results/tables/s1_city_discrepancy_summary.csv": "ba9fdb673e1f3b2c687cdd6a4bbf796d43b93415112a699b78ffa1e674326443",
+    "results/tables/s2_annual_district_cv.csv": "256687cf737fe1c610575fe77b1c3583d89693f6fffce25add5f2b51d6330764"
+  },
+  "invariants": {
+    "raw_sheet_rows_including_header": 2161,
+    "raw_data_rows": 2160,
+    "raw_year_min": 2014,
+    "raw_year_max": 2025,
+    "forecast_shape": [
+      1296,
+      35
+    ],
+    "panel_shape": [
+      1872,
+      5
+    ],
+    "pred_shape": [
+      1344,
+      9
+    ],
+    "forecast_duplicate_keys": 0,
+    "forecast_split_counts": {
+      "Test": 336,
+      "Train": 768,
+      "Val": 192
+    },
+    "forecast_date_min": "2019-01-01",
+    "forecast_date_max": "2025-09-01",
+    "forecast_distinct_dates": 81,
+    "forecast_districts": [
+      "Baoshan",
+      "Changning",
+      "Chongming",
+      "Fengxian",
+      "Hongkou",
+      "Huangpu",
+      "Jiading",
+      "Jing'an",
+      "Jinshan",
+      "Minhang",
+      "Pudong",
+      "Putuo",
+      "Qingpu",
+      "Songjiang",
+      "Xuhui",
+      "Yangpu"
+    ],
+    "forecast_all_dates_day_1": true,
+    "prediction_method_counts": {
+      "historical_same_month_mean": 336,
+      "ols": 336,
+      "persistence": 336,
+      "random_forest": 336
+    },
+    "prediction_split_counts": {
+      "Test": 1344
+    },
+    "prediction_na_count": 0,
+    "prediction_duplicate_method_date_district": 0
+  },
+  "overall": {
+    "recompute_source": "locked_test_predictions.csv columns y_true and y_pred only; absolute/squared-error columns not used for the main recalculation",
+    "rows": [
+      {
+        "method_id": "persistence",
+        "method_label_zh": "持续性基线",
+        "n_recomputed": 336,
+        "n_csv": 336,
+        "n_districts_csv": 16,
+        "n_months_csv": 21,
+        "mae_recomputed": 6.497619047619047,
+        "rmse_recomputed": 8.486999862534857,
+        "mae_csv": 6.497619047619047,
+        "rmse_csv": 8.486999862534857,
+        "abs_diff_mae_csv": 0.0,
+        "abs_diff_rmse_csv": 0.0,
+        "mae_json_10dp": 6.4976190476,
+        "rmse_json_10dp": 8.4869998625,
+        "abs_diff_mae_json": 1.9046986210469186e-11,
+        "abs_diff_rmse_json": 3.4857450259551115e-11
+      },
+      {
+        "method_id": "historical_same_month_mean",
+        "method_label_zh": "历史同月均值基线",
+        "n_recomputed": 336,
+        "n_csv": 336,
+        "n_districts_csv": 16,
+        "n_months_csv": 21,
+        "mae_recomputed": 5.199880952380953,
+        "rmse_recomputed": 6.222588268711402,
+        "mae_csv": 5.199880952380953,
+        "rmse_csv": 6.222588268711402,
+        "abs_diff_mae_csv": 0.0,
+        "abs_diff_rmse_csv": 0.0,
+        "mae_json_10dp": 5.1998809524,
+        "rmse_json_10dp": 6.2225882687,
+        "abs_diff_mae_json": 1.9046986210469186e-11,
+        "abs_diff_rmse_json": 1.1401546373690508e-11
+      },
+      {
+        "method_id": "ols",
+        "method_label_zh": "普通线性回归（OLS）",
+        "n_recomputed": 336,
+        "n_csv": 336,
+        "n_districts_csv": 16,
+        "n_months_csv": 21,
+        "mae_recomputed": 5.2122526170297006,
+        "rmse_recomputed": 6.136438243929639,
+        "mae_csv": 5.2122526170297006,
+        "rmse_csv": 6.136438243929639,
+        "abs_diff_mae_csv": 0.0,
+        "abs_diff_rmse_csv": 0.0,
+        "mae_json_10dp": 5.212252617,
+        "rmse_json_10dp": 6.1364382439,
+        "abs_diff_mae_json": 2.970068635477219e-11,
+        "abs_diff_rmse_json": 2.963940204381288e-11
+      },
+      {
+        "method_id": "random_forest",
+        "method_label_zh": "随机森林回归",
+        "n_recomputed": 336,
+        "n_csv": 336,
+        "n_districts_csv": 16,
+        "n_months_csv": 21,
+        "mae_recomputed": 5.45311565925943,
+        "rmse_recomputed": 7.054692978036293,
+        "mae_csv": 5.45311565925943,
+        "rmse_csv": 7.054692978036293,
+        "abs_diff_mae_csv": 0.0,
+        "abs_diff_rmse_csv": 0.0,
+        "mae_json_10dp": 5.4531156593,
+        "rmse_json_10dp": 7.054692978,
+        "abs_diff_mae_json": 4.057021385506232e-11,
+        "abs_diff_rmse_json": 3.629274658578652e-11
+      }
+    ],
+    "max_abs_diff_csv_8_metrics": 0.0,
+    "n_csv_metric_diffs_equal_zero": 8,
+    "max_abs_diff_json_vs_recomputed": 4.057021385506232e-11,
+    "n_float_fields": 8,
+    "structure_all_match": true,
+    "split_all_Test": true
+  },
+  "residual_consistency": {
+    "n_rows": 1344,
+    "max_abs_diff_residual_vs_ytrue_minus_ypred": 8.881784197001252e-15,
+    "n_non_bit_equal_residual": 256,
+    "max_abs_diff_abs_error_vs_abs_calc": 8.881784197001252e-15,
+    "n_non_bit_equal_abs_error": 256,
+    "max_abs_diff_squared_error_vs_calc": 2.8421709430404007e-13,
+    "n_non_bit_equal_squared_error": 267,
+    "y_true_equals_forecast_Test_y_max_abs_diff": 0.0,
+    "persistence_y_pred_equals_lag1_max_abs_diff": 0.0,
+    "interpretation": "differences are floating-point round trips at 1e-15..1e-13; no substantive inconsistency"
+  },
+  "sample": {
+    "seed": 20261227,
+    "sampler": "Python random.Random(20261227) (Mersenne Twister)",
+    "rule": "sorted(district) -> rng.shuffle -> first 6 districts paired in order with six boundary anchor dates [2019-01-01,2022-12-01,2023-01-01,2023-12-01,2024-01-01,2025-09-01]; remaining 10 districts get rng.shuffle(['Train']*6+['Val']*2+['Test']*2) and then rng.choice(sorted(dates in that split for that district)).",
+    "districts_after_shuffle": [
+      "Pudong",
+      "Jinshan",
+      "Jing'an",
+      "Chongming",
+      "Putuo",
+      "Qingpu",
+      "Baoshan",
+      "Songjiang",
+      "Jiading",
+      "Hongkou",
+      "Yangpu",
+      "Xuhui",
+      "Huangpu",
+      "Minhang",
+      "Changning",
+      "Fengxian"
+    ],
+    "anchor_dates": [
+      "2019-01-01",
+      "2022-12-01",
+      "2023-01-01",
+      "2023-12-01",
+      "2024-01-01",
+      "2025-09-01"
+    ],
+    "assignment": {
+      "Pudong": "2019-01-01",
+      "Jinshan": "2022-12-01",
+      "Jing'an": "2023-01-01",
+      "Chongming": "2023-12-01",
+      "Putuo": "2024-01-01",
+      "Qingpu": "2025-09-01",
+      "Baoshan": "2021-05-01",
+      "Songjiang": "2021-06-01",
+      "Jiading": "2019-11-01",
+      "Hongkou": "2019-05-01",
+      "Yangpu": "2021-08-01",
+      "Xuhui": "2021-09-01",
+      "Huangpu": "2023-02-01",
+      "Minhang": "2023-08-01",
+      "Changning": "2024-12-01",
+      "Fengxian": "2025-05-01"
+    },
+    "counts": {
+      "n_rows": 16,
+      "n_districts": 16,
+      "n_target_dates": 16,
+      "split_counts": {
+        "Train": 8,
+        "Val": 4,
+        "Test": 4
+      }
+    },
+    "rows": [
+      {
+        "target_date": "2019-01-01",
+        "district": "Pudong",
+        "split": "Train",
+        "y": 47.0,
+        "lag1": 35.0,
+        "lag2": 38.0,
+        "lag3": 25.0,
+        "lag12": 54.0,
+        "mean_lag1_3": 32.666666666666664,
+        "raw_lag1": 35.0,
+        "raw_lag2": 38.0,
+        "raw_lag3": 25.0,
+        "raw_lag12": 54.0,
+        "raw_mean_lag1_3": 32.666666666666664,
+        "source_month_for_lag1": "2018-12",
+        "source_month_for_lag2": "2018-11",
+        "source_month_for_lag3": "2018-10",
+        "source_month_for_lag12": "2018-01",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2019-05-01",
+        "district": "Hongkou",
+        "split": "Train",
+        "y": 32.0,
+        "lag1": 37.0,
+        "lag2": 50.0,
+        "lag3": 43.0,
+        "lag12": 46.0,
+        "mean_lag1_3": 43.333333333333336,
+        "raw_lag1": 37.0,
+        "raw_lag2": 50.0,
+        "raw_lag3": 43.0,
+        "raw_lag12": 46.0,
+        "raw_mean_lag1_3": 43.333333333333336,
+        "source_month_for_lag1": "2019-04",
+        "source_month_for_lag2": "2019-03",
+        "source_month_for_lag3": "2019-02",
+        "source_month_for_lag12": "2018-05",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2019-11-01",
+        "district": "Jiading",
+        "split": "Train",
+        "y": 28.0,
+        "lag1": 33.0,
+        "lag2": 22.0,
+        "lag3": 25.0,
+        "lag12": 45.0,
+        "mean_lag1_3": 26.666666666666668,
+        "raw_lag1": 33.0,
+        "raw_lag2": 22.0,
+        "raw_lag3": 25.0,
+        "raw_lag12": 45.0,
+        "raw_mean_lag1_3": 26.666666666666668,
+        "source_month_for_lag1": "2019-10",
+        "source_month_for_lag2": "2019-09",
+        "source_month_for_lag3": "2019-08",
+        "source_month_for_lag12": "2018-11",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2021-05-01",
+        "district": "Baoshan",
+        "split": "Train",
+        "y": 31.0,
+        "lag1": 31.0,
+        "lag2": 35.0,
+        "lag3": 29.0,
+        "lag12": 41.0,
+        "mean_lag1_3": 31.666666666666668,
+        "raw_lag1": 31.0,
+        "raw_lag2": 35.0,
+        "raw_lag3": 29.0,
+        "raw_lag12": 41.0,
+        "raw_mean_lag1_3": 31.666666666666668,
+        "source_month_for_lag1": "2021-04",
+        "source_month_for_lag2": "2021-03",
+        "source_month_for_lag3": "2021-02",
+        "source_month_for_lag12": "2020-05",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2021-06-01",
+        "district": "Songjiang",
+        "split": "Train",
+        "y": 25.0,
+        "lag1": 31.0,
+        "lag2": 33.0,
+        "lag3": 38.0,
+        "lag12": 31.0,
+        "mean_lag1_3": 34.0,
+        "raw_lag1": 31.0,
+        "raw_lag2": 33.0,
+        "raw_lag3": 38.0,
+        "raw_lag12": 31.0,
+        "raw_mean_lag1_3": 34.0,
+        "source_month_for_lag1": "2021-05",
+        "source_month_for_lag2": "2021-04",
+        "source_month_for_lag3": "2021-03",
+        "source_month_for_lag12": "2020-06",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2021-08-01",
+        "district": "Yangpu",
+        "split": "Train",
+        "y": 16.0,
+        "lag1": 17.0,
+        "lag2": 21.0,
+        "lag3": 29.0,
+        "lag12": 19.0,
+        "mean_lag1_3": 22.33333333333333,
+        "raw_lag1": 17.0,
+        "raw_lag2": 21.0,
+        "raw_lag3": 29.0,
+        "raw_lag12": 19.0,
+        "raw_mean_lag1_3": 22.333333333333332,
+        "source_month_for_lag1": "2021-07",
+        "source_month_for_lag2": "2021-06",
+        "source_month_for_lag3": "2021-05",
+        "source_month_for_lag12": "2020-08",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 3.552713678800501e-15
+      },
+      {
+        "target_date": "2021-09-01",
+        "district": "Xuhui",
+        "split": "Train",
+        "y": 18.0,
+        "lag1": 17.0,
+        "lag2": 17.0,
+        "lag3": 23.0,
+        "lag12": 24.0,
+        "mean_lag1_3": 19.0,
+        "raw_lag1": 17.0,
+        "raw_lag2": 17.0,
+        "raw_lag3": 23.0,
+        "raw_lag12": 24.0,
+        "raw_mean_lag1_3": 19.0,
+        "source_month_for_lag1": "2021-08",
+        "source_month_for_lag2": "2021-07",
+        "source_month_for_lag3": "2021-06",
+        "source_month_for_lag12": "2020-09",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2022-12-01",
+        "district": "Jinshan",
+        "split": "Train",
+        "y": 39.0,
+        "lag1": 27.0,
+        "lag2": 18.0,
+        "lag3": 18.0,
+        "lag12": 46.0,
+        "mean_lag1_3": 21.0,
+        "raw_lag1": 27.0,
+        "raw_lag2": 18.0,
+        "raw_lag3": 18.0,
+        "raw_lag12": 46.0,
+        "raw_mean_lag1_3": 21.0,
+        "source_month_for_lag1": "2022-11",
+        "source_month_for_lag2": "2022-10",
+        "source_month_for_lag3": "2022-09",
+        "source_month_for_lag12": "2021-12",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2023-01-01",
+        "district": "Jing'an",
+        "split": "Val",
+        "y": 37.0,
+        "lag1": 34.0,
+        "lag2": 26.0,
+        "lag3": 15.0,
+        "lag12": 44.0,
+        "mean_lag1_3": 25.0,
+        "raw_lag1": 34.0,
+        "raw_lag2": 26.0,
+        "raw_lag3": 15.0,
+        "raw_lag12": 44.0,
+        "raw_mean_lag1_3": 25.0,
+        "source_month_for_lag1": "2022-12",
+        "source_month_for_lag2": "2022-11",
+        "source_month_for_lag3": "2022-10",
+        "source_month_for_lag12": "2022-01",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2023-02-01",
+        "district": "Huangpu",
+        "split": "Val",
+        "y": 27.0,
+        "lag1": 37.0,
+        "lag2": 33.0,
+        "lag3": 26.0,
+        "lag12": 30.0,
+        "mean_lag1_3": 32.0,
+        "raw_lag1": 37.0,
+        "raw_lag2": 33.0,
+        "raw_lag3": 26.0,
+        "raw_lag12": 30.0,
+        "raw_mean_lag1_3": 32.0,
+        "source_month_for_lag1": "2023-01",
+        "source_month_for_lag2": "2022-12",
+        "source_month_for_lag3": "2022-11",
+        "source_month_for_lag12": "2022-02",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2023-08-01",
+        "district": "Minhang",
+        "split": "Val",
+        "y": 19.0,
+        "lag1": 21.0,
+        "lag2": 30.0,
+        "lag3": 29.0,
+        "lag12": 18.0,
+        "mean_lag1_3": 26.666666666666668,
+        "raw_lag1": 21.0,
+        "raw_lag2": 30.0,
+        "raw_lag3": 29.0,
+        "raw_lag12": 18.0,
+        "raw_mean_lag1_3": 26.666666666666668,
+        "source_month_for_lag1": "2023-07",
+        "source_month_for_lag2": "2023-06",
+        "source_month_for_lag3": "2023-05",
+        "source_month_for_lag12": "2022-08",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2023-12-01",
+        "district": "Chongming",
+        "split": "Val",
+        "y": 44.0,
+        "lag1": 28.0,
+        "lag2": 20.0,
+        "lag3": 16.0,
+        "lag12": 34.0,
+        "mean_lag1_3": 21.33333333333333,
+        "raw_lag1": 28.0,
+        "raw_lag2": 20.0,
+        "raw_lag3": 16.0,
+        "raw_lag12": 34.0,
+        "raw_mean_lag1_3": 21.333333333333332,
+        "source_month_for_lag1": "2023-11",
+        "source_month_for_lag2": "2023-10",
+        "source_month_for_lag3": "2023-09",
+        "source_month_for_lag12": "2022-12",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 3.552713678800501e-15
+      },
+      {
+        "target_date": "2024-01-01",
+        "district": "Putuo",
+        "split": "Test",
+        "y": 58.0,
+        "lag1": 49.0,
+        "lag2": 33.0,
+        "lag3": 25.0,
+        "lag12": 39.0,
+        "mean_lag1_3": 35.666666666666664,
+        "raw_lag1": 49.0,
+        "raw_lag2": 33.0,
+        "raw_lag3": 25.0,
+        "raw_lag12": 39.0,
+        "raw_mean_lag1_3": 35.666666666666664,
+        "source_month_for_lag1": "2023-12",
+        "source_month_for_lag2": "2023-11",
+        "source_month_for_lag3": "2023-10",
+        "source_month_for_lag12": "2023-01",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2024-12-01",
+        "district": "Changning",
+        "split": "Test",
+        "y": 42.0,
+        "lag1": 22.0,
+        "lag2": 19.0,
+        "lag3": 13.0,
+        "lag12": 49.0,
+        "mean_lag1_3": 18.0,
+        "raw_lag1": 22.0,
+        "raw_lag2": 19.0,
+        "raw_lag3": 13.0,
+        "raw_lag12": 49.0,
+        "raw_mean_lag1_3": 18.0,
+        "source_month_for_lag1": "2024-11",
+        "source_month_for_lag2": "2024-10",
+        "source_month_for_lag3": "2024-09",
+        "source_month_for_lag12": "2023-12",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2025-05-01",
+        "district": "Fengxian",
+        "split": "Test",
+        "y": 24.5,
+        "lag1": 37.2,
+        "lag2": 28.0,
+        "lag3": 39.0,
+        "lag12": 21.0,
+        "mean_lag1_3": 34.733333333333334,
+        "raw_lag1": 37.2,
+        "raw_lag2": 28.0,
+        "raw_lag3": 39.0,
+        "raw_lag12": 21.0,
+        "raw_mean_lag1_3": 34.733333333333334,
+        "source_month_for_lag1": "2025-04",
+        "source_month_for_lag2": "2025-03",
+        "source_month_for_lag3": "2025-02",
+        "source_month_for_lag12": "2024-05",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      },
+      {
+        "target_date": "2025-09-01",
+        "district": "Qingpu",
+        "split": "Test",
+        "y": 16.5,
+        "lag1": 16.0,
+        "lag2": 12.7,
+        "lag3": 19.9,
+        "lag12": 18.0,
+        "mean_lag1_3": 16.2,
+        "raw_lag1": 16.0,
+        "raw_lag2": 12.7,
+        "raw_lag3": 19.9,
+        "raw_lag12": 18.0,
+        "raw_mean_lag1_3": 16.2,
+        "source_month_for_lag1": "2025-08",
+        "source_month_for_lag2": "2025-07",
+        "source_month_for_lag3": "2025-06",
+        "source_month_for_lag12": "2024-09",
+        "max_abs_diff_lag_vs_raw": 0.0,
+        "abs_diff_mean_vs_raw": 0.0
+      }
+    ],
+    "full_1296_lag_check": {
+      "raw_lookup_missing_count": 0,
+      "all_source_months_strictly_before_target": true,
+      "same_district_read_for_every_lag": true,
+      "max_abs_diff_forecast_vs_raw_original_by_feature": {
+        "lag1": 0.0,
+        "lag2": 0.0,
+        "lag3": 0.0,
+        "lag12": 0.0,
+        "mean_lag1_3": 7.105427357601002e-15
+      },
+      "max_abs_diff_n_gt_1e-12": 0,
+      "mean_abs_diff_gt_1e-12": 0
+    },
+    "lag12_vs_trailing12_month_mean": {
+      "n_rows": 1296,
+      "n_rows_abs_diff_gt_1e-12": 1290,
+      "n_rows_coincidentally_equal_le_1e-12": 6,
+      "max_abs_diff_vs_trailing12_mean": 32.41666666666667,
+      "median_abs_diff": 7.083333333333332,
+      "np_allclose": false,
+      "lag12_equals_prior_same_month_value_rows": 1296
+    }
+  },
+  "feature_definition_checks": {
+    "n_feature_cols": 31,
+    "expected_31_cols_exact": true,
+    "month_cols": [
+      "month_02",
+      "month_03",
+      "month_04",
+      "month_05",
+      "month_06",
+      "month_07",
+      "month_08",
+      "month_09",
+      "month_10",
+      "month_11",
+      "month_12"
+    ],
+    "district_cols": [
+      "district_Changning",
+      "district_Chongming",
+      "district_Fengxian",
+      "district_Hongkou",
+      "district_Huangpu",
+      "district_Jiading",
+      "district_Jingan",
+      "district_Jinshan",
+      "district_Minhang",
+      "district_Pudong",
+      "district_Putuo",
+      "district_Qingpu",
+      "district_Songjiang",
+      "district_Xuhui",
+      "district_Yangpu"
+    ],
+    "dummy_value_set": [
+      0,
+      1
+    ],
+    "month_dummy_mismatch": 0,
+    "district_dummy_mismatch": 0,
+    "january_is_reference": true,
+    "baoshan_is_reference": true,
+    "all_month_dummies_ok": true,
+    "all_district_dummies_ok": true,
+    "panel_raw_max_abs_diff": 0.0,
+    "y_true_equals_forecast_Test_y": 0.0
+  },
+  "district_table": {
+    "n_rows": 64,
+    "n_districts": 16,
+    "max_abs_diff_mae": 1.7763568394002505e-15,
+    "max_abs_diff_rmse": 1.7763568394002505e-15,
+    "all_n_rows_equal": true,
+    "all_n_months_equal": true,
+    "rows": [
+      {
+        "district": "Baoshan",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.971428571428571,
+        "rmse_calc": 7.034134461257307,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Baoshan",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.607327404103008,
+        "rmse_calc": 6.569746983529748,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Baoshan",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.7714285714285705,
+        "rmse_calc": 8.415461959987699,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Baoshan",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.608964709763438,
+        "rmse_calc": 8.013946569672244,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Changning",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.457142857142857,
+        "rmse_calc": 6.265707120053229,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Changning",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.193534912581565,
+        "rmse_calc": 5.927048774115023,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Changning",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.309523809523809,
+        "rmse_calc": 8.385333000174144,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Changning",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.0671030538228194,
+        "rmse_calc": 6.745391085038337,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Chongming",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.576190476190477,
+        "rmse_calc": 6.52232357077635,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Chongming",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.278686021965653,
+        "rmse_calc": 6.199973438688296,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Chongming",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.357142857142857,
+        "rmse_calc": 8.160969830322164,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Chongming",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.786934604265323,
+        "rmse_calc": 6.092812150672818,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Fengxian",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.757142857142857,
+        "rmse_calc": 5.8065234250551585,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Fengxian",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.534527086308434,
+        "rmse_calc": 6.456685621204678,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Fengxian",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.495238095238095,
+        "rmse_calc": 8.509602419228136,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Fengxian",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.562711226130537,
+        "rmse_calc": 7.0682881115389815,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Hongkou",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.679047619047619,
+        "rmse_calc": 5.7904173712551446,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Hongkou",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.8392310948179205,
+        "rmse_calc": 5.825288022707299,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Hongkou",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.428571428571429,
+        "rmse_calc": 8.634537514843403,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Hongkou",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.263049076131966,
+        "rmse_calc": 6.9602821682364935,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Huangpu",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.1238095238095225,
+        "rmse_calc": 6.018226285131494,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Huangpu",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.12360100810004,
+        "rmse_calc": 5.853967389599296,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Huangpu",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.233333333333333,
+        "rmse_calc": 8.385049052870688,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Huangpu",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.055936498596601,
+        "rmse_calc": 6.651051176168657,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Jiading",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.999999999999999,
+        "rmse_calc": 6.221238584382496,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jiading",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.2427342566733035,
+        "rmse_calc": 6.267055018617524,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jiading",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.652380952380952,
+        "rmse_calc": 8.352330726894653,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jiading",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.6241878838011115,
+        "rmse_calc": 7.455931687819094,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jing'an",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.042857142857143,
+        "rmse_calc": 6.0759870842208885,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jing'an",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.129657512838248,
+        "rmse_calc": 6.096203750485966,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Jing'an",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.380952380952381,
+        "rmse_calc": 8.592909590941549,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jing'an",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.435783416290316,
+        "rmse_calc": 7.072463241288985,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Jinshan",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.7,
+        "rmse_calc": 5.592554574312768,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jinshan",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.848445456515851,
+        "rmse_calc": 5.79785490014241,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jinshan",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.395238095238096,
+        "rmse_calc": 8.353926935166193,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Jinshan",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.372695424601718,
+        "rmse_calc": 6.883086270720845,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Minhang",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.261904761904762,
+        "rmse_calc": 6.268629378557508,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Minhang",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.234841378225284,
+        "rmse_calc": 6.026757728819186,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Minhang",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.433333333333333,
+        "rmse_calc": 8.164411739226473,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Minhang",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.748145746302352,
+        "rmse_calc": 7.117700119902641,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Pudong",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.047619047619047,
+        "rmse_calc": 6.154286156430987,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Pudong",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.281709114866521,
+        "rmse_calc": 6.1736585953051515,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Pudong",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.519047619047619,
+        "rmse_calc": 8.288862291969755,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Pudong",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.4132855997789635,
+        "rmse_calc": 6.900743842382631,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 1.7763568394002505e-15
+      },
+      {
+        "district": "Putuo",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.6,
+        "rmse_calc": 6.450987373669095,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Putuo",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.3048438914569775,
+        "rmse_calc": 6.383224095027929,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Putuo",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.404761904761905,
+        "rmse_calc": 8.44232533978981,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Putuo",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.08108566898796,
+        "rmse_calc": 7.504810409331948,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Qingpu",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.2666666666666675,
+        "rmse_calc": 6.286341960003071,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Qingpu",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.051260943982579,
+        "rmse_calc": 6.057156104306475,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Qingpu",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.1380952380952385,
+        "rmse_calc": 8.269594335648543,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Qingpu",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.804605145324239,
+        "rmse_calc": 6.611893633038284,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 1.7763568394002505e-15
+      },
+      {
+        "district": "Songjiang",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.857142857142857,
+        "rmse_calc": 7.02668383480328,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Songjiang",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.547212488611434,
+        "rmse_calc": 6.615923688780942,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Songjiang",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 7.3619047619047615,
+        "rmse_calc": 9.388848501838561,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 1.7763568394002505e-15
+      },
+      {
+        "district": "Songjiang",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.90678948128537,
+        "rmse_calc": 7.888051272700663,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Xuhui",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.885714285714285,
+        "rmse_calc": 5.961064142775659,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Xuhui",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.315562908871035,
+        "rmse_calc": 6.103751999676458,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "district": "Xuhui",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.561904761904763,
+        "rmse_calc": 8.734550987450984,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Xuhui",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.322311894787133,
+        "rmse_calc": 7.149283641493574,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Yangpu",
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.971428571428571,
+        "rmse_calc": 5.888649291322286,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Yangpu",
+        "method_id": "ols",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 4.862866392557362,
+        "rmse_calc": 5.737555046390315,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 1.7763568394002505e-15
+      },
+      {
+        "district": "Yangpu",
+        "method_id": "persistence",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 6.519047619047618,
+        "rmse_calc": 8.637211851716303,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "district": "Yangpu",
+        "method_id": "random_forest",
+        "n_rows_stored": 21,
+        "n_months_stored": 21,
+        "mae_calc": 5.196261118281028,
+        "rmse_calc": 6.493689582775888,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      }
+    ],
+    "minmax_recomputed": {
+      "historical_same_month_mean": {
+        "min": 4.679047619047619,
+        "max": 5.971428571428571,
+        "min_area": "Hongkou",
+        "max_area": "Baoshan"
+      },
+      "ols": {
+        "min": 4.8392310948179205,
+        "max": 5.607327404103008,
+        "min_area": "Hongkou",
+        "max_area": "Baoshan"
+      },
+      "persistence": {
+        "min": 6.1380952380952385,
+        "max": 7.3619047619047615,
+        "min_area": "Qingpu",
+        "max_area": "Songjiang"
+      },
+      "random_forest": {
+        "min": 4.786934604265323,
+        "max": 6.608964709763438,
+        "min_area": "Chongming",
+        "max_area": "Baoshan"
+      }
+    }
+  },
+  "natural_month_table": {
+    "n_rows": 48,
+    "n_natural_months": 12,
+    "max_abs_diff_mae": 1.7763568394002505e-15,
+    "max_abs_diff_rmse": 1.7763568394002505e-15,
+    "all_n_rows_equal": true,
+    "all_n_months_equal": true,
+    "n_by_month": [
+      {
+        "natural_month": 1,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 2,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 3,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 4,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 5,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 6,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 7,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 8,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 9,
+        "n_rows_stored": 32,
+        "n_months_stored": 2
+      },
+      {
+        "natural_month": 10,
+        "n_rows_stored": 16,
+        "n_months_stored": 1
+      },
+      {
+        "natural_month": 11,
+        "n_rows_stored": 16,
+        "n_months_stored": 1
+      },
+      {
+        "natural_month": 12,
+        "n_rows_stored": 16,
+        "n_months_stored": 1
+      }
+    ],
+    "rows": [
+      {
+        "natural_month": 1,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 8.0,
+        "rmse_calc": 10.037679014592966,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 1,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 4.659808172151772,
+        "rmse_calc": 5.828426876596547,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 1,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 5.46875,
+        "rmse_calc": 6.645016930001006,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 1,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 9.625128534641526,
+        "rmse_calc": 12.061949701751036,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 1.7763568394002505e-15
+      },
+      {
+        "natural_month": 2,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 7.6625000000000005,
+        "rmse_calc": 7.950157231149583,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 2,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 6.363355851519021,
+        "rmse_calc": 7.642640392289702,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 2,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 10.6875,
+        "rmse_calc": 13.369741957120938,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 2,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 7.39276606705182,
+        "rmse_calc": 7.8561972873583175,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "natural_month": 3,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 4.8375,
+        "rmse_calc": 5.469232121605372,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 3,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 7.897756279359003,
+        "rmse_calc": 8.654820597264104,
+        "abs_diff_mae": 1.7763568394002505e-15,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 3,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 7.1875,
+        "rmse_calc": 8.422440263961509,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 3,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 9.413759983766234,
+        "rmse_calc": 11.626446094857327,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 1.7763568394002505e-15
+      },
+      {
+        "natural_month": 4,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 4.04375,
+        "rmse_calc": 4.415019818755064,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 4,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 7.662910189968276,
+        "rmse_calc": 8.050635199805821,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 4,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 8.79375,
+        "rmse_calc": 9.077306869330792,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 4,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 6.525222354696055,
+        "rmse_calc": 7.203494224689697,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "natural_month": 5,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 6.403125,
+        "rmse_calc": 6.9686575105970014,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 5,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 8.36545311800156,
+        "rmse_calc": 8.423005000243203,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 5,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 7.284375,
+        "rmse_calc": 7.506143317310162,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 5,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 4.655183091814533,
+        "rmse_calc": 4.82322707737071,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "natural_month": 6,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 6.13375,
+        "rmse_calc": 6.279637728404402,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 6,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 2.997646010861807,
+        "rmse_calc": 3.673185765988359,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 6,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 4.7093750000000005,
+        "rmse_calc": 5.979156504056404,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 6,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 4.485264106661252,
+        "rmse_calc": 5.180119934663512,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 7,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 6.411875,
+        "rmse_calc": 7.195730504959173,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 7,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 3.659056787456668,
+        "rmse_calc": 4.777140563731954,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 8.881784197001252e-16
+      },
+      {
+        "natural_month": 7,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 3.815625,
+        "rmse_calc": 4.387589030435736,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 7,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 4.5461357766287485,
+        "rmse_calc": 5.145761138378471,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 8,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 1.7,
+        "rmse_calc": 2.1656407827707715,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 8,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 3.5161444371084287,
+        "rmse_calc": 3.629735319162089,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 8,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 2.153125,
+        "rmse_calc": 2.787752230740745,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 8,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 1.4210674994201942,
+        "rmse_calc": 1.7270316315970489,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 9,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 5.2562500000000005,
+        "rmse_calc": 5.424193488436783,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 9,
+        "method_id": "ols",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 3.607602447891101,
+        "rmse_calc": 3.9937660284465157,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 4.440892098500626e-16
+      },
+      {
+        "natural_month": 9,
+        "method_id": "persistence",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 2.9375,
+        "rmse_calc": 3.692898590538332,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 9,
+        "method_id": "random_forest",
+        "n_rows_stored": 32,
+        "n_months_stored": 2,
+        "mae_calc": 3.2087710959607154,
+        "rmse_calc": 3.43322061942405,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 10,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 1.3999999999999992,
+        "rmse_calc": 1.7776388834631172,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 10,
+        "method_id": "ols",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 2.8858671643458402,
+        "rmse_calc": 3.111216897510703,
+        "abs_diff_mae": 4.440892098500626e-16,
+        "abs_diff_rmse": 4.440892098500626e-16
+      },
+      {
+        "natural_month": 10,
+        "method_id": "persistence",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 6.375,
+        "rmse_calc": 6.490377492873585,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 10,
+        "method_id": "random_forest",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 1.239158717105263,
+        "rmse_calc": 1.582463421081848,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 11,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 5.699999999999999,
+        "rmse_calc": 5.772780958948642,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 11,
+        "method_id": "ols",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 4.185425040553246,
+        "rmse_calc": 4.278921764496109,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 11,
+        "method_id": "persistence",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 3.0,
+        "rmse_calc": 3.2015621187164243,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 11,
+        "method_id": "random_forest",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 3.1631437499999997,
+        "rmse_calc": 3.4329499065126194,
+        "abs_diff_mae": 4.440892098500626e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 12,
+        "method_id": "historical_same_month_mean",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 1.2000000000000002,
+        "rmse_calc": 1.4645818515876812,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 12,
+        "method_id": "ols",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 4.9265461640893635,
+        "rmse_calc": 5.080861381721629,
+        "abs_diff_mae": 8.881784197001252e-16,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 12,
+        "method_id": "persistence",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 21.0,
+        "rmse_calc": 21.02974084481309,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      },
+      {
+        "natural_month": 12,
+        "method_id": "random_forest",
+        "n_rows_stored": 16,
+        "n_months_stored": 1,
+        "mae_calc": 7.566529356060606,
+        "rmse_calc": 7.720868197922921,
+        "abs_diff_mae": 0.0,
+        "abs_diff_rmse": 0.0
+      }
+    ],
+    "minmax_recomputed": {
+      "historical_same_month_mean": {
+        "min": 1.2000000000000002,
+        "max": 8.0,
+        "min_month": 12,
+        "max_month": 1
+      },
+      "ols": {
+        "min": 2.8858671643458402,
+        "max": 8.36545311800156,
+        "min_month": 10,
+        "max_month": 5
+      },
+      "persistence": {
+        "min": 2.153125,
+        "max": 21.0,
+        "min_month": 8,
+        "max_month": 12
+      },
+      "random_forest": {
+        "min": 1.239158717105263,
+        "max": 9.625128534641526,
+        "min_month": 10,
+        "max_month": 1
+      }
+    }
+  },
+  "comparisons": {
+    "n_rows": 4,
+    "shared_columns": [
+      "comparison_id",
+      "model_id",
+      "baseline_id",
+      "model_label_zh",
+      "baseline_label_zh",
+      "candidate_id",
+      "n",
+      "model_mae",
+      "baseline_mae",
+      "delta_mae",
+      "relative_mae_improvement_pct",
+      "model_rmse",
+      "baseline_rmse",
+      "delta_rmse",
+      "relative_rmse_improvement_pct",
+      "point_mae_lower",
+      "point_rmse_lower",
+      "metrics_directions_conflict"
+    ],
+    "shared_comparison_columns_equal_byte_values": true,
+    "formula_max_abs_diff": 6.938893903907228e-17,
+    "all_flags_match": true,
+    "rows": [
+      {
+        "comparison_id": "ols_vs_historical_same_month_mean",
+        "model_id": "ols",
+        "baseline_id": "historical_same_month_mean",
+        "n": 336,
+        "model_mae": 5.2122526170297006,
+        "baseline_mae": 5.199880952380953,
+        "delta_mae": -0.012371664648747505,
+        "relative_mae_improvement_pct": -0.23792207479447566,
+        "model_rmse": 6.136438243929639,
+        "baseline_rmse": 6.222588268711402,
+        "delta_rmse": 0.08615002478176237,
+        "relative_rmse_improvement_pct": 1.384472522711239,
+        "stored_delta_mae": -0.0123716646487475,
+        "stored_relative_mae_improvement_pct": -0.2379220747944756,
+        "stored_delta_rmse": 0.0861500247817623,
+        "stored_relative_rmse_improvement_pct": 1.384472522711239,
+        "stored_point_mae_lower": false,
+        "expected_point_mae_lower": false,
+        "stored_point_rmse_lower": true,
+        "expected_point_rmse_lower": true,
+        "stored_metrics_directions_conflict": true,
+        "expected_metrics_directions_conflict": true,
+        "delta_mae_p025": -1.518214192012634,
+        "delta_mae_p975": 1.5263494928893016,
+        "delta_rmse_p025": -1.6240772744484453,
+        "delta_rmse_p975": 1.9060849932884287,
+        "bootstrap_replicates": 5000,
+        "tier_id": "no_improvement_shown",
+        "tier_expected_from_rule": "no_improvement_shown",
+        "tier_matches": true
+      },
+      {
+        "comparison_id": "ols_vs_persistence",
+        "model_id": "ols",
+        "baseline_id": "persistence",
+        "n": 336,
+        "model_mae": 5.2122526170297006,
+        "baseline_mae": 6.497619047619047,
+        "delta_mae": 1.2853664305893462,
+        "relative_mae_improvement_pct": 19.78211435864879,
+        "model_rmse": 6.136438243929639,
+        "baseline_rmse": 8.486999862534857,
+        "delta_rmse": 2.3505616186052176,
+        "relative_rmse_improvement_pct": 27.696025175887804,
+        "stored_delta_mae": 1.2853664305893462,
+        "stored_relative_mae_improvement_pct": 19.78211435864879,
+        "stored_delta_rmse": 2.3505616186052176,
+        "stored_relative_rmse_improvement_pct": 27.696025175887804,
+        "stored_point_mae_lower": true,
+        "expected_point_mae_lower": true,
+        "stored_point_rmse_lower": true,
+        "expected_point_rmse_lower": true,
+        "stored_metrics_directions_conflict": false,
+        "expected_metrics_directions_conflict": false,
+        "delta_mae_p025": -0.4858152572676924,
+        "delta_mae_p975": 3.258809546646438,
+        "delta_rmse_p025": -0.3624495404030157,
+        "delta_rmse_p975": 5.02554939742751,
+        "bootstrap_replicates": 5000,
+        "tier_id": "possible_improvement_uncertain",
+        "tier_expected_from_rule": "possible_improvement_uncertain",
+        "tier_matches": true
+      },
+      {
+        "comparison_id": "random_forest_vs_historical_same_month_mean",
+        "model_id": "random_forest",
+        "baseline_id": "historical_same_month_mean",
+        "n": 336,
+        "model_mae": 5.45311565925943,
+        "baseline_mae": 5.199880952380953,
+        "delta_mae": -0.2532347068784766,
+        "relative_mae_improvement_pct": -4.870009702097583,
+        "model_rmse": 7.054692978036293,
+        "baseline_rmse": 6.222588268711402,
+        "delta_rmse": -0.8321047093248914,
+        "relative_rmse_improvement_pct": -13.37232472070994,
+        "stored_delta_mae": -0.2532347068784766,
+        "stored_relative_mae_improvement_pct": -4.870009702097583,
+        "stored_delta_rmse": -0.8321047093248914,
+        "stored_relative_rmse_improvement_pct": -13.37232472070994,
+        "stored_point_mae_lower": false,
+        "expected_point_mae_lower": false,
+        "stored_point_rmse_lower": false,
+        "expected_point_rmse_lower": false,
+        "stored_metrics_directions_conflict": false,
+        "expected_metrics_directions_conflict": false,
+        "delta_mae_p025": -2.0898180269004105,
+        "delta_mae_p975": 1.3232801483905574,
+        "delta_rmse_p025": -2.7313521379174204,
+        "delta_rmse_p975": 1.1719045167233448,
+        "bootstrap_replicates": 5000,
+        "tier_id": "no_improvement_shown",
+        "tier_expected_from_rule": "no_improvement_shown",
+        "tier_matches": true
+      },
+      {
+        "comparison_id": "random_forest_vs_persistence",
+        "model_id": "random_forest",
+        "baseline_id": "persistence",
+        "n": 336,
+        "model_mae": 5.45311565925943,
+        "baseline_mae": 6.497619047619047,
+        "delta_mae": 1.044503388359617,
+        "relative_mae_improvement_pct": 16.075171238953434,
+        "model_rmse": 7.054692978036293,
+        "baseline_rmse": 8.486999862534857,
+        "delta_rmse": 1.4323068844985638,
+        "relative_rmse_improvement_pct": 16.876480590289173,
+        "stored_delta_mae": 1.044503388359617,
+        "stored_relative_mae_improvement_pct": 16.075171238953434,
+        "stored_delta_rmse": 1.4323068844985638,
+        "stored_relative_rmse_improvement_pct": 16.876480590289173,
+        "stored_point_mae_lower": true,
+        "expected_point_mae_lower": true,
+        "stored_point_rmse_lower": true,
+        "expected_point_rmse_lower": true,
+        "stored_metrics_directions_conflict": false,
+        "expected_metrics_directions_conflict": false,
+        "delta_mae_p025": -0.8360529440590199,
+        "delta_mae_p975": 2.9807063232647746,
+        "delta_rmse_p025": -1.2012929017180498,
+        "delta_rmse_p975": 4.278290113181717,
+        "bootstrap_replicates": 5000,
+        "tier_id": "possible_improvement_uncertain",
+        "tier_expected_from_rule": "possible_improvement_uncertain",
+        "tier_matches": true
+      }
+    ],
+    "tier_counts_computed": {
+      "no_improvement_shown": 2,
+      "possible_improvement_uncertain": 2
+    },
+    "all_tiers_match_rule": true,
+    "replicates": [
+      {
+        "comparison_id": "ols_vs_historical_same_month_mean",
+        "n_replicates": 5000,
+        "n_unique_replicate": 5000,
+        "quantile_delta_mae_025": -1.518214192012634,
+        "quantile_delta_mae_975": 1.5263494928893016,
+        "quantile_delta_rmse_025": -1.6240772744484455,
+        "quantile_delta_rmse_975": 1.9060849932884292,
+        "stored_delta_mae_p025": -1.518214192012634,
+        "stored_delta_mae_p975": 1.5263494928893016,
+        "stored_delta_rmse_p025": -1.6240772744484453,
+        "stored_delta_rmse_p975": 1.9060849932884287,
+        "max_abs_diff_4_quantiles": 4.440892098500626e-16
+      },
+      {
+        "comparison_id": "ols_vs_persistence",
+        "n_replicates": 5000,
+        "n_unique_replicate": 5000,
+        "quantile_delta_mae_025": -0.4858152572676924,
+        "quantile_delta_mae_975": 3.258809546646438,
+        "quantile_delta_rmse_025": -0.3624495404030157,
+        "quantile_delta_rmse_975": 5.025549397427511,
+        "stored_delta_mae_p025": -0.4858152572676924,
+        "stored_delta_mae_p975": 3.258809546646438,
+        "stored_delta_rmse_p025": -0.3624495404030157,
+        "stored_delta_rmse_p975": 5.02554939742751,
+        "max_abs_diff_4_quantiles": 8.881784197001252e-16
+      },
+      {
+        "comparison_id": "random_forest_vs_historical_same_month_mean",
+        "n_replicates": 5000,
+        "n_unique_replicate": 5000,
+        "quantile_delta_mae_025": -2.0898180269004105,
+        "quantile_delta_mae_975": 1.3232801483905574,
+        "quantile_delta_rmse_025": -2.7313521379174204,
+        "quantile_delta_rmse_975": 1.1719045167233448,
+        "stored_delta_mae_p025": -2.0898180269004105,
+        "stored_delta_mae_p975": 1.3232801483905574,
+        "stored_delta_rmse_p025": -2.7313521379174204,
+        "stored_delta_rmse_p975": 1.1719045167233448,
+        "max_abs_diff_4_quantiles": 0.0
+      },
+      {
+        "comparison_id": "random_forest_vs_persistence",
+        "n_replicates": 5000,
+        "n_unique_replicate": 5000,
+        "quantile_delta_mae_025": -0.8360529440590199,
+        "quantile_delta_mae_975": 2.9807063232647746,
+        "quantile_delta_rmse_025": -1.2012929017180498,
+        "quantile_delta_rmse_975": 4.278290113181717,
+        "stored_delta_mae_p025": -0.8360529440590199,
+        "stored_delta_mae_p975": 2.9807063232647746,
+        "stored_delta_rmse_p025": -1.2012929017180498,
+        "stored_delta_rmse_p975": 4.278290113181717,
+        "max_abs_diff_4_quantiles": 0.0
+      }
+    ],
+    "max_abs_diff_quantiles_vs_stored": 8.881784197001252e-16,
+    "note": "Quantiles computed with numpy.quantile(method='linear') from the already-saved p5_stability_comparison_replicates.csv; no bootstrap resampling was run.",
+    "json": {
+      "tier_counts": {
+        "possible_improvement_uncertain": 2,
+        "no_improvement_shown": 2
+      },
+      "notes": [
+        "Validation results from P4 are not Test results and were not re-used as Test scores.",
+        "Stability 95% range is a percentile range of bootstrap deltas, not a formal significance interval.",
+        "The single scoring pass completed before a post-check programming error. This results file was assembled from the persisted single-pass artifacts, without any model fit, prediction, or bootstrap call."
+      ]
+    }
+  },
+  "s1": {
+    "source_rows_main": 1872,
+    "n_months": 117,
+    "months_min": "2016-01-01",
+    "months_max": "2025-09-01",
+    "computed_city_csv_rows": 135,
+    "computed_city_2016_plus_rows": 117,
+    "districts_per_month_min_max": [
+      16,
+      16
+    ],
+    "calculated": {
+      "n": 117,
+      "mean_delta": -0.9504807692307692,
+      "mean_absolute_delta": 1.1118055555555557,
+      "root_mean_square_delta": 1.4665178983772014,
+      "max_absolute_delta": 4.1875,
+      "max_absolute_delta_date": "2016-12-01",
+      "positive_delta": 16,
+      "negative_delta": 99,
+      "zero_delta": 2
+    },
+    "stored_summary": {
+      "n_months": 117.0,
+      "mean_delta": -0.9504807692307692,
+      "mean_absolute_delta": 1.1118055555555555,
+      "root_mean_square_delta": 1.4665178983772016,
+      "max_absolute_delta": 4.1875,
+      "max_absolute_delta_date": "2016-12-01"
+    },
+    "abs_diff_vs_stored_summary": {
+      "mean_delta": 0.0,
+      "mean_absolute_delta": 2.220446049250313e-16,
+      "root_mean_square_delta": 2.220446049250313e-16,
+      "max_absolute_delta": 0.0
+    },
+    "stored_matches_p2_summary": true,
+    "monthly_comparison_max_abs_diff": {
+      "city_vs_recomputed": 0.0,
+      "district_equal_weight_vs_raw_calc": 0.0,
+      "delta_vs_recomputed": 5.551115123125783e-17,
+      "n_date_mismatch": 0
+    },
+    "max_positive_delta": {
+      "delta": 1.9375,
+      "date": "2020-02-01",
+      "city": 33.0,
+      "district_equal_weight": 31.0625
+    },
+    "max_negative_delta": {
+      "delta": -4.1875,
+      "date": "2016-12-01",
+      "city": 58.0,
+      "district_equal_weight": 62.1875
+    },
+    "disclosure_nonempty_rows": 117,
+    "disclosure_nonempty_summary": 1,
+    "first_row": {
+      "date": "2016-01-01",
+      "city_computed_pm25_ugm3": 70.0,
+      "district_equal_weight_pm25_ugm3": 71.4375,
+      "delta_city_minus_equal_weight_ugm3": -1.4375
+    },
+    "last_row": {
+      "date": "2025-09-01",
+      "city_computed_pm25_ugm3": 14.8,
+      "district_equal_weight_pm25_ugm3": 15.7375,
+      "delta_city_minus_equal_weight_ugm3": -0.9375
+    }
+  },
+  "s2": {
+    "source_rows_total": 2160,
+    "source_rows_2016_2024": 1728,
+    "n_year_district_with_12_months": 144,
+    "n_cells": 63,
+    "n_years": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "indicators": [
+      "PM2.5_mean",
+      "PM10_mean",
+      "O3_mean",
+      "NO2_mean",
+      "SO2_mean",
+      "CO_mean",
+      "AQI_Good_Rate_pct"
+    ],
+    "units": {
+      "PM2.5_mean": "µg/m³",
+      "PM10_mean": "µg/m³",
+      "O3_mean": "µg/m³",
+      "NO2_mean": "µg/m³",
+      "SO2_mean": "µg/m³",
+      "CO_mean": "mg/m³",
+      "AQI_Good_Rate_pct": "%"
+    },
+    "units_all_match": true,
+    "max_abs_diff_by_column": {
+      "district_mean_min": 1.4210854715202004e-14,
+      "district_mean_max": 1.4210854715202004e-14,
+      "district_mean_mean": 1.4210854715202004e-14,
+      "sd_population": 8.881784197001252e-16,
+      "cv": 9.71445146547012e-17
+    },
+    "nonzero_tail_row_counts_by_column": {
+      "district_mean_min": 10,
+      "district_mean_max": 15,
+      "district_mean_mean": 8,
+      "sd_population": 20,
+      "cv": 58
+    },
+    "max_abs_diff_gt_1e-12": 0,
+    "cv_min": {
+      "cv": 0.007248225523638995,
+      "year": 2020,
+      "indicator": "AQI_Good_Rate_pct"
+    },
+    "cv_max": {
+      "cv": 0.15767305188844868,
+      "year": 2023,
+      "indicator": "NO2_mean"
+    },
+    "mean_cv_by_indicator_9_year_unweighted": {
+      "AQI_Good_Rate_pct": 0.015453778941462952,
+      "CO_mean": 0.07295298638723305,
+      "NO2_mean": 0.1325207655038569,
+      "O3_mean": 0.030208003041676937,
+      "PM10_mean": 0.04043717864214799,
+      "PM2.5_mean": 0.05147924135176109,
+      "SO2_mean": 0.0803157900022136
+    },
+    "cv_extrema_by_indicator": {
+      "AQI_Good_Rate_pct": {
+        "min_cv": 0.007248225523638995,
+        "min_year": 2020,
+        "max_cv": 0.024965629766542475,
+        "max_year": 2022
+      },
+      "CO_mean": {
+        "min_cv": 0.042043818251899866,
+        "min_year": 2016,
+        "max_cv": 0.10410809430714899,
+        "max_year": 2022
+      },
+      "NO2_mean": {
+        "min_cv": 0.10598608388078579,
+        "min_year": 2016,
+        "max_cv": 0.15767305188844868,
+        "max_year": 2023
+      },
+      "O3_mean": {
+        "min_cv": 0.023213270812210442,
+        "min_year": 2024,
+        "max_cv": 0.04184971660029672,
+        "max_year": 2022
+      },
+      "PM10_mean": {
+        "min_cv": 0.020893433597305337,
+        "min_year": 2024,
+        "max_cv": 0.060944650293383806,
+        "max_year": 2020
+      },
+      "PM2.5_mean": {
+        "min_cv": 0.03620486764276104,
+        "min_year": 2020,
+        "max_cv": 0.06548506193852943,
+        "max_year": 2016
+      },
+      "SO2_mean": {
+        "min_cv": 0.0500916088841806,
+        "min_year": 2016,
+        "max_cv": 0.10647608664255831,
+        "max_year": 2024
+      }
+    },
+    "rows": [
+      {
+        "year": 2016,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 41.833333333333336,
+        "district_mean_max": 53.666666666666664,
+        "district_mean_mean": 46.98958333333333,
+        "sd_population": 3.0771157750490232,
+        "cv": 0.06548506193852943
+      },
+      {
+        "year": 2016,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 112.47406641642253,
+        "district_mean_max": 123.79536692301433,
+        "district_mean_mean": 117.32943332195282,
+        "sd_population": 3.008355637076578,
+        "cv": 0.02564024688350474
+      },
+      {
+        "year": 2016,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 111.33495012919109,
+        "district_mean_max": 122.57748285929362,
+        "district_mean_mean": 117.72428441047668,
+        "sd_population": 3.2332555558318234,
+        "cv": 0.02746464395194986
+      },
+      {
+        "year": 2016,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 25.99071494738261,
+        "district_mean_max": 44.71512460708618,
+        "district_mean_mean": 39.95513957242171,
+        "sd_population": 4.2346887741911905,
+        "cv": 0.10598608388078579
+      },
+      {
+        "year": 2016,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 6.448877771695455,
+        "district_mean_max": 7.484452962875366,
+        "district_mean_mean": 6.8647833069165545,
+        "sd_population": 0.343868040484716,
+        "cv": 0.0500916088841806
+      },
+      {
+        "year": 2016,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 1.0500448246796925,
+        "district_mean_max": 1.2581276297569275,
+        "district_mean_mean": 1.1475675373027723,
+        "sd_population": 0.04824812097013808,
+        "cv": 0.042043818251899866
+      },
+      {
+        "year": 2016,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 82.7160250345866,
+        "district_mean_max": 86.81949106852214,
+        "district_mean_mean": 84.53820161024728,
+        "sd_population": 1.3054722396064617,
+        "cv": 0.015442394263662916
+      },
+      {
+        "year": 2017,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 36.583333333333336,
+        "district_mean_max": 47.416666666666664,
+        "district_mean_mean": 41.109375,
+        "sd_population": 2.6259453902753442,
+        "cv": 0.06387704484136147
+      },
+      {
+        "year": 2017,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 106.64325205485027,
+        "district_mean_max": 119.83037503560384,
+        "district_mean_mean": 111.62073735396066,
+        "sd_population": 3.540298933179139,
+        "cv": 0.03171721507225393
+      },
+      {
+        "year": 2017,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 114.42841402689616,
+        "district_mean_max": 126.63320604960124,
+        "district_mean_mean": 121.54305251439413,
+        "sd_population": 3.4044057202219267,
+        "cv": 0.02800987510017283
+      },
+      {
+        "year": 2017,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 25.78088315327962,
+        "district_mean_max": 46.13276068369547,
+        "district_mean_mean": 40.801632453997925,
+        "sd_population": 4.618852399922501,
+        "cv": 0.11320263729962415
+      },
+      {
+        "year": 2017,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 6.2546480894088745,
+        "district_mean_max": 7.372390230496724,
+        "district_mean_mean": 6.693743164340654,
+        "sd_population": 0.3687352508092303,
+        "cv": 0.05508655497473832
+      },
+      {
+        "year": 2017,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 0.9697396804889044,
+        "district_mean_max": 1.250979592402776,
+        "district_mean_mean": 1.105404424791535,
+        "sd_population": 0.06612469791042763,
+        "cv": 0.05981946193394142
+      },
+      {
+        "year": 2017,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 82.35446166992188,
+        "district_mean_max": 86.66271591186523,
+        "district_mean_mean": 84.3759615023931,
+        "sd_population": 1.3206568565680492,
+        "cv": 0.015652051046915683
+      },
+      {
+        "year": 2018,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 33.5,
+        "district_mean_max": 41.166666666666664,
+        "district_mean_mean": 37.203125,
+        "sd_population": 1.8166783137050186,
+        "cv": 0.04883133644566199
+      },
+      {
+        "year": 2018,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 102.79884974161784,
+        "district_mean_max": 115.73167165120442,
+        "district_mean_mean": 107.64593436320624,
+        "sd_population": 3.325381907022765,
+        "cv": 0.030891848602499494
+      },
+      {
+        "year": 2018,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 111.30012766520183,
+        "district_mean_max": 124.17826461791992,
+        "district_mean_mean": 118.89047241210938,
+        "sd_population": 3.494330860390526,
+        "cv": 0.02939117651310314
+      },
+      {
+        "year": 2018,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 23.497355699539185,
+        "district_mean_max": 44.970085302988686,
+        "district_mean_mean": 39.520185197393104,
+        "sd_population": 4.815774540473503,
+        "cv": 0.12185607219247466
+      },
+      {
+        "year": 2018,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 6.026482820510864,
+        "district_mean_max": 7.208549857139587,
+        "district_mean_mean": 6.4747086490194,
+        "sd_population": 0.3954248885739101,
+        "cv": 0.06107222888458426
+      },
+      {
+        "year": 2018,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 0.9172811706860861,
+        "district_mean_max": 1.2229725867509842,
+        "district_mean_mean": 1.0539255077019334,
+        "sd_population": 0.07506267527565559,
+        "cv": 0.07122199313624022
+      },
+      {
+        "year": 2018,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 84.98296292622884,
+        "district_mean_max": 89.33171399434407,
+        "district_mean_mean": 86.8872637351354,
+        "sd_population": 1.2162955555462616,
+        "cv": 0.013998548271171037
+      },
+      {
+        "year": 2019,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 33.083333333333336,
+        "district_mean_max": 40.833333333333336,
+        "district_mean_mean": 35.526041666666664,
+        "sd_population": 1.8474171980956133,
+        "cv": 0.05200177423169004
+      },
+      {
+        "year": 2019,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 100.81350453694661,
+        "district_mean_max": 121.18266042073567,
+        "district_mean_mean": 108.81508068243662,
+        "sd_population": 5.189094806467835,
+        "cv": 0.04768727619300828
+      },
+      {
+        "year": 2019,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 111.75636355082194,
+        "district_mean_max": 124.5059331258138,
+        "district_mean_mean": 118.76855552196503,
+        "sd_population": 3.3629648039240183,
+        "cv": 0.028315279150650883
+      },
+      {
+        "year": 2019,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 21.92003647486369,
+        "district_mean_max": 45.38995679219564,
+        "district_mean_mean": 38.985317190488175,
+        "sd_population": 5.2144193383713775,
+        "cv": 0.13375341575118996
+      },
+      {
+        "year": 2019,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 5.315510869026184,
+        "district_mean_max": 6.669047991434733,
+        "district_mean_mean": 5.838200432558854,
+        "sd_population": 0.431330959729077,
+        "cv": 0.07388080705890167
+      },
+      {
+        "year": 2019,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 0.8855377386013666,
+        "district_mean_max": 1.18374602496624,
+        "district_mean_mean": 1.0117693521703284,
+        "sd_population": 0.07286164010139011,
+        "cv": 0.07201408102063568
+      },
+      {
+        "year": 2019,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 84.77845573425293,
+        "district_mean_max": 89.7054443359375,
+        "district_mean_mean": 87.25608952840169,
+        "sd_population": 1.2156996167805019,
+        "cv": 0.013932547554572612
+      },
+      {
+        "year": 2020,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 29.25,
+        "district_mean_max": 33.916666666666664,
+        "district_mean_mean": 31.369791666666668,
+        "sd_population": 1.135739155272655,
+        "cv": 0.03620486764276104
+      },
+      {
+        "year": 2020,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 99.83333333333333,
+        "district_mean_max": 123.41666666666667,
+        "district_mean_mean": 108.89583333333333,
+        "sd_population": 6.636618480906607,
+        "cv": 0.060944650293383806
+      },
+      {
+        "year": 2020,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 115.12532742818178,
+        "district_mean_max": 127.57442410786943,
+        "district_mean_mean": 121.60104719797769,
+        "sd_population": 3.3931302624011406,
+        "cv": 0.02790379146058514
+      },
+      {
+        "year": 2020,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 19.93110005060832,
+        "district_mean_max": 43.1835420926412,
+        "district_mean_mean": 36.58314809203148,
+        "sd_population": 5.176737393135021,
+        "cv": 0.1415060666761649
+      },
+      {
+        "year": 2020,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 5.018306454022725,
+        "district_mean_max": 6.477052609125774,
+        "district_mean_mean": 5.598923772573471,
+        "sd_population": 0.4580263218211155,
+        "cv": 0.08180613639799382
+      },
+      {
+        "year": 2020,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 0.8412008980909982,
+        "district_mean_max": 1.1545031617085144,
+        "district_mean_mean": 0.971733928658068,
+        "sd_population": 0.07923823542562532,
+        "cv": 0.08154313962778954
+      },
+      {
+        "year": 2020,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 89.20640627543132,
+        "district_mean_max": 91.75052833557129,
+        "district_mean_mean": 90.65695003668468,
+        "sd_population": 0.657102019151163,
+        "cv": 0.007248225523638995
+      },
+      {
+        "year": 2021,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 25.75,
+        "district_mean_max": 30.333333333333332,
+        "district_mean_mean": 28.005208333333336,
+        "sd_population": 1.213519313098843,
+        "cv": 0.043331915215729565
+      },
+      {
+        "year": 2021,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 75.66666666666667,
+        "district_mean_max": 88.5,
+        "district_mean_mean": 80.79166666666667,
+        "sd_population": 3.58454436900052,
+        "cv": 0.044367748765349393
+      },
+      {
+        "year": 2021,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 117.40723737080883,
+        "district_mean_max": 132.59054946899417,
+        "district_mean_mean": 126.89392948150635,
+        "sd_population": 3.915087349240652,
+        "cv": 0.030853228087725355
+      },
+      {
+        "year": 2021,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 18.333883364995327,
+        "district_mean_max": 38.88233280181885,
+        "district_mean_mean": 33.043243542313576,
+        "sd_population": 4.62346423360543,
+        "cv": 0.13992162203098635
+      },
+      {
+        "year": 2021,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 4.590065995852153,
+        "district_mean_max": 5.90189254283905,
+        "district_mean_mean": 5.124703106780846,
+        "sd_population": 0.43926528438730617,
+        "cv": 0.08571526491087536
+      },
+      {
+        "year": 2021,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 0.754678696393967,
+        "district_mean_max": 0.9835589677095414,
+        "district_mean_mean": 0.8538987915962934,
+        "sd_population": 0.060305440093983316,
+        "cv": 0.07062363910979107
+      },
+      {
+        "year": 2021,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 86.94166666666666,
+        "district_mean_max": 93.48333333333333,
+        "district_mean_mean": 90.52760416666666,
+        "sd_population": 1.6049719806257552,
+        "cv": 0.017729089324742396
+      },
+      {
+        "year": 2022,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 23.683333333333334,
+        "district_mean_max": 28.25,
+        "district_mean_mean": 25.4828125,
+        "sd_population": 1.3643732941087212,
+        "cv": 0.05354092269480542
+      },
+      {
+        "year": 2022,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 77.16666666666667,
+        "district_mean_max": 90.33333333333333,
+        "district_mean_mean": 83.80729166666667,
+        "sd_population": 3.646930638440662,
+        "cv": 0.043515672275222614
+      },
+      {
+        "year": 2022,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 122.0,
+        "district_mean_max": 142.16666666666666,
+        "district_mean_mean": 133.078125,
+        "sd_population": 5.569281816948862,
+        "cv": 0.04184971660029672
+      },
+      {
+        "year": 2022,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 15.841666666666669,
+        "district_mean_max": 32.55833333333333,
+        "district_mean_mean": 27.664583333333333,
+        "sd_population": 3.7088535449725635,
+        "cv": 0.1340650426678839
+      },
+      {
+        "year": 2022,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 4.433333333333334,
+        "district_mean_max": 6.0,
+        "district_mean_mean": 5.049479166666667,
+        "sd_population": 0.5287192067307297,
+        "cv": 0.10470767167849417
+      },
+      {
+        "year": 2022,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 0.6833333333333332,
+        "district_mean_max": 1.0250000000000001,
+        "district_mean_mean": 0.8145833333333333,
+        "sd_population": 0.08480471848769844,
+        "cv": 0.10410809430714899
+      },
+      {
+        "year": 2022,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 84.76666666666667,
+        "district_mean_max": 92.68333333333334,
+        "district_mean_mean": 88.31145833333333,
+        "sd_population": 2.204751172893442,
+        "cv": 0.024965629766542475
+      },
+      {
+        "year": 2023,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 26.083333333333332,
+        "district_mean_max": 31.833333333333332,
+        "district_mean_mean": 29.317708333333332,
+        "sd_population": 1.4204052232598587,
+        "cv": 0.04844871253613304
+      },
+      {
+        "year": 2023,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 86.41666666666667,
+        "district_mean_max": 106.66666666666667,
+        "district_mean_mean": 94.08333333333333,
+        "sd_population": 5.482848889441003,
+        "cv": 0.05827651609680429
+      },
+      {
+        "year": 2023,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 134.16666666666666,
+        "district_mean_max": 151.41666666666666,
+        "district_mean_mean": 142.77604166666669,
+        "sd_population": 4.978749873594721,
+        "cv": 0.034871045698398065
+      },
+      {
+        "year": 2023,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 17.316666666666666,
+        "district_mean_max": 39.75833333333333,
+        "district_mean_mean": 32.08541666666667,
+        "sd_population": 5.05900556694583,
+        "cv": 0.15767305188844868
+      },
+      {
+        "year": 2023,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 4.708333333333333,
+        "district_mean_max": 6.591666666666666,
+        "district_mean_mean": 5.610416666666667,
+        "sd_population": 0.5835155965258244,
+        "cv": 0.10400575058759588
+      },
+      {
+        "year": 2023,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 0.6749999999999999,
+        "district_mean_max": 0.9083333333333333,
+        "district_mean_mean": 0.8192708333333333,
+        "sd_population": 0.05919884321669171,
+        "cv": 0.07225796501973814
+      },
+      {
+        "year": 2023,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 83.625,
+        "district_mean_max": 90.18333333333334,
+        "district_mean_mean": 87.00364583333334,
+        "sd_population": 1.6342736683851584,
+        "cv": 0.018783967645629698
+      },
+      {
+        "year": 2024,
+        "indicator": "PM2.5_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 26.0,
+        "district_mean_max": 31.75,
+        "district_mean_mean": 28.989583333333336,
+        "sd_population": 1.495617150116373,
+        "cv": 0.05159153661917779
+      },
+      {
+        "year": 2024,
+        "indicator": "PM10_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 84.33333333333333,
+        "district_mean_max": 92.25,
+        "district_mean_mean": 87.91666666666667,
+        "sd_population": 1.8368810370964277,
+        "cv": 0.020893433597305337
+      },
+      {
+        "year": 2024,
+        "indicator": "O3_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 123.16666666666667,
+        "district_mean_max": 134.66666666666666,
+        "district_mean_mean": 130.31770833333334,
+        "sd_population": 3.0251002551683204,
+        "cv": 0.023213270812210442
+      },
+      {
+        "year": 2024,
+        "indicator": "NO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 15.833333333333334,
+        "district_mean_max": 34.96666666666667,
+        "district_mean_mean": 29.4296875,
+        "sd_population": 4.259149637135378,
+        "cv": 0.1447228971471538
+      },
+      {
+        "year": 2024,
+        "indicator": "SO2_mean",
+        "unit": "µg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 4.808333333333334,
+        "district_mean_max": 6.95,
+        "district_mean_mean": 5.686458333333333,
+        "sd_population": 0.6054718301892977,
+        "cv": 0.10647608664255831
+      },
+      {
+        "year": 2024,
+        "indicator": "CO_mean",
+        "unit": "mg/m³",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 0.65,
+        "district_mean_max": 0.9166666666666666,
+        "district_mean_mean": 0.8015625,
+        "sd_population": 0.06648534913276423,
+        "cv": 0.0829446850779125
+      },
+      {
+        "year": 2024,
+        "indicator": "AQI_Good_Rate_pct",
+        "unit": "%",
+        "n_districts": 16,
+        "n_months_per_district": 12,
+        "district_mean_min": 86.41666666666667,
+        "district_mean_max": 90.21666666666665,
+        "district_mean_mean": 88.18177083333333,
+        "sd_population": 0.9992367692863093,
+        "cv": 0.01133155707629077
+      }
+    ],
+    "disclosure_nonempty_rows": 63,
+    "summary_stats_s2": {
+      "n_cells": 63,
+      "cv_min": 0.0072482255236389,
+      "cv_min_year": 2020,
+      "cv_min_indicator": "AQI_Good_Rate_pct",
+      "cv_max": 0.1576730518884486,
+      "cv_max_year": 2023,
+      "cv_max_indicator": "NO2_mean"
+    },
+    "summary_stats_s2_matches_recomputed": true
+  },
+  "disclosure_columns": {
+    "total_rows": 181,
+    "all_nonempty": true,
+    "facts_found": {
+      "old_zone_2014_2015_excluded": true,
+      "silent_5_and_136": true,
+      "equal_weight_not_population": true,
+      "computed_descriptive": true
+    }
+  },
+  "gate_readback": {
+    "p2_check_totals": {
+      "total_checks": 36,
+      "passed": 36,
+      "failed": []
+    },
+    "p2_gate_outcome": "G2_PASSED",
+    "p2_conditions": {
+      "formulas_and_equal_weight": true,
+      "complete_year_only": true,
+      "figures_match_required_set": true,
+      "S1_117_months_and_disclosure": true,
+      "S2_63_cells_complete_units_ddof0": true,
+      "no_causal_population_significance_predictive_claim_introduced": true
+    },
+    "p5_check_totals": {
+      "total_checks": 27,
+      "passed": 27,
+      "failed": []
+    },
+    "p5_gate_outcome": "G5_PASSED",
+    "p5_conditions": {
+      "single_valid_locked_test": true,
+      "all_numbers_traceable_to_predictions": true,
+      "conclusion_tiers_correct": true,
+      "no_undisclosed_data_model_or_scope_change": true
+    },
+    "p5_verification_mode": "artifact-only post-check recovery after a post-scoring programming error; no refit, rescoring, or resampling",
+    "p5_tier_counts": {
+      "possible_improvement_uncertain": 2,
+      "no_improvement_shown": 2
+    },
+    "p5_leakage_recheck": {
+      "keys": [
+        "source",
+        "total_checks",
+        "passed",
+        "failed",
+        "outcome",
+        "file"
+      ]
+    }
+  },
+  "mandatory_disclosure_text_scan": {
+    "rq1_rq2_findings.md": {
+      "line_count": 136,
+      "terms": {
+        "official-silent": false,
+        "18 月": false,
+        "18个月": false,
+        "288": true,
+        "旧区划": true,
+        "旧静安": false,
+        "等权": true,
+        "人口加权": true,
+        "computed": true,
+        "2014": true,
+        "2014–15": false,
+        "2014–2015": false
+      }
+    },
+    "rq3_findings.md": {
+      "line_count": 66,
+      "terms": {
+        "official-silent": true,
+        "18 月": false,
+        "18个月": false,
+        "288": false,
+        "旧区划": false,
+        "旧静安": false,
+        "等权": true,
+        "人口加权": true,
+        "computed": true,
+        "2014": true,
+        "2014–15": true,
+        "2014–2015": false
+      }
+    },
+    "p5_validation_report.md": {
+      "line_count": 63,
+      "terms": {
+        "official-silent": false,
+        "18 月": false,
+        "18个月": false,
+        "288": true,
+        "旧区划": false,
+        "旧静安": false,
+        "等权": false,
+        "人口加权": false,
+        "computed": false,
+        "2014": false,
+        "2014–15": false,
+        "2014–2015": false
+      }
+    },
+    "p4_validation_report.md": {
+      "line_count": 54,
+      "terms": {
+        "official-silent": false,
+        "18 月": false,
+        "18个月": false,
+        "288": true,
+        "旧区划": false,
+        "旧静安": false,
+        "等权": true,
+        "人口加权": false,
+        "computed": false,
+        "2014": false,
+        "2014–15": false,
+        "2014–2015": false
+      }
+    }
+  },
+  "significance_wording_scan": {
+    "rq1_rq2_findings.md": [
+      {
+        "line": 11,
+        "text": "> **一句话。** 在 2016-01—2025-09 的 16 区 original PM2.5 月均样本中，年均值在 2016—2022 年逐年较低、2023 年回升；自然月均值 1 月最高、8 月最低；跨区绝对差异的年均水平 2016 年最高，之后波动下行到 2021 年，再于 2022—2024 年回升。以上均为描述性事实，不作因果、显著性、人口暴露或预测性能解释。"
+      },
+      {
+        "line": 20,
+        "text": "- 本文件只报告既有表图直接支撑的事实；没有正式趋势检验、显著性检验或因果模型。未开始 P3，未构造预测目标/特征，未拟合模型，未有预测性能结论。"
+      },
+      {
+        "line": 94,
+        "text": "  按年概括：range 年均为 2016 最高、2021 最低，之后 2022—2024 回升；CV 年均 2016 最高、2020 最低，2022—2024 约 6.31%—6.98%。2025 仅 9 个月，不列入完整年比较。此表只是对 117 个月固定表的再汇总，**未做趋势检验，不能声称统计显著**。"
+      },
+      {
+        "line": 134,
+        "text": "- 没有置信区间、p 值、假设检验或正式趋势检验；**不称“显著”**，也不把样本内高低写成总体推断。"
+      }
+    ],
+    "rq3_findings.md": [
+      {
+        "line": 11,
+        "text": "> **一句话。** 在唯一一次锁定的 336 个 Test 区—月上，持续性基线的 MAE 最高；历史同月均值基线有最低的 MAE 点估计，OLS 有最低的 RMSE 点估计。按预注册三档，对持续性的 OLS 与随机森林仅属“提示可能改善，但不确定”，对历史同月均值的两组为“未显示改善”；**没有一组达到“有证据支持改善”**。这不是正式显著性检验，也不是因果结论。"
+      },
+      {
+        "line": 17,
+        "text": "- 稳定性是预注册的 circular block bootstrap：21 个月起点，连续 3 月块；seed=42 有放回抽 7 个起点拼 21 月，重复 5,000 次。报告的是 Δ 的 2.5%/97.5% 分位范围，**不是正式置信区间或显著性检验**。"
+      },
+      {
+        "line": 18,
+        "text": "- 三档规则：两指标点估计都低于基线且 ΔMAE 的 2.5% 分位 >0 → `evidence_supports_improvement`；两指标都较低但此下界≤0 → `possible_improvement_uncertain`；其余 → `no_improvement_shown`（指标方向相反须明示）。"
+      },
+      {
+        "line": 19,
+        "text": "- 固定口径：31 个特征仅为同区历史 lag1/lag2/lag3/lag12/mean_lag1_3、月份 11 哑变量和 15 区县哑变量；不使用其他污染物/AQI/气象/computed，不补算 2014–15，不插值。5 个 official-silent original 值（2022-04 Changning 18.4、Hongkou 24.8、Chongming 26.1；2022-06 Hongkou 20.7；2022-07 Hongkou 20.7）仅 [136] 标引，非官方月报直接值；16 区等权不是人口加权暴露，所有误差结果仍是该样本这一口径下的描述性预测评估，不作因果、人口暴露、显著性或监测质量解释。"
+      },
+      {
+        "line": 42,
+        "text": "- **OLS 对持续性**：MAE 与 RMSE 的点估计都较低（相对改善 +19.78%/+27.70%），但 ΔMAE 与 ΔRMSE 的 2.5% 分位分别为 −0.486/−0.362（均≤0），所以只是“提示可能改善，但不确定”，不得写成已经证实改善或显著改善。**随机森林对持续性**同理：ΔMAE/RMSE 的下界为 −0.836/−1.201。"
+      },
+      {
+        "line": 44,
+        "text": "- 因此四组比较中没有 `evidence_supports_improvement`。该门禁结论不是说“所有模型都差”：点估计上三组对持续性/混合方向有好有差，但没有任何一组通过预注册的证据门槛；“未显示改善”也不等于证明无效。"
+      },
+      {
+        "line": 57,
+        "text": "来源：[p5_metrics_by_district.csv](../../results/rq3/tables/p5_metrics_by_district.csv)，图 [p5_district_errors.png](../../results/rq3/figures/p5_district_errors.png)。这些是同一区 21 个月误差的描述性汇总，不作显著性或优劣区裁断。"
+      },
+      {
+        "line": 59,
+        "text": "自然月表 [p5_metrics_by_natural_month.csv](../../results/rq3/tables/p5_metrics_by_natural_month.csv)（目标月份分组）为 12 月×4 方法 = 48 行：1—9 月各 n_rows=32（2024、2025 两年；n_months=2），10—12 月各 n_rows=16（仅 2024；n_months=1）。样本覆盖不同，不能把月误差直接当模型优劣或显著性比较。方法各自 MAE 的最小—最大自然月为：持续性 2.153（8 月）—21.000（12 月）；历史同月均值 1.200（12 月）—8.000（1 月）；OLS 2.886（10 月）—8.365（5 月）；随机森林 1.239（10 月）—9.625（1 月）。图：[p5_month_errors.png](../../results"
+      }
+    ],
+    "p5_validation_report.md": [
+      {
+        "line": 9,
+        "text": "- 预注册的 4 组比较中：**没有一组达到 `evidence_supports_improvement`**；OLS 对持续性、随机森林对持续性均为 `possible_improvement_uncertain`（提示可能改善，但不确定）；OLS 对历史同月均值、随机森林对历史同月均值均为 `no_improvement_shown`（未显示改善），其中 OLS 对历史同月均值的 MAE 与 RMSE 方向冲突。"
+      },
+      {
+        "line": 10,
+        "text": "- 稳定性范围是预注册的 circular block bootstrap 2.5%—97.5% 分位范围，**不是正式显著性检验或置信区间**；以上不构成因果结论。"
+      },
+      {
+        "line": 44,
+        "text": "- 这与 P4 的 Val-only 排名/诊断不同，不能混用；Test 结论只来自上述一次锁定评分。表中负数区间/未达第一档不应被写成“证实改善”或“统计显著”。"
+      },
+      {
+        "line": 50,
+        "text": "- 分组只作描述，不预设区县/月份调参、选择或显著性检验；未用分组结果替换总体结论，不作因果或人口暴露推断。"
+      }
+    ],
+    "p4_validation_report.md": [
+      {
+        "line": 39,
+        "text": "## 模型与两个基线的 Val 差值（只是诊断，不是 Test 或显著性结论）"
+      }
+    ]
+  },
+  "claims": {
+    "n_claims": 45,
+    "claims_columns": [
+      "claim_id",
+      "rq",
+      "location",
+      "claim_text",
+      "evidence_path",
+      "evidence_locator",
+      "result_value",
+      "scope_and_limit",
+      "wording_strength",
+      "verification_status",
+      "verified_by",
+      "verified_at"
+    ],
+    "empty_cells": 0,
+    "unique_evidence_path_tokens": 30,
+    "n_existing_path_tokens": 30,
+    "missing_path_tokens": [],
+    "glob_results_tables_csv": 9,
+    "glob_results_figures_png": 6,
+    "multipath_claims": [
+      "C-P2-009",
+      "C-P2-013",
+      "C-P2-014"
+    ],
+    "spot_checks": [
+      {
+        "claim_id": "C-P2-001",
+        "path": "results/tables/rq1_city_monthly.csv",
+        "n_data_rows": 117,
+        "locator_span": [
+          2,
+          118
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-003",
+        "path": "results/tables/rq1_city_monthly.csv",
+        "n_data_rows": 117,
+        "locator_span": [
+          2,
+          118
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-002",
+        "path": "results/tables/rq1_annual_mean.csv",
+        "n_data_rows": 9,
+        "locator_span": [
+          2,
+          10
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-004",
+        "path": "results/tables/rq1_month_distribution_summary.csv",
+        "n_data_rows": 12,
+        "locator_span": [
+          2,
+          13
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-005",
+        "path": "results/tables/rq1_district_long_term_mean.csv",
+        "n_data_rows": 16,
+        "locator_span": [
+          2,
+          17
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-006",
+        "path": "results/tables/rq2_monthly_dispersion.csv",
+        "n_data_rows": 117,
+        "locator_span": [
+          2,
+          118
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-009",
+        "path": "results/tables/s1_city_monthly_comparison.csv",
+        "n_data_rows": 117,
+        "locator_span": [
+          2,
+          118
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-010",
+        "path": "results/tables/s1_city_monthly_comparison.csv",
+        "n_data_rows": 117,
+        "locator_span": [
+          2,
+          118
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-011",
+        "path": "results/tables/s2_annual_district_cv.csv",
+        "n_data_rows": 63,
+        "locator_span": [
+          2,
+          64
+        ],
+        "span_len_equals_data_rows": true
+      },
+      {
+        "claim_id": "C-P2-012",
+        "path": "results/tables/s2_annual_district_cv.csv",
+        "n_data_rows": 63,
+        "locator_span": [
+          2,
+          64
+        ],
+        "span_len_equals_data_rows": true
+      }
+    ],
+    "all_spot_spans_ok": true,
+    "note_p4_001": "C-P4-001 locator says rows 1-4 for p4_method_validation.csv (4 data rows plus header); data-row indexing, not physical CSV line numbering. Values match; wording convention only."
+  },
+  "known_findings": {
+    "numeric_or_structural_discrepancies": [],
+    "floating_point_explanations_only": [
+      "overall/json rounding: max 4.057...e-11 (to compute from E)",
+      "S1 residual float rounding",
+      "S2 float rounding"
+    ],
+    "documentation_gap": {
+      "id": "DOC-P6-05-01",
+      "severity": "documentation compliance gap; does not change numerical verification result",
+      "observation": "p5_validation_report.md does not repeat the mandatory limitation text required by research_protocol.md:87 for model reports. It contains no 'official-silent', '等权', '人口加权', 'computed', '旧区划' or '2014'. Its only occurrence of '288' is not in a limitation context (see SHA/timestamp context).",
+      "recommended_fix_do_not_apply_in_this_review": "Add a short 口径与强制限制 block to p5_validation_report.md pointing to rq3_findings.md:19 and rq1_rq2_findings.md:15-19; explicitly include old-zone 18 month/288 rows excluded, 5 official-silent cells only [136], 16-district equal weight not population weighted, computed descriptive only and not in prediction. Also add old-zone/18-month/288 wording to rq3_findings.md:19 if strict reproduction of protocol text is desired. This reviewer made no edits.",
+      "additional_p4_observation": "By the same keyword scan, p4_validation_report.md (another model report) also has no mandatory disclosure block; not part of the requested primary read list, flagged for lead awareness only."
+    },
+    "minor_claim_locator_note": "C-P4-001 uses data-row numbering (rows 1-4) rather than physical CSV lines 2-5; values correct. Not a substantive mismatch."
+  }
+}

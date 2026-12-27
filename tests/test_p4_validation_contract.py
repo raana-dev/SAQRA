@@ -421,9 +421,9 @@ class P4ValidationContractTest(unittest.TestCase):
         for rel in ["src/saqra/modeling.py", "src/saqra/experiment_log.py", "scripts/p04_validate_models.py"]:
             self.assertTrue((ROOT / rel).exists())
 
-    def test_state_records_p4_done_after_author_g4_and_p5_closed(self):
+    def test_state_records_p4_done_after_author_g4_with_p6_phase6_1_in_progress(self):
         st = self.state
-        self.assertEqual(st["current_phase"], "P5")
+        self.assertEqual(st["current_phase"], "P6")
         self.assertEqual(st["protocol_version"], "0.3")
         p4 = st["phases"]["P4"]
         p5 = st["phases"]["P5"]
@@ -435,8 +435,9 @@ class P4ValidationContractTest(unittest.TestCase):
         self.assertEqual(p5["status"], "done")
         self.assertEqual(p5["gate_status"], "passed")
         self.assertTrue(p5["evidence"])
-        self.assertEqual(st["phases"]["P6"]["status"], "planned")
+        self.assertEqual(st["phases"]["P6"]["status"], "in_progress")
         self.assertEqual(st["phases"]["P6"]["gate_status"], "pending")
+        self.assertTrue(st["phases"]["P6"]["evidence"])
         self.assertEqual(st["blocked_by"], [])
         self.assertEqual(st["awaiting_student"], [])
         g4 = [s for s in st["signoffs"] if s["id"] == "G4-test-lock"][0]

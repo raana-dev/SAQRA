@@ -1,53 +1,32 @@
-# 换班条（handoff）｜2026-12-27｜协议 v0.3，P0–P5 与 G0–G5 已通过；P6 等待作者明确指令
+# 换班条｜2026-12-27｜协议 v0.3；P0–P5 与 G0–G5 已通过；P6.1 复核证据已备，G6 待作者审核
 
-> 换班先读本文件，再读 state.json、research_protocol.md v0.3 §4–§5、docs/01_tracking/gates/G5.md、docs/04_results/p5_validation_report.md、docs/04_results/rq3_findings.md、docs/00_protocol/test_lock_v1.json、experiments/registry.csv、trace.jsonl 末尾；不依赖聊天记忆。
+> 先读 state.json，再读本文件、research_protocol.md v0.3、gates/G6.md、独立复核报告、P6.1 自动测试报告与 clean rerun manifest；不依赖聊天记忆。
 
 ## 当前状态（唯一事实源：docs/01_tracking/state.json）
 
-- 作者 2026-12-27T18:46:31+08:00 明确授权“准许进入Phase5，按协议执行”。本轮只执行 P5：**P5 done / G5 PASSED，current_phase=P5；P6 planned / pending，未启动。** blocked_by=[]、awaiting_student=[]。
-- P5 的锁定 Test 已经恰好评分 **一次**，test_seen=true、locked_test_runs_completed=1；**不得重跑 locked_test、重拟合、重算 bootstrap，也不得依据 Test 结果调参或改口径**。下一个向作者汇报的里程碑是 P5 收口；P6 必须另等作者明确启动指令。
-- state.updated_at=2026-12-27T19:04:48+08:00；state.json SHA-256 ea3d493920feb227d282c36a165b02b389bfff59a4c1bbda8bd89e6d083c6f09（16,155 B）。
-- 主结果：docs/04_results/p5_validation_report.md（10,301 B；2b69922022062bad28b197056777877750e0ea7b48ab29f6150afdc9ba0cfc93）、docs/04_results/rq3_findings.md（9,036 B；e761bfe6fb8f4a5340ef333030e27499b715c23d0b00bfdfa06c802b6cc34096）、docs/01_tracking/gates/G5.md（5,960 B；86c622e77e344e529256142a3b5bb4cc007de86d4a2ddd3f6d176e633f8d3a24）。
+- 作者 2026-12-27T19:45:14+08:00 发出“Phase6（复核环节）启动”，本次**只授权 Phase6.1（P6-01..P6-06）**。P6-01..P6-05 的复核证据已完成并提交；**P6-06 等待作者审阅关键代码并签 G6**。state.current_phase=P6，P6 in_progress，G6 pending，P6.2 未启动；P7 仍 planned/pending。
+- state.updated_at=2026-12-27T20:00:13+08:00；state.json SHA-256 ac3ecac59a24dd0c07fe5aaf2d0daa3b7af212234780c5db9cdbc2927d85f85f（20,166 B）。blocked_by=[]、awaiting_student=[]；待作者审核单列在 phases.P6.pending_author_review 与 signoffs 的 G6-repro-review（status=pending，author_signed=false）。
+- 本轮没有新的 locked_test、没有模型选参、没有改变冻结规则/特征/数据。P5 的 Test 只评分一次（test_seen=true）；P6 的干净重跑是**复核性复现 reproduction_only，不是第二次锁定 Test**。G6 未通过，agent 与独立复核者都不能代作者签字。
 
-## P5 唯一一次锁定 Test 结果（Test=2024-01—2025-09，21月×16区=336行）
+## Phase6.1 证据与结论
 
-| 方法 | MAE（主） | RMSE | n |
-|---|---:|---:|---:|
-| 持续性（lag1） | 6.497619 | 8.486999 | 336 |
-| 历史同月均值 | 5.199881 | 6.222588 | 336 |
-| OLS（带截距） | 5.212253 | 6.136438 | 336 |
-| 随机森林 rf_d16_l1 | 5.453116 | 7.054693 | 336 |
+1. **自动测试**：全量 61/61 通过（历史 54 + 新增 P6 7）。见 docs/03_reviews/p6_1_unittest_report.md 与 p6_1_unittest.log；P6 测试独立覆盖全部 1,296 行的 lag1/2/3/12、mean_lag1_3、月/区哑变量、split 边界、反事实稳定性、Train-only HSM、Val/Test 标签隔离，以及 Test 指标/比较/64 区县/48 自然月/tier/稳定性分位复算。
+2. **真实产物全量端点复算**：p6_1_artifact_recompute.json 26/26、outcome P6_ARTIFACT_RECOMPUTE_PASS；只读纯 pandas/numpy，未拟合、未新增评分。
+3. **环境与依赖**：p6_1_environment_recheck.json 8/8、outcome P6_1_ENVIRONMENT_OK；Python 3.12.14、9 个依赖 pin 与 import 一致、pip check 无损坏、AST 导入扫描无未知根、锁定指纹除按设计增长的 registry 外一致。
+4. **从原件干净重跑**：p6_1_clean_rerun_manifest.json 19/19、all_checks_passed=true。全新本地目录 data/processed/p6_clean_rerun 已忽略不入 git；重建的 P2 9表6图、forecast 1,296×35、P4 12 个 Val 预测、P5 预测/8表/4图均与已存产物字节或数值一致（≤1e-12）。重跑前 validate_dataset 27/27，G3_PASSED。
+5. **独立复核**：新上下文 p6-independent-reviewer 完成 independent_verification.md（34,652 B，SHA-256 1380423ad814fc057bbbd112316478f166c44a43df498ccbdf708c5c94b9a1ea）与 independent_evidence.json（159,330 B，928612d95e3b323d032ebff8219bba1324c8a98b1dea17696fb62a888c6461f6）。数值与结构差异=0 项；全部总体 MAE/RMSE 与 CSV 完全一致，浮点尾差/10 位舍入可解释；16 个固定种子样本覆盖 16 区与 Train8/Val4/Test4 及边界。
+6. **独立复核的未关闭文档发现 DOC-P6-05-01**：p5_validation_report.md 缺四项强制限制披露块，rq3_findings.md:19 缺“旧区划/18月/288行”的明说（p4_validation_report.md 亦被提醒）。这只属文档合规缺口、不改变数值。本轮遵循作者仅授权的 6.1 范围，未改 P5 文档，留待作者在 6.2 决定是否修复；不得把“自动测试全过”写成“所有发现已关闭”。
 
-- 点估计 MAE 最低是历史同月均值基线；RMSE 最低是 OLS。四方法按预注册全部保留，未因 Test 结果删去任何方法。最终重拟用 Train∪Val=2019-01—2023-12（60月/960行），31 个固定特征、seed42、sklearn1.8.0；Test 不改模型选择。
-- 四组比较的 Δ=基线误差−模型误差（正=模型点估计误差更低），括号为 ΔMAE 的 2.5%/97.5% 稳定性范围；稳定性为 21起点连续3月环块、每重复有放回抽7起点拼21月×5000次 seed42。**这是稳定性范围，不是显著性检验或正式置信区间。**
+## 主要结果指针（P5，Test 唯一一次）
 
-| 比较 | ΔMAE（相对%） | ΔMAE 95%范围 | ΔRMSE（相对%） | ΔRMSE 95%范围 | 预注册三档 |
-|---|---:|---:|---:|---:|---|
-| OLS 对 持续性 | +1.285（+19.78%） | [−0.486, 3.259] | +2.351（+27.70%） | [−0.362, 5.026] | possible_improvement_uncertain：提示可能改善，但不确定 |
-| OLS 对 历史同月均值 | −0.012（−0.24%） | [−1.518, 1.526] | +0.086（+1.38%） | [−1.624, 1.906] | no_improvement_shown：未显示改善（MAE/RMSE 方向冲突） |
-| 随机森林 对 持续性 | +1.045（+16.08%） | [−0.836, 2.981] | +1.432（+16.88%） | [−1.201, 4.278] | possible_improvement_uncertain：提示可能改善，但不确定 |
-| 随机森林 对 历史同月均值 | −0.253（−4.87%） | [−2.090, 1.323] | −0.832（−13.37%） | [−2.731, 1.172] | no_improvement_shown：未显示改善 |
-
-- **没有一组达到 evidence_supports_improvement**；tier_counts=2 possible_improvement_uncertain + 2 no_improvement_shown。不得写“证明”“显著优于”“最终胜出”。
-- 分组只作描述：p5_metrics_by_district.csv 64行（16区×4方法，每区 Test 21行）；p5_metrics_by_natural_month.csv 48行（4方法×12自然月）。1–9月各32行（2024+2025各一年），10–12月各16行（仅2024）；不要拿跨年度样本不等的月际差当模型优劣或显著性结论。区县/自然月/稳定性均不构成因果或人口暴露结论。
-- 输出：结果清单 docs/04_results/p5_locked_test_results.json（44,533 B；671eb84d06f833f88acf4b1dc011b1981abdef247bf82ec5a9014dddbb847543）；预测 results/predictions/locked_test_predictions.csv 1,344行（739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef；133,364 B）；8张表在 results/rq3/tables/，4张1800×1300图在 results/rq3/figures/。8表含总体4行、比较4行、区县64行、自然月48行、稳定性摘要4行、方法重复20,000行、比较重复20,000行、block starts5,000行。
-
-## 事故与只读恢复（务必如实保留）
-
-- 一次性评分从 2026-12-27T18:57:40+08:00 开始（experiments/p5_locked_test_attempt.json 先独占 claim；allowed_locked_test_scoring_passes=1），完成最终重拟、四方法预测、指标、5,000次 bootstrap、8表4图与4个 locked_test run（18:57:43），execution_index=1、scoring_passes=1。随后 scripts/p05_locked_test.py 的 _post_checks 在 POST08 发生 `TypeError: 'bool' object is not iterable`（把整数比较布尔值误交给 all(...)）；原进程退出码1，没写出结果 JSON。原始18项 live preflight 只通过、逐项对象未持久化，不能声称45/45。
-- 未重跑模型/预测/bootstrap。修两个整数比较后，只新增/运行只读脚本 scripts/p05_recover_postcheck.py（7d5d02f7821b42ec7ba6dd24af95e91263998d4173323fc033fc0f2225b51d83）：读取既有预测、8表、4图、execution/registry/run记录，用既有block_starts重建索引，重新执行27项后验检查（**27/27**）。恢复记录 docs/04_results/p5_postcheck_recovery.json（4,468 B；de8288dd59b4482e8b8e0d808e11da585b595fe962c58d4fde91ae904aa3db3f）status=RECOVERED_ARTIFACT_ONLY_VALIDATION；最终 docs/04_results/p5_locked_test_results.json 的 check_totals=27/27（明确不计未持久化的18项 preflight）、gate_assessment.outcome=G5_PASSED、all_conditions_passed=true。原命令 exit1 不改写成 exit0。
-- 评分后仅审图发现两处呈现问题：区县图静安区名重复、稳定性数字压点/压零线；只改 src/saqra/p5_plots.py 的显示/标签位置，并用已存表重绘。分析模块 src/saqra/p5_evaluation.py 未改（a02d24448732113c7e6276fd390c3e665d440339c84c00ff645622cf03298c5b），表/预测逐字节未变。p5_plots.py 现 SHA ad68147602a5bf7f5c658ac3b1da41302323fb9041172985a0eef5899f892929；原/新图哈希已在恢复记录 post_scoring_presentation_repair 与结果 JSON 披露。
-- 评分前已重跑防泄漏 dataset 检查：docs/04_results/p5_leakage_recheck.json（23,230 B；9301cd30018ef38722490d7ea8864b58f7e4c52ed22d1f55538dbaff060986e5）27/27 G3_PASSED。registry 16行=12 validation（P4）+4 locked_test success（P5）；签名 lock 的基准/选中 RF/特征/阈值均未改。scripts/p05_locked_test.py 29bb9abc… 与 src/saqra/p5_plots.py ad681… 的当前字节哈希已在 results JSON post-run fingerprint 审计说明。
-
-## 本轮收口验证
-
-- 全量 unittest 54/54 OK（P1 11 + P2 9 + P3 10 + P4 10 + P5准入7 + P5锁定7），历时约6秒。旧 P1–P5 契约测试只更新了已过期的 state 相态与 registry16行快照（12validation+4locked），没有修改旧数据、模型、指标或分析代码。p05_locked_test.py 后验POST08/POST09的修复只是修正验证谓词。
-- 其他不可变事实：主面板1872行 sha8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208；forecast_dataset 1296×35 sha00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483；protocol b004e43b…；签名锁2ab229e4…（test_seen=false为签名时快照，不回写）；当前test_seen=true只在执行/state中体现。
-- 试次与追溯：experiments/p5_locked_test_attempt.json 独占 claim、execution JSON、4个新 run目录（p5test-…-locked-test-*）和 registry 都在；不能覆盖/清理。P5 completion 后 27/27 只读恢复；G5原文见 docs/01_tracking/gates/G5.md；评审主数字回查 predictions CSV 即可从 y、pred 重算。
+- Test=2024-01—2025-09，21 月×16 区=336 区—月，四方法全保留。MAE/RMSE：持续性 6.497619/8.486999；历史同月均值 5.199881/6.222588；OLS 5.212253/6.136438；RF 5.453116/7.054693。
+- 预注册三档：OLS/RF 对持续性 = possible_improvement_uncertain（各 1，合计 2）；OLS 对历史同月均值（MAE/RMSE 方向冲突）、RF 对历史同月均值 = no_improvement_shown（合计 2）；evidence_supports_improvement = 0。稳定性 2.5%—97.5% 范围不是正式显著性检验；不得写“证明”“显著优于”。
+- P5 结果与事故恢复全文见 docs/04_results/p5_validation_report.md、rq3_findings.md、p5_locked_test_results.json、p5_postcheck_recovery.json 与 gates/G5.md。不得重跑 Test、不得改锁、不得使用 Test 结果调参。
 
 ## 下一步与边界
 
-- 未开始 P6、G6：current_phase=P5，P6=planned/pending、evidence=[]。等待作者审阅 P5 / 明确 P6 启动指令后，才可执行 P6 最终图表与成稿；不得重开 locked_test。
-- 论文口径：RQ1/RQ2描述性（等权，非人口暴露）；RQ3是锁定 Test 的一次预测评估，稳定范围非显著、不得因果。5个 official-silent original 值（2022-04 Changning18.4/Hongkou24.8/Chongming26.1；2022-06 Hongkou20.7；2022-07 Hongkou20.7）仅[136]标引，非官方月报直接值；保留原值不插值。computed S1/S2仅P2描述补充，不进特征/模型/Test。
+- 立即暂停，等待作者：审阅 P6.1 关键代码（重点是 src/saqra/forecast_data.py、src/saqra/modeling.py、src/saqra/p5_evaluation.py、scripts/p05_locked_test.py 与本轮 p06 复核脚本）、独立复核报告与 remaining finding，然后由作者填 docs/03_reviews/p6_1_author_review_record.md 并签 G6。
+- G6 仍 pending；作者没有新指令前不得开始 Phase6.2（P6-07/08）或进入 P7。不得用 P6 的复核性干净重跑改变 P5 结果。
+- 持续披露：2016-01—2025-09 主窗 117 月/1,872 行；2014-07—2015-12 的 18 月/288 行旧区划分析排除；16 区等权不是人口暴露；5 个 official-silent original 值仅 [136] 标引、非官方月报直接值（2022-04 Changning18.4/Hongkou24.8/Chongming26.1；2022-06 Hongkou20.7；2022-07 Hongkou20.7）；computed S1/S2 仅描述、不进特征/模型/选参/Test。
 
-阅读顺序：handoff.md → state.json → research_protocol.md v0.3 §4–§5 → gates/G5.md → p5_validation_report.md → rq3_findings.md → p5_locked_test_results.json → experiments/registry.csv → trace.jsonl 末尾。
+阅读顺序：handoff.md → state.json → gates/G6.md → independent_verification.md → p6_1_unittest_report.md → p6_1_clean_rerun_manifest.json → p6_1_artifact_recompute.json → p6_1_environment_recheck.json → p6_1_author_review_record.md → gates/G5.md。

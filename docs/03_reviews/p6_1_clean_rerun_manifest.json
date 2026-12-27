@@ -1,0 +1,1284 @@
+{
+  "schema_version": "p6-clean-rerun-v1",
+  "artifact_id": "SAQRA-P6.1-CLEAN-RERUN",
+  "phase": "P6.1",
+  "scope": "confirmatory clean rerun from original workbook; reproduction_only; not a second locked_test",
+  "started_at": "2026-12-27T19:52:16+08:00",
+  "completed_at": "2026-12-27T19:52:30+08:00",
+  "duration_seconds": 13.653,
+  "timings_seconds": {
+    "P1_panel_rebuild": 0.258,
+    "P2_tables_figures": 1.024,
+    "P3_forecast_dataset_leakage": 1.723,
+    "P4_validation_reproduction": 8.638,
+    "P5_confirmatory_reproduction": 1.354
+  },
+  "python": {
+    "executable": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "version": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "clean_output_root": "data/processed/p6_clean_rerun",
+  "clean_output_local_only": true,
+  "why_local_only": "The clean rerun contains a row-level derivative of the original district PM2.5 sheet; data-sharing boundary keeps raw and derived panel CSVs local-only. The committed manifest records hashes and checks.",
+  "purpose": "Reproduce the central scientific artefacts with the frozen rules and compare bytes/numbers. This is not an additional authorized score for model selection.",
+  "source_evidence": {
+    "raw_xlsx": {
+      "path": "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx",
+      "bytes": 327296,
+      "sha256": "693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2"
+    },
+    "study_config": {
+      "path": "configs/study.json",
+      "bytes": 9028,
+      "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da"
+    },
+    "p4_config": {
+      "path": "configs/p4_validation.json",
+      "bytes": 6253,
+      "sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259"
+    },
+    "p5_config": {
+      "path": "configs/p5_locked_test.json",
+      "bytes": 8851,
+      "sha256": "e12e4f654ef9c5c61416b1f55058a53722758d9340b549de4e50d86d0ffb63f9"
+    },
+    "lock": {
+      "path": "docs/00_protocol/test_lock_v1.json",
+      "bytes": 12073,
+      "sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c"
+    },
+    "protocol": {
+      "path": "docs/00_protocol/research_protocol.md",
+      "bytes": 33258,
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2"
+    }
+  },
+  "inputs_rebuilt": {
+    "source_panel": {
+      "path": "data/processed/p6_clean_rerun/panel/pm25_panel_source_audit.csv",
+      "bytes": 67523,
+      "sha256": "37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9"
+    },
+    "main_panel": {
+      "path": "data/processed/p6_clean_rerun/panel/pm25_panel.csv",
+      "bytes": 58499,
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+    },
+    "forecast_dataset": {
+      "path": "data/processed/p6_clean_rerun/forecast/forecast_dataset.csv",
+      "bytes": 150769,
+      "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+    }
+  },
+  "p2_table_comparisons": [
+    {
+      "name": "rq1_annual_mean.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/rq1_annual_mean.csv",
+        "bytes": 3875,
+        "sha256": "0c5ac8950487dd7d44af60e472098ba5874f617ec45635b244e868e4951ce537"
+      },
+      "reference": {
+        "path": "results/tables/rq1_annual_mean.csv",
+        "bytes": 3875,
+        "sha256": "0c5ac8950487dd7d44af60e472098ba5874f617ec45635b244e868e4951ce537"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "rq1_city_monthly.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/rq1_city_monthly.csv",
+        "bytes": 51196,
+        "sha256": "ddb46ab8051e27535fb9bd4f38b3c93f86438cd098cbb0f29f7d35b29b2bba24"
+      },
+      "reference": {
+        "path": "results/tables/rq1_city_monthly.csv",
+        "bytes": 51196,
+        "sha256": "ddb46ab8051e27535fb9bd4f38b3c93f86438cd098cbb0f29f7d35b29b2bba24"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "rq1_district_long_term_mean.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/rq1_district_long_term_mean.csv",
+        "bytes": 6878,
+        "sha256": "d9dd3876cbfc49cff759d56ba2d7dbdd4b7645bd2c3d7a187581a6f239364a3d"
+      },
+      "reference": {
+        "path": "results/tables/rq1_district_long_term_mean.csv",
+        "bytes": 6878,
+        "sha256": "d9dd3876cbfc49cff759d56ba2d7dbdd4b7645bd2c3d7a187581a6f239364a3d"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "rq1_month_distribution_obs.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/rq1_month_distribution_obs.csv",
+        "bytes": 738780,
+        "sha256": "88947075f6cb99ce558be0aeee4593135837be79378949293f503fe16e487202"
+      },
+      "reference": {
+        "path": "results/tables/rq1_month_distribution_obs.csv",
+        "bytes": 738780,
+        "sha256": "88947075f6cb99ce558be0aeee4593135837be79378949293f503fe16e487202"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "rq1_month_distribution_summary.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/rq1_month_distribution_summary.csv",
+        "bytes": 5441,
+        "sha256": "acc22e4f261906cea87fb5faabe4fadaf78f73e9071bcd410854722173059285"
+      },
+      "reference": {
+        "path": "results/tables/rq1_month_distribution_summary.csv",
+        "bytes": 5441,
+        "sha256": "acc22e4f261906cea87fb5faabe4fadaf78f73e9071bcd410854722173059285"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "rq2_monthly_dispersion.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/rq2_monthly_dispersion.csv",
+        "bytes": 55855,
+        "sha256": "abf787b038b8d4c84ac2d65ea1e8c64ef325f32b0bad84d7677338401ab7da38"
+      },
+      "reference": {
+        "path": "results/tables/rq2_monthly_dispersion.csv",
+        "bytes": 55855,
+        "sha256": "abf787b038b8d4c84ac2d65ea1e8c64ef325f32b0bad84d7677338401ab7da38"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "s1_city_discrepancy_summary.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/s1_city_discrepancy_summary.csv",
+        "bytes": 1030,
+        "sha256": "ba9fdb673e1f3b2c687cdd6a4bbf796d43b93415112a699b78ffa1e674326443"
+      },
+      "reference": {
+        "path": "results/tables/s1_city_discrepancy_summary.csv",
+        "bytes": 1030,
+        "sha256": "ba9fdb673e1f3b2c687cdd6a4bbf796d43b93415112a699b78ffa1e674326443"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "s1_city_monthly_comparison.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/s1_city_monthly_comparison.csv",
+        "bytes": 102076,
+        "sha256": "752d2afe5c18c3b3b9cc6a6657bd63ed6a87227bc7a191bdb1b134fe5e535ea6"
+      },
+      "reference": {
+        "path": "results/tables/s1_city_monthly_comparison.csv",
+        "bytes": 102076,
+        "sha256": "752d2afe5c18c3b3b9cc6a6657bd63ed6a87227bc7a191bdb1b134fe5e535ea6"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "s2_annual_district_cv.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/tables/s2_annual_district_cv.csv",
+        "bytes": 65680,
+        "sha256": "256687cf737fe1c610575fe77b1c3583d89693f6fffce25add5f2b51d6330764"
+      },
+      "reference": {
+        "path": "results/tables/s2_annual_district_cv.csv",
+        "bytes": 65680,
+        "sha256": "256687cf737fe1c610575fe77b1c3583d89693f6fffce25add5f2b51d6330764"
+      },
+      "byte_identical": true
+    }
+  ],
+  "p2_figure_comparisons": [
+    {
+      "name": "rq1_city_monthly_and_trailing_12m.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/figures/rq1_city_monthly_and_trailing_12m.png",
+        "bytes": 162550,
+        "sha256": "fa30141078f85e291d73b29cf5238dede97a2184fff898d6f2b41c66d2f10de9"
+      },
+      "reference": {
+        "path": "results/figures/rq1_city_monthly_and_trailing_12m.png",
+        "bytes": 162550,
+        "sha256": "fa30141078f85e291d73b29cf5238dede97a2184fff898d6f2b41c66d2f10de9"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "rq1_district_long_term_mean_ranking.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/figures/rq1_district_long_term_mean_ranking.png",
+        "bytes": 197671,
+        "sha256": "eb782f779805796488fc2fc16f2d58d8962b95560c8ab5d0c7966fd08a531752"
+      },
+      "reference": {
+        "path": "results/figures/rq1_district_long_term_mean_ranking.png",
+        "bytes": 197671,
+        "sha256": "eb782f779805796488fc2fc16f2d58d8962b95560c8ab5d0c7966fd08a531752"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "rq1_natural_month_distribution.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/figures/rq1_natural_month_distribution.png",
+        "bytes": 187113,
+        "sha256": "60c91bb57867ad064072cde6bd005a69ec8e5bdfd243b927e159a727f246ad94"
+      },
+      "reference": {
+        "path": "results/figures/rq1_natural_month_distribution.png",
+        "bytes": 187113,
+        "sha256": "60c91bb57867ad064072cde6bd005a69ec8e5bdfd243b927e159a727f246ad94"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "rq2_monthly_range_sd_cv.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/figures/rq2_monthly_range_sd_cv.png",
+        "bytes": 184545,
+        "sha256": "42ae97b4d6786fd6644017ada69cf7dbaae480bfe7b1b1d01fa9219a9ebd2d53"
+      },
+      "reference": {
+        "path": "results/figures/rq2_monthly_range_sd_cv.png",
+        "bytes": 184545,
+        "sha256": "42ae97b4d6786fd6644017ada69cf7dbaae480bfe7b1b1d01fa9219a9ebd2d53"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "s1_city_computed_vs_equal_weight.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/figures/s1_city_computed_vs_equal_weight.png",
+        "bytes": 218186,
+        "sha256": "fdc20bcf9d95aadc8abeb8c2fe849c958bcef985decf1b17bb9a2c1c1389bc38"
+      },
+      "reference": {
+        "path": "results/figures/s1_city_computed_vs_equal_weight.png",
+        "bytes": 218186,
+        "sha256": "fdc20bcf9d95aadc8abeb8c2fe849c958bcef985decf1b17bb9a2c1c1389bc38"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "s2_annual_cv_heatmap.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/figures/s2_annual_cv_heatmap.png",
+        "bytes": 325913,
+        "sha256": "c0fa5153ed438d95b5d986ca60aac49bfe65c50be007b61fef3f689f5b7396d2"
+      },
+      "reference": {
+        "path": "results/figures/s2_annual_cv_heatmap.png",
+        "bytes": 325913,
+        "sha256": "c0fa5153ed438d95b5d986ca60aac49bfe65c50be007b61fef3f689f5b7396d2"
+      },
+      "byte_identical": true
+    }
+  ],
+  "validation_summary": [
+    {
+      "candidate_id": "persistence",
+      "method_id": "persistence",
+      "mae": 5.723958333333333,
+      "rmse": 7.160001745809843,
+      "n": 192
+    },
+    {
+      "candidate_id": "historical_same_month_mean",
+      "method_id": "historical_same_month_mean",
+      "mae": 3.9009114583333333,
+      "rmse": 4.615248376645075,
+      "n": 192
+    },
+    {
+      "candidate_id": "ols",
+      "method_id": "ols",
+      "mae": 2.452511701799716,
+      "rmse": 3.03133792646314,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_d8_l1",
+      "method_id": "random_forest",
+      "mae": 4.636702383797437,
+      "rmse": 5.436882399687693,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_d8_l2",
+      "method_id": "random_forest",
+      "mae": 4.686048694741436,
+      "rmse": 5.545643159203395,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_d8_l4",
+      "method_id": "random_forest",
+      "mae": 4.655425591257985,
+      "rmse": 5.547647847654779,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_d16_l1",
+      "method_id": "random_forest",
+      "mae": 4.6091348857383565,
+      "rmse": 5.4300295792109115,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_d16_l2",
+      "method_id": "random_forest",
+      "mae": 4.690343537641218,
+      "rmse": 5.538652019731323,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_d16_l4",
+      "method_id": "random_forest",
+      "mae": 4.613514547258597,
+      "rmse": 5.494041587148337,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_dNone_l1",
+      "method_id": "random_forest",
+      "mae": 4.628955208333333,
+      "rmse": 5.447299589571118,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_dNone_l2",
+      "method_id": "random_forest",
+      "mae": 4.692455387049296,
+      "rmse": 5.5432874244297,
+      "n": 192
+    },
+    {
+      "candidate_id": "rf_dNone_l4",
+      "method_id": "random_forest",
+      "mae": 4.61457135953032,
+      "rmse": 5.494907303032387,
+      "n": 192
+    }
+  ],
+  "validation_prediction_comparisons": [
+    {
+      "candidate_id": "persistence",
+      "method_id": "persistence",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/persistence.csv",
+        "bytes": 11354,
+        "sha256": "c6504ccf22fa1cafcdb74ec944b1b80eaa242b88a4da3996bea145b234a98522"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172734-01-persistence/predictions.csv"
+    },
+    {
+      "candidate_id": "historical_same_month_mean",
+      "method_id": "historical_same_month_mean",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/historical_same_month_mean.csv",
+        "bytes": 14973,
+        "sha256": "b3d7d08c5351e893a313141e4ef1bbc67cc2a229905c5bb9dfc5e503cfe594b8"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/predictions.csv"
+    },
+    {
+      "candidate_id": "ols",
+      "method_id": "ols",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/ols.csv",
+        "bytes": 20627,
+        "sha256": "2afcb884126b52ef32063cba396f99f645715d69aa39991e5b3601a0ecce72ec"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172734-01-ols/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_d8_l1",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d8_l1.csv",
+        "bytes": 21413,
+        "sha256": "4789af992ef04e6ba96ee59d145d3c8332394f907457f2fb530cd51a66103eb5"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l1/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_d8_l2",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d8_l2.csv",
+        "bytes": 21371,
+        "sha256": "066eced51cd31573da116ba94b3d06eb4c94d737b556c3d0d3b27ebb11a079fd"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l2/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_d8_l4",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d8_l4.csv",
+        "bytes": 21423,
+        "sha256": "925457a87534b929cf8eb92a591acbece76977a36b3480283f4f6d18c508a126"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l4/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_d16_l1",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d16_l1.csv",
+        "bytes": 20909,
+        "sha256": "54c26b145d412e4ff7f8df547ac04312716e4d309493395b370f40a772fe140e"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l1/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_d16_l2",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d16_l2.csv",
+        "bytes": 21620,
+        "sha256": "874c8d0451f7e1b6a2f5baf338c76287dc72c3f5d751b4b0dddb9c66cec71f29"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l2/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_d16_l4",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d16_l4.csv",
+        "bytes": 21588,
+        "sha256": "459ea9c10023ec85de49978f959b363351d497995fa1a32c9804ff6402953679"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l4/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_dNone_l1",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_dNone_l1.csv",
+        "bytes": 19490,
+        "sha256": "58087fb7ecc114d7904b0528d075a66e6866f6e36ef0e5a1429210c226ef0036"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l1/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_dNone_l2",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_dNone_l2.csv",
+        "bytes": 21955,
+        "sha256": "b1dc22bb13907b3b60df1977dec3537434f51a03a8d2025a9f5e4bb146e12b4e"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l2/predictions.csv"
+    },
+    {
+      "candidate_id": "rf_dNone_l4",
+      "method_id": "random_forest",
+      "n": 192,
+      "max_abs_y_pred_diff": 0.0,
+      "byte_identical_predictions": true,
+      "prediction_path": {
+        "path": "data/processed/p6_clean_rerun/validation/predictions/rf_dNone_l4.csv",
+        "bytes": 21973,
+        "sha256": "c3fc2a4c41380d7da4a899028ce751b2244dc5094f877caf5749b848519850a7"
+      },
+      "reference_path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l4/predictions.csv"
+    }
+  ],
+  "p5_table_comparisons": [
+    {
+      "name": "p5_comparisons.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_comparisons.csv",
+        "bytes": 1395,
+        "sha256": "6f0abf44ad720aa6759c2fd83edc2e4f9927e4db1d33792b6201f4b06e111717"
+      },
+      "reference": {
+        "path": "results/rq3/tables/p5_comparisons.csv",
+        "bytes": 1395,
+        "sha256": "6f0abf44ad720aa6759c2fd83edc2e4f9927e4db1d33792b6201f4b06e111717"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_metrics_by_district.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_metrics_by_district.csv",
+        "bytes": 6161,
+        "sha256": "e5691c3700170a7bd1023893886e0c11e71a516b6896606b01042ab28299380c"
+      },
+      "reference": {
+        "path": "results/rq3/tables/p5_metrics_by_district.csv",
+        "bytes": 6161,
+        "sha256": "e5691c3700170a7bd1023893886e0c11e71a516b6896606b01042ab28299380c"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_metrics_by_natural_month.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_metrics_by_natural_month.csv",
+        "bytes": 4369,
+        "sha256": "28dfaa1905a764078f34d5f41c1cc6fe0260e85349c38554460bb74cdb58856e"
+      },
+      "reference": {
+        "path": "results/rq3/tables/p5_metrics_by_natural_month.csv",
+        "bytes": 4369,
+        "sha256": "28dfaa1905a764078f34d5f41c1cc6fe0260e85349c38554460bb74cdb58856e"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_overall_metrics.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_overall_metrics.csv",
+        "bytes": 413,
+        "sha256": "ab1840ae737dc0650d27e23fc8c46d1a172907249cc82f409f741c00b4237e36"
+      },
+      "reference": {
+        "path": "results/rq3/tables/p5_overall_metrics.csv",
+        "bytes": 413,
+        "sha256": "ab1840ae737dc0650d27e23fc8c46d1a172907249cc82f409f741c00b4237e36"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_stability_block_starts.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_stability_block_starts.csv",
+        "bytes": 392561,
+        "sha256": "611eacbad13431e509cd15f92e33c84a1dbfa716344d9d19a27e73a15cc8b1de"
+      },
+      "reference": {
+        "path": "results/rq3/tables/p5_stability_block_starts.csv",
+        "bytes": 392561,
+        "sha256": "611eacbad13431e509cd15f92e33c84a1dbfa716344d9d19a27e73a15cc8b1de"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_stability_comparison_replicates.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_stability_comparison_replicates.csv",
+        "bytes": 2069246,
+        "sha256": "a4f5b69b3e599d5b2e7e6d4ed7074e2ab2fe6b895220d2232357372a865e6beb"
+      },
+      "reference": {
+        "path": "results/rq3/tables/p5_stability_comparison_replicates.csv",
+        "bytes": 2069246,
+        "sha256": "a4f5b69b3e599d5b2e7e6d4ed7074e2ab2fe6b895220d2232357372a865e6beb"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_stability_method_replicates.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_stability_method_replicates.csv",
+        "bytes": 1178949,
+        "sha256": "4042f9461cb07011f03c02cd035e90d7d24b6b975592a79b228fdadb0706c400"
+      },
+      "reference": {
+        "path": "results/rq3/tables/p5_stability_method_replicates.csv",
+        "bytes": 1178949,
+        "sha256": "4042f9461cb07011f03c02cd035e90d7d24b6b975592a79b228fdadb0706c400"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_stability_summary.csv",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_stability_summary.csv",
+        "bytes": 2031,
+        "sha256": "ba952acba57e04c2313e1f3987899715ac045a1733dd6b9124ddbd681b6757a6"
+      },
+      "reference": {
+        "path": "results/rq3/tables/p5_stability_summary.csv",
+        "bytes": 2031,
+        "sha256": "ba952acba57e04c2313e1f3987899715ac045a1733dd6b9124ddbd681b6757a6"
+      },
+      "byte_identical": true
+    }
+  ],
+  "p5_figure_comparisons": [
+    {
+      "name": "p5_district_errors.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/figures/p5_district_errors.png",
+        "bytes": 272125,
+        "sha256": "58bf1e57220ae8c49ffc9eaf80c48b47317f58c50e6c3084f92c90f7869d1cb1"
+      },
+      "reference": {
+        "path": "results/rq3/figures/p5_district_errors.png",
+        "bytes": 272125,
+        "sha256": "58bf1e57220ae8c49ffc9eaf80c48b47317f58c50e6c3084f92c90f7869d1cb1"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_month_errors.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/figures/p5_month_errors.png",
+        "bytes": 188384,
+        "sha256": "7ec5d64dd75b3127b2de8bc4cd04aa273dadbb05cca83fbbd0211ebfe811171e"
+      },
+      "reference": {
+        "path": "results/rq3/figures/p5_month_errors.png",
+        "bytes": 188384,
+        "sha256": "7ec5d64dd75b3127b2de8bc4cd04aa273dadbb05cca83fbbd0211ebfe811171e"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_overall_error.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/figures/p5_overall_error.png",
+        "bytes": 163721,
+        "sha256": "50e0a0e47deaae3397b6fba19f503cdf3e7b06320ab6ee7fc360b463adae078e"
+      },
+      "reference": {
+        "path": "results/rq3/figures/p5_overall_error.png",
+        "bytes": 163721,
+        "sha256": "50e0a0e47deaae3397b6fba19f503cdf3e7b06320ab6ee7fc360b463adae078e"
+      },
+      "byte_identical": true
+    },
+    {
+      "name": "p5_stability_ranges.png",
+      "fresh": {
+        "path": "data/processed/p6_clean_rerun/locked_test/figures/p5_stability_ranges.png",
+        "bytes": 182033,
+        "sha256": "1baa4af8b318f0c5195ed7787463324f2dd85199a2958f9ffe8bbd298d6874a8"
+      },
+      "reference": {
+        "path": "results/rq3/figures/p5_stability_ranges.png",
+        "bytes": 182033,
+        "sha256": "1baa4af8b318f0c5195ed7787463324f2dd85199a2958f9ffe8bbd298d6874a8"
+      },
+      "byte_identical": true
+    }
+  ],
+  "fresh_outputs_manifest": [
+    {
+      "path": "data/processed/p6_clean_rerun/figures/rq1_city_monthly_and_trailing_12m.png",
+      "bytes": 162550,
+      "sha256": "fa30141078f85e291d73b29cf5238dede97a2184fff898d6f2b41c66d2f10de9"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/figures/rq1_district_long_term_mean_ranking.png",
+      "bytes": 197671,
+      "sha256": "eb782f779805796488fc2fc16f2d58d8962b95560c8ab5d0c7966fd08a531752"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/figures/rq1_natural_month_distribution.png",
+      "bytes": 187113,
+      "sha256": "60c91bb57867ad064072cde6bd005a69ec8e5bdfd243b927e159a727f246ad94"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/figures/rq2_monthly_range_sd_cv.png",
+      "bytes": 184545,
+      "sha256": "42ae97b4d6786fd6644017ada69cf7dbaae480bfe7b1b1d01fa9219a9ebd2d53"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/figures/s1_city_computed_vs_equal_weight.png",
+      "bytes": 218186,
+      "sha256": "fdc20bcf9d95aadc8abeb8c2fe849c958bcef985decf1b17bb9a2c1c1389bc38"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/figures/s2_annual_cv_heatmap.png",
+      "bytes": 325913,
+      "sha256": "c0fa5153ed438d95b5d986ca60aac49bfe65c50be007b61fef3f689f5b7396d2"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/forecast/forecast_dataset.csv",
+      "bytes": 150769,
+      "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/figures/p5_district_errors.png",
+      "bytes": 272125,
+      "sha256": "58bf1e57220ae8c49ffc9eaf80c48b47317f58c50e6c3084f92c90f7869d1cb1"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/figures/p5_month_errors.png",
+      "bytes": 188384,
+      "sha256": "7ec5d64dd75b3127b2de8bc4cd04aa273dadbb05cca83fbbd0211ebfe811171e"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/figures/p5_overall_error.png",
+      "bytes": 163721,
+      "sha256": "50e0a0e47deaae3397b6fba19f503cdf3e7b06320ab6ee7fc360b463adae078e"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/figures/p5_stability_ranges.png",
+      "bytes": 182033,
+      "sha256": "1baa4af8b318f0c5195ed7787463324f2dd85199a2958f9ffe8bbd298d6874a8"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/locked_test_predictions.csv",
+      "bytes": 133364,
+      "sha256": "739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_comparisons.csv",
+      "bytes": 1395,
+      "sha256": "6f0abf44ad720aa6759c2fd83edc2e4f9927e4db1d33792b6201f4b06e111717"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_metrics_by_district.csv",
+      "bytes": 6161,
+      "sha256": "e5691c3700170a7bd1023893886e0c11e71a516b6896606b01042ab28299380c"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_metrics_by_natural_month.csv",
+      "bytes": 4369,
+      "sha256": "28dfaa1905a764078f34d5f41c1cc6fe0260e85349c38554460bb74cdb58856e"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_overall_metrics.csv",
+      "bytes": 413,
+      "sha256": "ab1840ae737dc0650d27e23fc8c46d1a172907249cc82f409f741c00b4237e36"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_stability_block_starts.csv",
+      "bytes": 392561,
+      "sha256": "611eacbad13431e509cd15f92e33c84a1dbfa716344d9d19a27e73a15cc8b1de"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_stability_comparison_replicates.csv",
+      "bytes": 2069246,
+      "sha256": "a4f5b69b3e599d5b2e7e6d4ed7074e2ab2fe6b895220d2232357372a865e6beb"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_stability_method_replicates.csv",
+      "bytes": 1178949,
+      "sha256": "4042f9461cb07011f03c02cd035e90d7d24b6b975592a79b228fdadb0706c400"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/locked_test/tables/p5_stability_summary.csv",
+      "bytes": 2031,
+      "sha256": "ba952acba57e04c2313e1f3987899715ac045a1733dd6b9124ddbd681b6757a6"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/panel/pm25_panel.csv",
+      "bytes": 58499,
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/panel/pm25_panel_source_audit.csv",
+      "bytes": 67523,
+      "sha256": "37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/rq1_annual_mean.csv",
+      "bytes": 3875,
+      "sha256": "0c5ac8950487dd7d44af60e472098ba5874f617ec45635b244e868e4951ce537"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/rq1_city_monthly.csv",
+      "bytes": 51196,
+      "sha256": "ddb46ab8051e27535fb9bd4f38b3c93f86438cd098cbb0f29f7d35b29b2bba24"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/rq1_district_long_term_mean.csv",
+      "bytes": 6878,
+      "sha256": "d9dd3876cbfc49cff759d56ba2d7dbdd4b7645bd2c3d7a187581a6f239364a3d"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/rq1_month_distribution_obs.csv",
+      "bytes": 738780,
+      "sha256": "88947075f6cb99ce558be0aeee4593135837be79378949293f503fe16e487202"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/rq1_month_distribution_summary.csv",
+      "bytes": 5441,
+      "sha256": "acc22e4f261906cea87fb5faabe4fadaf78f73e9071bcd410854722173059285"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/rq2_monthly_dispersion.csv",
+      "bytes": 55855,
+      "sha256": "abf787b038b8d4c84ac2d65ea1e8c64ef325f32b0bad84d7677338401ab7da38"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/s1_city_discrepancy_summary.csv",
+      "bytes": 1030,
+      "sha256": "ba9fdb673e1f3b2c687cdd6a4bbf796d43b93415112a699b78ffa1e674326443"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/s1_city_monthly_comparison.csv",
+      "bytes": 102076,
+      "sha256": "752d2afe5c18c3b3b9cc6a6657bd63ed6a87227bc7a191bdb1b134fe5e535ea6"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/tables/s2_annual_district_cv.csv",
+      "bytes": 65680,
+      "sha256": "256687cf737fe1c610575fe77b1c3583d89693f6fffce25add5f2b51d6330764"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/fresh_validation_summary.json",
+      "bytes": 14911,
+      "sha256": "2acbab3abc7bb954bc13f22d238e78eb5a57f98caf2ca5c70206048b50ef7fcd"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/historical_same_month_mean.csv",
+      "bytes": 14973,
+      "sha256": "b3d7d08c5351e893a313141e4ef1bbc67cc2a229905c5bb9dfc5e503cfe594b8"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/ols.csv",
+      "bytes": 20627,
+      "sha256": "2afcb884126b52ef32063cba396f99f645715d69aa39991e5b3601a0ecce72ec"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/persistence.csv",
+      "bytes": 11354,
+      "sha256": "c6504ccf22fa1cafcdb74ec944b1b80eaa242b88a4da3996bea145b234a98522"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d16_l1.csv",
+      "bytes": 20909,
+      "sha256": "54c26b145d412e4ff7f8df547ac04312716e4d309493395b370f40a772fe140e"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d16_l2.csv",
+      "bytes": 21620,
+      "sha256": "874c8d0451f7e1b6a2f5baf338c76287dc72c3f5d751b4b0dddb9c66cec71f29"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d16_l4.csv",
+      "bytes": 21588,
+      "sha256": "459ea9c10023ec85de49978f959b363351d497995fa1a32c9804ff6402953679"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d8_l1.csv",
+      "bytes": 21413,
+      "sha256": "4789af992ef04e6ba96ee59d145d3c8332394f907457f2fb530cd51a66103eb5"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d8_l2.csv",
+      "bytes": 21371,
+      "sha256": "066eced51cd31573da116ba94b3d06eb4c94d737b556c3d0d3b27ebb11a079fd"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_d8_l4.csv",
+      "bytes": 21423,
+      "sha256": "925457a87534b929cf8eb92a591acbece76977a36b3480283f4f6d18c508a126"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_dNone_l1.csv",
+      "bytes": 19490,
+      "sha256": "58087fb7ecc114d7904b0528d075a66e6866f6e36ef0e5a1429210c226ef0036"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_dNone_l2.csv",
+      "bytes": 21955,
+      "sha256": "b1dc22bb13907b3b60df1977dec3537434f51a03a8d2025a9f5e4bb146e12b4e"
+    },
+    {
+      "path": "data/processed/p6_clean_rerun/validation/predictions/rf_dNone_l4.csv",
+      "bytes": 21973,
+      "sha256": "c3fc2a4c41380d7da4a899028ce751b2244dc5094f877caf5749b848519850a7"
+    }
+  ],
+  "checks": [
+    {
+      "id": "CR01_RAW_PANEL_SHA",
+      "description": "original-sheet-only standardized source audit rebuilt from xlsx has same bytes as the frozen source-audit CSV",
+      "passed": true,
+      "observed": {
+        "path": "data/processed/p6_clean_rerun/panel/pm25_panel_source_audit.csv",
+        "bytes": 67523,
+        "sha256": "37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9"
+      },
+      "expected_sha256": "37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9"
+    },
+    {
+      "id": "CR02_MAIN_PANEL_SHA",
+      "description": "fresh D_all main analysis panel has same bytes as the frozen main analysis panel",
+      "passed": true,
+      "observed": {
+        "path": "data/processed/p6_clean_rerun/panel/pm25_panel.csv",
+        "bytes": 58499,
+        "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+      },
+      "expected_sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+    },
+    {
+      "id": "CR03_P1_SHAPES",
+      "description": "fresh panel is 1872 rows/117 months x 16 districts and contains no excluded prefix",
+      "passed": true,
+      "observed": {
+        "main_rows": 1872,
+        "main_months": 117,
+        "main_min": "2016-01-01T00:00:00",
+        "main_max": "2025-09-01T00:00:00",
+        "source_rows": 2160,
+        "pre_2016_rows": 288
+      }
+    },
+    {
+      "id": "CR04_RAW_SHA_UNCHANGED",
+      "description": "configured original xlsx is unchanged from the recorded P1 hash",
+      "passed": true,
+      "observed": "693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2"
+    },
+    {
+      "id": "CR05_P2_NINE_TABLES",
+      "description": "nine P2 tables rebuilt from fresh panel are byte-identical to saved P2 tables",
+      "passed": true,
+      "observed": {
+        "n_identical": 9,
+        "n_total": 9,
+        "different": []
+      }
+    },
+    {
+      "id": "CR06_P2_SIX_FIGURES",
+      "description": "six rebuilt P2 figures are byte-identical to saved P2 figures (titles, labels and disclosure footers preserved)",
+      "passed": true,
+      "observed": {
+        "n_identical": 6,
+        "n_total": 6,
+        "different": []
+      }
+    },
+    {
+      "id": "CR07_P2_FIGURE_DIMS",
+      "description": "all six regenerated P2 figures are 1800x1300 PNG",
+      "passed": true,
+      "observed": {
+        "files": [
+          {
+            "path": "data/processed/p6_clean_rerun/figures/rq1_city_monthly_and_trailing_12m.png",
+            "bytes": 162550,
+            "sha256": "fa30141078f85e291d73b29cf5238dede97a2184fff898d6f2b41c66d2f10de9"
+          },
+          {
+            "path": "data/processed/p6_clean_rerun/figures/rq1_natural_month_distribution.png",
+            "bytes": 187113,
+            "sha256": "60c91bb57867ad064072cde6bd005a69ec8e5bdfd243b927e159a727f246ad94"
+          },
+          {
+            "path": "data/processed/p6_clean_rerun/figures/rq1_district_long_term_mean_ranking.png",
+            "bytes": 197671,
+            "sha256": "eb782f779805796488fc2fc16f2d58d8962b95560c8ab5d0c7966fd08a531752"
+          },
+          {
+            "path": "data/processed/p6_clean_rerun/figures/rq2_monthly_range_sd_cv.png",
+            "bytes": 184545,
+            "sha256": "42ae97b4d6786fd6644017ada69cf7dbaae480bfe7b1b1d01fa9219a9ebd2d53"
+          },
+          {
+            "path": "data/processed/p6_clean_rerun/figures/s1_city_computed_vs_equal_weight.png",
+            "bytes": 218186,
+            "sha256": "fdc20bcf9d95aadc8abeb8c2fe849c958bcef985decf1b17bb9a2c1c1389bc38"
+          },
+          {
+            "path": "data/processed/p6_clean_rerun/figures/s2_annual_cv_heatmap.png",
+            "bytes": 325913,
+            "sha256": "c0fa5153ed438d95b5d986ca60aac49bfe65c50be007b61fef3f689f5b7396d2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "CR08_FORECAST_DATASET_SHA",
+      "description": "fresh forecast dataset equals the frozen 1296x35 dataset by SHA-256",
+      "passed": true,
+      "observed": {
+        "path": "data/processed/p6_clean_rerun/forecast/forecast_dataset.csv",
+        "bytes": 150769,
+        "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+      },
+      "expected_sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+    },
+    {
+      "id": "CR09_LEAKAGE_27_OF_27",
+      "description": "fresh data has all 27 leakage/contract checks and perturbation check passed",
+      "passed": true,
+      "observed": {
+        "totals": {
+          "total_checks": 27,
+          "passed": 27,
+          "failed": []
+        },
+        "outcome": "G3_PASSED",
+        "summary": {
+          "target_rows": 1296,
+          "target_months": 81,
+          "districts": 16,
+          "feature_columns": 31,
+          "feature_cell_count_per_row": 31,
+          "splits": {
+            "Train": 768,
+            "Val": 192,
+            "Test": 336
+          },
+          "lag12_semantics": "same district same natural month one year earlier; not a trailing 12-month mean",
+          "perturbation": {
+            "check": "P01: for each of the 81 target months, change all panel PM2.5 values on and after the cutoff; the cutoff month's 16x31 feature block must be unchanged within absolute tolerance 1e-12; cutoff y must actually change 16 rows.",
+            "transform": "pm25_ugm3 -> pm25_ugm3 * 2.75 + 137 for every panel row with date >= cutoff",
+            "implementation": "Re-run the dataset builder after perturbation; compare all 31 feature columns for the cutoff month with np.isclose(rtol=0, atol=1e-12). All 81 target dates are used as cutoffs. Future-month changes are reported as confirmation; they are not required.",
+            "cutoffs_tested": 81,
+            "rows_above_cutoff": 1296,
+            "feature_cells_compared": 40176,
+            "feature_cells_changed": 0,
+            "comparison_tolerance_abs": 1e-12,
+            "raw_inexact_cells_before_tolerance": 369,
+            "max_abs_change_among_cutoff_features": 7.105427357601002e-15,
+            "failed_cutoffs": [],
+            "target_label_rows_changed_min": 16,
+            "target_label_rows_changed_max": 16,
+            "future_cutoffs_with_feature_change": 80,
+            "future_feature_cells_changed": 242176,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "id": "CR10_VALIDATION_12_RUNS",
+      "description": "12 Train->Val validations reproduce all saved prediction CSVs byte-for-byte (9 RF candidates + OLS + two baselines)",
+      "passed": true,
+      "observed": {
+        "n": 12,
+        "all_byte_identical": true,
+        "different": [],
+        "max_abs_prediction_diff": 0.0
+      }
+    },
+    {
+      "id": "CR11_RF_SELECTION_STILL_RF_D16_L1",
+      "description": "Val-only pre-registered selection returns rf_d16_l1 again from the same nine candidates and the same rule",
+      "passed": true,
+      "observed": {
+        "candidate_id": "rf_d16_l1",
+        "val_mae": 4.6091348857383565,
+        "val_rmse": 5.4300295792109115,
+        "locked_selected": "rf_d16_l1"
+      }
+    },
+    {
+      "id": "CR12_VALIDATION_METHOD_TABLE",
+      "description": "fresh Val-only four-method table matches frozen P4 validation table",
+      "passed": true,
+      "observed": {
+        "fresh": [
+          [
+            "persistence",
+            5.723958333333,
+            7.16000174581
+          ],
+          [
+            "historical_same_month_mean",
+            3.900911458333,
+            4.615248376645
+          ],
+          [
+            "ols",
+            2.4525117018,
+            3.031337926463
+          ],
+          [
+            "rf_d16_l1",
+            4.609134885738,
+            5.430029579211
+          ]
+        ],
+        "expected": {
+          "persistence": [
+            5.723958333333,
+            7.16000174581
+          ],
+          "historical_same_month_mean": [
+            3.900911458333,
+            4.615248376645
+          ],
+          "ols": [
+            2.4525117018,
+            3.031337926463
+          ],
+          "rf_d16_l1": [
+            4.609134885738,
+            5.430029579211
+          ]
+        }
+      }
+    },
+    {
+      "id": "CR13_P5_PREDICTIONS_SHA",
+      "description": "confirmatory refit reproduces saved locked-test predictions CSV byte-for-byte (same frozen fit window, features, parameters and random seed)",
+      "passed": true,
+      "observed": {
+        "fresh": {
+          "path": "data/processed/p6_clean_rerun/locked_test/locked_test_predictions.csv",
+          "bytes": 133364,
+          "sha256": "739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef"
+        },
+        "expected_sha256": "739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef"
+      }
+    },
+    {
+      "id": "CR14_P5_EIGHT_TABLES",
+      "description": "all eight P5 result tables reproduced byte-for-byte (overall, comparisons, groups, stability)",
+      "passed": true,
+      "observed": {
+        "n_identical": 8,
+        "n_total": 8,
+        "different": []
+      }
+    },
+    {
+      "id": "CR15_P5_FOUR_FIGURES",
+      "description": "all four P5 figures reproduced byte-for-byte from the fresh tables with disclosure content preserved",
+      "passed": true,
+      "observed": {
+        "n_identical": 4,
+        "n_total": 4,
+        "different": []
+      }
+    },
+    {
+      "id": "CR16_OVERALL_POINT_ESTIMATES",
+      "description": "fresh four-method Test MAE/RMSE equal saved P5 overall point estimates within 1e-12",
+      "passed": true,
+      "observed": {
+        "fresh_mae_rmse": [
+          [
+            "persistence",
+            6.4976190476,
+            8.4869998625
+          ],
+          [
+            "historical_same_month_mean",
+            5.1998809524,
+            6.2225882687
+          ],
+          [
+            "ols",
+            5.212252617,
+            6.1364382439
+          ],
+          [
+            "random_forest",
+            5.4531156593,
+            7.054692978
+          ]
+        ]
+      }
+    },
+    {
+      "id": "CR17_COMPARISONS_MATCH",
+      "description": "fresh four baseline-model comparisons equal saved deltas within 1e-12; no method dropped",
+      "passed": true,
+      "observed": {
+        "n_comparisons": 4,
+        "comparison_ids": [
+          "ols_vs_persistence",
+          "ols_vs_historical_same_month_mean",
+          "random_forest_vs_persistence",
+          "random_forest_vs_historical_same_month_mean"
+        ]
+      }
+    },
+    {
+      "id": "CR18_STABILITY_MATCH",
+      "description": "fresh 5,000-replicate stability percentiles and tiers equal saved summary within 1e-12",
+      "passed": true,
+      "observed": {
+        "tiers": [
+          [
+            "ols_vs_persistence",
+            "possible_improvement_uncertain",
+            -0.4858152573,
+            3.2588095466
+          ],
+          [
+            "ols_vs_historical_same_month_mean",
+            "no_improvement_shown",
+            -1.518214192,
+            1.5263494929
+          ],
+          [
+            "random_forest_vs_persistence",
+            "possible_improvement_uncertain",
+            -0.8360529441,
+            2.9807063233
+          ],
+          [
+            "random_forest_vs_historical_same_month_mean",
+            "no_improvement_shown",
+            -2.0898180269,
+            1.3232801484
+          ]
+        ]
+      }
+    },
+    {
+      "id": "CR19_REPRODUCTION_ONLY_SCOPE",
+      "description": "this is a confirmatory reproduction after P5, not a second locked-test claim; no registry or attempt files were modified by this script",
+      "passed": true,
+      "observed": {
+        "purpose_tag": "reproduction_only",
+        "new_locked_test_claim_made": false,
+        "model_or_feature_selection_changed": false,
+        "test_used_for_tuning": false
+      }
+    }
+  ],
+  "check_totals": {
+    "total_checks": 19,
+    "passed": 19,
+    "failed": []
+  },
+  "all_checks_passed": true,
+  "conclusion": "PASS: every byte-comparison and every numerical confirmation passed; fresh outputs remain local-only under the data boundary.",
+  "boundary": [
+    "No new model family, feature or tuning decision was made.",
+    "Test rows were only used for deterministic confirmatory reproduction of the already frozen single P5 evaluation; this does not authorize a second model-selection pass.",
+    "P6 G6 author review and sign-off remain pending; Phase6.2 not started."
+  ]
+}

@@ -134,9 +134,9 @@ class P5AdmissionContractTest(unittest.TestCase):
         self.assertEqual(self.report["check_totals"]["failed"], [])
         self.assertEqual(self.report["state_at_check"]["G4_signoff"], "confirmed")
 
-    def test_state_is_p5_complete_after_locked_test_and_p6_planned(self):
+    def test_state_is_p5_complete_after_locked_test_and_p6_phase6_1_in_progress(self):
         st = self.state
-        self.assertEqual(st["current_phase"], "P5")
+        self.assertEqual(st["current_phase"], "P6")
         self.assertEqual(st["protocol_version"], "0.3")
         self.assertEqual(st["plan_version"], "1.0")
         self.assertEqual(st["phases"]["P4"]["status"], "done")
@@ -158,8 +158,9 @@ class P5AdmissionContractTest(unittest.TestCase):
         self.assertIs(p5["entry_readiness"]["p5_started"], True)
         self.assertEqual(p5["entry_readiness"]["locked_test_runs_completed"], 1)
         self.assertIs(p5["entry_readiness"]["test_seen"], True)
-        self.assertEqual(st["phases"]["P6"]["status"], "planned")
+        self.assertEqual(st["phases"]["P6"]["status"], "in_progress")
         self.assertEqual(st["phases"]["P6"]["gate_status"], "pending")
+        self.assertTrue(st["phases"]["P6"]["evidence"])
         for rel in p5["evidence"]:
             self.assertTrue((ROOT / rel).is_file(), rel)
 

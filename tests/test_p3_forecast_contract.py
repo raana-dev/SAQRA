@@ -236,10 +236,13 @@ class P3ForecastContractTest(unittest.TestCase):
         self.assertEqual(self.state["phases"]["P4"]["gate_status"], "passed")
         self.assertTrue(self.state["phases"]["P4"]["evidence"])
 
-    def test_state_records_p3_g3_closed_with_p5_complete_after_locked_test(self):
+    def test_state_records_p3_g3_closed_with_p6_phase6_1_in_progress(self):
         s = self.state
         self.assertEqual(s["protocol_version"], "0.3")
-        self.assertEqual(s["current_phase"], "P5")
+        self.assertEqual(s["current_phase"], "P6")
+        self.assertEqual(s["phases"]["P6"]["status"], "in_progress")
+        self.assertEqual(s["phases"]["P6"]["gate_status"], "pending")
+        self.assertTrue(s["phases"]["P6"]["evidence"])
         self.assertEqual(s["phases"]["P3"]["status"], "done")
         self.assertEqual(s["phases"]["P3"]["gate_status"], "passed")
         self.assertEqual(s["phases"]["P3"]["effort_pct"], 10)

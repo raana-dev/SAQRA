@@ -6,6 +6,9 @@ data/processed/pm25_panel.csv
 data/processed/pm25_panel_source_audit.csv
 data/processed/forecast_dataset.csv
 
+# P6.1 local-only clean rerun evidence: derive from raw but do not redistribute
+data/processed/p6_clean_rerun/
+
 # Python caches
 __pycache__/
 *.pyc
