@@ -195,7 +195,7 @@
     "computed_statement": "The computed CSVs are publisher-reconstructed and gap-filled spatiotemporally continuous products. They are used only for approved descriptive supplements S1/S2, never as raw measurements, replacement original PM2.5, forecast features, model selection, or Test evidence."
   },
   "supplementary": {
-    "status": "approved_pending_P2",
+    "status": "approved_for_P2",
     "approved_at": "2026-12-27T15:50:15+08:00",
     "approval_decision_id": "D-20261227-015",
     "proposal_archive": "docs/00_protocol/archive/research_protocol_v0.3_proposal.md",

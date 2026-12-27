@@ -1,12 +1,13 @@
-# 换班条（handoff）｜2026-12-27｜协议 v0.3 生效，P1/G1 保持通过，P2 未启动
+# 换班条（handoff）｜2026-12-27｜协议 v0.3 生效，P1/G1 通过，P2 起点就绪
 
 > 换班先读本文件，再读 state.json、research_protocol.md v0.3、gates/G1.md 与 docs/05_data/provenance.md；不依赖聊天记忆。
 
 ## 当前状态
 
 - 作者 2026-12-27 15:50:15 原话：「批准提案，把v0.3proposal加入archive，再进行升级，最小有效前提下进行必要修改。commit message符合CC规范。」
+- 作者 2026-12-27 16:19:15 原话：「已审阅，批准，将工作树拉至phase2起点，完成任务。」
 - `docs/00_protocol/research_protocol.md` 已升级为 **v0.3 active**。v0.2 原文逐字节归档为 `docs/00_protocol/archive/research_protocol_v0.2.md`，sha `b440bee32f038e90e62c152694678688f050f7ef69ffcb02cf54687ee3f024eb`；批准版提案归档为 `docs/00_protocol/archive/research_protocol_v0.3_proposal.md`。
-- P1 status=done、G1 gate_status=passed；P2 仍 planned/pending。**本次只批准并登记 S1/S2，没有生成 S1/S2 结果，没有开始 P2。**
+- P1 status=done、G1 gate_status=passed；P2 status=in_progress、G2 gate_status=pending。**本次只完成 P2 入口切换，没有生成 RQ1/RQ2 或 S1/S2 结果。**
 
 ## v0.3 唯一新增内容
 
@@ -36,7 +37,7 @@
 
 ## 下一步
 
-等待作者明确指示进入 P2。进入后同时实现 RQ1/RQ2 与 S1/S2，并满足 v0.3 G2；不得把补充输入接入 RQ3。
+从 P2 执行卡第 1 步开始，按协议 §3/§3.1 同时实现 RQ1/RQ2 与 S1/S2 固定表图，再写事实备忘、抽查记录并申请 G2；不得把补充输入接入 RQ3，不得改窗口、公式或预测设计。
 
 ## 读文件顺序
 

@@ -2,10 +2,10 @@
   "schema_version": 1,
   "plan_version": "1.0",
   "protocol_version": "0.3",
-  "updated_at": "2026-12-27T15:55:37+08:00",
-  "current_phase": "P1",
-  "current_task": "协议 v0.3 已生效；P1/G1 保持通过，S1/S2 已登记但未执行；等待作者指示是否进入 P2",
-  "next_action": "等待作者明确指示进入 P2；届时同时执行 RQ1/RQ2 与已批准的 S1/S2，不修改预测设计。",
+  "updated_at": "2026-12-27T16:19:15+08:00",
+  "current_phase": "P2",
+  "current_task": "P2 起点已就绪：G1 通过、协议 v0.3 生效；尚未生成 RQ1/RQ2 或 S1/S2 结果",
+  "next_action": "按 P2 执行卡和协议 §3/§3.1 计算固定表图，随后写事实备忘、抽查记录并申请 G2；不得修改预测设计。",
   "phases": {
     "P0": {
       "status": "done",
@@ -49,7 +49,7 @@
       ]
     },
     "P2": {
-      "status": "planned",
+      "status": "in_progress",
       "effort_pct": 16,
       "gate": "G2",
       "gate_status": "pending",
@@ -136,5 +136,5 @@
       "status": "pending"
     }
   ],
-  "notes": "作者 2026-12-27 15:50:15 批准 v0.3 提案；v0.2 与批准版提案均已归档。v0.3 仅增加 S1/S2 描述性补充，主面板、Train/Val/Test 和模型设计不变。P1 主面板仍为 1872 行、源审计副本 2160 行，G1 保持 passed；补充源已登记 SHA-256，尚未执行 P2。升级后实测 QC 46/46、unittest 11/11 通过，主面板与源审计副本 SHA 未变。"
+  "notes": "作者 2026-12-27 15:50:15 批准 v0.3 提案；v0.2 与批准版提案均已归档。v0.3 仅增加 S1/S2 描述性补充，主面板、Train/Val/Test 和模型设计不变。P1 主面板仍为 1872 行、源审计副本 2160 行，G1 保持 passed；补充源已登记 SHA-256。升级后实测 QC 46/46、unittest 11/11 通过，主面板与源审计副本 SHA 未变。作者 2026-12-27 16:19:15 批准进入 P2；当前仅完成阶段切换，尚未生成 P2 结果。"
 }
