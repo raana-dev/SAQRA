@@ -5,7 +5,7 @@
 ## 当前状态（唯一事实源：docs/01_tracking/state.json）
 
 - state.current_phase=P6，P6 in_progress，G6 pending，P7 仍 planned/pending；**G6 未通过，agent/独立复核者都不能代签**。author_signed=false，P6.2 作者审阅记录 checkbox 空白。
-- state.updated_at=2026-12-27T21:08:31+08:00；state.json 22,298 B，SHA-256 `866310e1b760f2727fb4a1b9fc2c397ef342339cbc34e2143e5ce533b7157d75`；P6 evidence 26 项；blocked_by=[]、awaiting_student=[]。待作者审核在 phases.P6.pending_author_review 与 signoffs 的 G6-repro-review（status=pending，author_signed=false）。
+- state.updated_at=2026-12-27T21:29:36+08:00；state.json 22,603 B，SHA-256 `153fdb41b2ef473a98806547a1f333beac1523857661e0d4fd82d223958cb8d1`；P6 evidence 26 项；blocked_by=[]、awaiting_student=[]。待作者审核在 phases.P6.pending_author_review 与 signoffs 的 G6-repro-review（status=pending，author_signed=false）。
 - 授权沿革：2026-12-27T19:45:14+08:00 作者授权 Phase6.1；Phase6.1 证据已备并提交。2026-12-27T21:04:08+08:00 作者确认 Phase6.1 进度，并**仅授权 Phase6.2 文档整改**：补写统一强制限制披露、重登修订；不改数字/预测/参数/结果，不重新评分、调参或新增模型；不是 G6 签字。
 - 没有新的 locked_test；P5 的 Test 只评分一次（test_seen=true）；P6 的干净重跑是复核性复现 reproduction_only，不是第二次锁定 Test。不得重跑唯一 Test 或调参。
 
@@ -18,6 +18,7 @@
 - 统一披露全文要点：① 2014-07—2015-12 的 18 月×16=288 行旧静安/闸北 17 统计单位口径不得用于分析，主窗 117 月/1,872 行；② 5 个 official-silent original 原值保留不插补，仅 [136] 标引、非官方月报直接值（2022-04 Changning 18.4/Hongkou 24.8/Chongming 26.1；2022-06 Hongkou 20.7；2022-07 Hongkou 20.7 µg/m³）；③ 16 区等权，非人口/面积/经济量加权，非人口暴露或官方全市统计；④ computed 为发布方重建/补齐、非直接实测，仅 v0.3 的 S1/S2 描述性补充，不替换 original，不进特征/模型/选参/Test，S1 差非预测误差、S2 CV 非监测质量/因果/预测性能。
 - 不变性：无拟合、预测、bootstrap、再评分。P5 results manifest 的 17 项输出逐项 SHA 一致；P4 原报告/validation JSON、锁、协议、prediction/8表/4图均未改；唯一 Test 仍 execution_index=1、scoring_passes=1、4 个 locked_test runs。
 - 自动测试：**65/65 OK**（61 个 P6.1 既有 + 4 个新 P6.2 契约；13.687 s）；见 [p6_2_unittest_report.md](../03_reviews/p6_2_unittest_report.md)。新契约 `tests/test_p6_2_disclosure_revision_contract.py`（SHA-256 `363d6215…`）。
+- 签字前文书更正（作者 2026-12-27T21:27:39+08:00，m04995）：`state.notes` 的“unittest新增2项”为笔误，已改“4项”；`claims.csv` 的 C-P6-008..015 八条 SCOPE 记录补全 location（原为空；其余字段未改，核心 RQ1–RQ3 不受影响）。详见 [p6_2_minor_record_correction.md](../03_reviews/p6_2_minor_record_correction.md)。两项质疑均成立；G6 仍 pending。
 - 待作者：[P6.2 审阅记录](../03_reviews/p6_2_author_review_record.md) 未填写、未代签。作者需确认四项限制披露完整、本轮只改文档、没有改数字/预测/参数/结果，并签 G6（通过／补充／不通过）。
 
 ## Phase6.1 证据摘要（保留；历史发现 DOC-P6-05-01 已由上述 P6.2 修订回应，待作者验收关闭）
