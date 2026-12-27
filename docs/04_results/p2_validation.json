@@ -1,0 +1,757 @@
+{
+  "schema_version": 1,
+  "artifact_id": "P2-DESCRIPTIVE-v1",
+  "generated_by": "scripts/p02_descriptive.py",
+  "generated_at": "2026-12-27T16:34:03+08:00",
+  "scope": "P2 RQ1/RQ2 fixed descriptive tables+figures and protocol v0.3 S1/S2 descriptive supplement; no model fitting and no read of any test prediction outcome.",
+  "protocol_version": "0.3",
+  "config_version": "p1-20261227-v0.3",
+  "inputs": {
+    "main_panel": {
+      "path": "data/processed/pm25_panel.csv",
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+      "rows": 1872
+    },
+    "config": {
+      "path": "configs/study.json",
+      "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da"
+    },
+    "protocol": {
+      "path": "docs/00_protocol/research_protocol.md",
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2"
+    },
+    "city_computed": {
+      "path": "data/raw/Shanghai_Municipal_Air_Quality_Dataset_2014_2025(computed).csv",
+      "sha256": "d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6",
+      "selected_months": 117
+    },
+    "district_computed": {
+      "path": "data/raw/Shanghai_District_Air_Quality_Dataset_2014_2025+(computed).csv",
+      "sha256": "03d0efc39ab453dfd90af2b04f0702ffd08fa82335ebcf16195d307ee5253dbc",
+      "selected_rows_2016_2024": 1728
+    }
+  },
+  "output_tables": [
+    {
+      "key": "city_monthly",
+      "path": "results/tables/rq1_city_monthly.csv",
+      "sha256": "ddb46ab8051e27535fb9bd4f38b3c93f86438cd098cbb0f29f7d35b29b2bba24",
+      "bytes": 51196,
+      "rows": 117,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "n_districts",
+        "city_mean_pm25_ugm3",
+        "trailing_12m_pm25_ugm3",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "annual_mean",
+      "path": "results/tables/rq1_annual_mean.csv",
+      "sha256": "0c5ac8950487dd7d44af60e472098ba5874f617ec45635b244e868e4951ce537",
+      "bytes": 3875,
+      "rows": 9,
+      "columns": [
+        "year",
+        "n_months",
+        "n_district_month_obs",
+        "annual_mean_pm25_ugm3",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "month_distribution_obs",
+      "path": "results/tables/rq1_month_distribution_obs.csv",
+      "sha256": "88947075f6cb99ce558be0aeee4593135837be79378949293f503fe16e487202",
+      "bytes": 738780,
+      "rows": 1728,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "natural_month",
+        "district",
+        "pm25_ugm3",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "month_distribution_summary",
+      "path": "results/tables/rq1_month_distribution_summary.csv",
+      "sha256": "acc22e4f261906cea87fb5faabe4fadaf78f73e9071bcd410854722173059285",
+      "bytes": 5441,
+      "rows": 12,
+      "columns": [
+        "natural_month",
+        "n_obs",
+        "min_pm25_ugm3",
+        "q25_pm25_ugm3",
+        "median_pm25_ugm3",
+        "mean_pm25_ugm3",
+        "q75_pm25_ugm3",
+        "max_pm25_ugm3",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "district_long_term_mean",
+      "path": "results/tables/rq1_district_long_term_mean.csv",
+      "sha256": "d9dd3876cbfc49cff759d56ba2d7dbdd4b7645bd2c3d7a187581a6f239364a3d",
+      "bytes": 6878,
+      "rows": 16,
+      "columns": [
+        "rank",
+        "district",
+        "n_months",
+        "mean_pm25_ugm3",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "monthly_dispersion",
+      "path": "results/tables/rq2_monthly_dispersion.csv",
+      "sha256": "abf787b038b8d4c84ac2d65ea1e8c64ef325f32b0bad84d7677338401ab7da38",
+      "bytes": 55855,
+      "rows": 117,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "n_districts",
+        "city_mean_pm25_ugm3",
+        "min_pm25_ugm3",
+        "max_pm25_ugm3",
+        "range_pm25_ugm3",
+        "sd_population_pm25_ugm3",
+        "cv",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "s1_monthly_comparison",
+      "path": "results/tables/s1_city_monthly_comparison.csv",
+      "sha256": "752d2afe5c18c3b3b9cc6a6657bd63ed6a87227bc7a191bdb1b134fe5e535ea6",
+      "bytes": 102076,
+      "rows": 117,
+      "columns": [
+        "date",
+        "year",
+        "month",
+        "city_computed_pm25_ugm3",
+        "district_equal_weight_pm25_ugm3",
+        "delta_city_minus_equal_weight_ugm3",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "s1_summary",
+      "path": "results/tables/s1_city_discrepancy_summary.csv",
+      "sha256": "ba9fdb673e1f3b2c687cdd6a4bbf796d43b93415112a699b78ffa1e674326443",
+      "bytes": 1030,
+      "rows": 1,
+      "columns": [
+        "n_months",
+        "mean_delta",
+        "mean_absolute_delta",
+        "root_mean_square_delta",
+        "max_absolute_delta",
+        "max_absolute_delta_date",
+        "disclosure"
+      ]
+    },
+    {
+      "key": "s2_annual_cv",
+      "path": "results/tables/s2_annual_district_cv.csv",
+      "sha256": "256687cf737fe1c610575fe77b1c3583d89693f6fffce25add5f2b51d6330764",
+      "bytes": 65680,
+      "rows": 63,
+      "columns": [
+        "year",
+        "indicator",
+        "unit",
+        "n_districts",
+        "n_months_per_district",
+        "district_mean_min",
+        "district_mean_max",
+        "district_mean_mean",
+        "sd_population",
+        "cv",
+        "disclosure"
+      ]
+    }
+  ],
+  "output_figures": [
+    {
+      "key": "rq1_monthly",
+      "path": "results/figures/rq1_city_monthly_and_trailing_12m.png",
+      "sha256": "fa30141078f85e291d73b29cf5238dede97a2184fff898d6f2b41c66d2f10de9",
+      "bytes": 162550,
+      "width": 1800,
+      "height": 1300,
+      "format": "PNG"
+    },
+    {
+      "key": "rq1_natural_month_distribution",
+      "path": "results/figures/rq1_natural_month_distribution.png",
+      "sha256": "60c91bb57867ad064072cde6bd005a69ec8e5bdfd243b927e159a727f246ad94",
+      "bytes": 187113,
+      "width": 1800,
+      "height": 1300,
+      "format": "PNG"
+    },
+    {
+      "key": "rq1_district_ranking",
+      "path": "results/figures/rq1_district_long_term_mean_ranking.png",
+      "sha256": "eb782f779805796488fc2fc16f2d58d8962b95560c8ab5d0c7966fd08a531752",
+      "bytes": 197671,
+      "width": 1800,
+      "height": 1300,
+      "format": "PNG"
+    },
+    {
+      "key": "rq2_dispersion",
+      "path": "results/figures/rq2_monthly_range_sd_cv.png",
+      "sha256": "42ae97b4d6786fd6644017ada69cf7dbaae480bfe7b1b1d01fa9219a9ebd2d53",
+      "bytes": 184545,
+      "width": 1800,
+      "height": 1300,
+      "format": "PNG"
+    },
+    {
+      "key": "s1_comparison",
+      "path": "results/figures/s1_city_computed_vs_equal_weight.png",
+      "sha256": "fdc20bcf9d95aadc8abeb8c2fe849c958bcef985decf1b17bb9a2c1c1389bc38",
+      "bytes": 218186,
+      "width": 1800,
+      "height": 1300,
+      "format": "PNG"
+    },
+    {
+      "key": "s2_cv_heatmap",
+      "path": "results/figures/s2_annual_cv_heatmap.png",
+      "sha256": "c0fa5153ed438d95b5d986ca60aac49bfe65c50be007b61fef3f689f5b7396d2",
+      "bytes": 325913,
+      "width": 1800,
+      "height": 1300,
+      "format": "PNG"
+    }
+  ],
+  "checks": [
+    {
+      "id": "PC01",
+      "check": "active protocol/config is v0.3; supplemental forecast_use=false, test_seen=false",
+      "expected": {
+        "protocol_version": "0.3",
+        "config_version_suffix": "v0.3",
+        "forecast_use": false,
+        "test_seen": false
+      },
+      "observed": {
+        "protocol_version": "0.3",
+        "config_version": "p1-20261227-v0.3",
+        "forecast_use": false,
+        "test_seen": false
+      },
+      "passed": true
+    },
+    {
+      "id": "PC02",
+      "check": "G1 main panel is byte-identical to the approved P1 artifact",
+      "expected": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+      "observed": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+      "passed": true
+    },
+    {
+      "id": "PC03",
+      "check": "city computed raw input matches frozen config SHA-256",
+      "expected": "d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6",
+      "observed": "d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6",
+      "passed": true
+    },
+    {
+      "id": "PC04",
+      "check": "district computed raw input matches frozen config SHA-256",
+      "expected": "03d0efc39ab453dfd90af2b04f0702ffd08fa82335ebcf16195d307ee5253dbc",
+      "observed": "03d0efc39ab453dfd90af2b04f0702ffd08fa82335ebcf16195d307ee5253dbc",
+      "passed": true
+    },
+    {
+      "id": "PC05",
+      "check": "main panel remains 1,872 rows = 117 months x 16 districts, no missing PM2.5",
+      "expected": {
+        "rows": 1872,
+        "months": 117,
+        "districts": 16,
+        "missing": 0
+      },
+      "observed": {
+        "rows": 1872,
+        "months": 117,
+        "districts": 16,
+        "missing": 0
+      },
+      "passed": true
+    },
+    {
+      "id": "PC06",
+      "check": "exactly the nine fixed P2 CSV table names exist",
+      "expected": [
+        "rq1_annual_mean.csv",
+        "rq1_city_monthly.csv",
+        "rq1_district_long_term_mean.csv",
+        "rq1_month_distribution_obs.csv",
+        "rq1_month_distribution_summary.csv",
+        "rq2_monthly_dispersion.csv",
+        "s1_city_discrepancy_summary.csv",
+        "s1_city_monthly_comparison.csv",
+        "s2_annual_district_cv.csv"
+      ],
+      "observed": [
+        "rq1_annual_mean.csv",
+        "rq1_city_monthly.csv",
+        "rq1_district_long_term_mean.csv",
+        "rq1_month_distribution_obs.csv",
+        "rq1_month_distribution_summary.csv",
+        "rq2_monthly_dispersion.csv",
+        "s1_city_discrepancy_summary.csv",
+        "s1_city_monthly_comparison.csv",
+        "s2_annual_district_cv.csv"
+      ],
+      "passed": true
+    },
+    {
+      "id": "PC07",
+      "check": "exactly the six fixed P2 PNG figures exist (four required RQ figures + S1 + S2)",
+      "expected": [
+        "rq1_city_monthly_and_trailing_12m.png",
+        "rq1_district_long_term_mean_ranking.png",
+        "rq1_natural_month_distribution.png",
+        "rq2_monthly_range_sd_cv.png",
+        "s1_city_computed_vs_equal_weight.png",
+        "s2_annual_cv_heatmap.png"
+      ],
+      "observed": [
+        "rq1_city_monthly_and_trailing_12m.png",
+        "rq1_district_long_term_mean_ranking.png",
+        "rq1_natural_month_distribution.png",
+        "rq2_monthly_range_sd_cv.png",
+        "s1_city_computed_vs_equal_weight.png",
+        "s2_annual_cv_heatmap.png"
+      ],
+      "passed": true
+    },
+    {
+      "id": "PC08",
+      "check": "all nine tables carry a non-empty mandatory disclosure column",
+      "expected": "no empty disclosures",
+      "observed": "0 empty",
+      "passed": true
+    },
+    {
+      "id": "PC09",
+      "check": "all table disclosures equal the central DISCLOSURE/S1/S2 constants (includes five [136]-only values, 18-month exclusion, equal weights and computed limits)",
+      "expected": "exact constant in every row of each table",
+      "observed": "exact constants present",
+      "passed": true
+    },
+    {
+      "id": "PC10",
+      "check": "disclosure contains the required source/computed and no-causal/no-model-error limits",
+      "expected": "required phrases present",
+      "observed": "required phrases present",
+      "passed": true
+    },
+    {
+      "id": "C01",
+      "check": "city_monthly has all 117 monthly equal-weight means matching direct groupby on the 16 districts",
+      "expected": "117 rows, dates 2016-01-01..2025-09-01, all means equal direct 16-district mean",
+      "observed": "117 rows; first=2016-01-01; last=2025-09-01",
+      "passed": true
+    },
+    {
+      "id": "C02",
+      "check": "trailing_12m is undefined for first 11 months (NaN, not zero) and equals mean of current+11 prior city means elsewhere",
+      "expected": "first 11 NaN, remaining 106 = rolling 12 calendar months",
+      "observed": "first11_nan=True; rolling_match=True",
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "check": "annual_mean uses exactly nine complete years 2016..2024, 192 zone-month observations per year; no 2014/2015/2025",
+      "expected": {
+        "years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "n_months": 12,
+        "n_obs": 192
+      },
+      "observed": {
+        "years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "n_months_unique": [
+          12
+        ],
+        "n_obs_unique": [
+          192
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "check": "each annual mean equals the equal-weight mean of 16 districts x 12 months from the main panel",
+      "expected": "recomputed groupby year mean",
+      "observed": "all 9 equal",
+      "passed": true
+    },
+    {
+      "id": "C05",
+      "check": "natural-month observations equal the 2016-2024 panel on all 1,728 date x district keys (144 per natural month; table is arranged natural-month-first, so compare after key sort)",
+      "expected": {
+        "rows": 1728,
+        "per_month": 144,
+        "keys_and_values": "all equal after date+district sort"
+      },
+      "observed": {
+        "rows": 1728,
+        "per_month": [
+          144
+        ],
+        "keys_values_ok": true
+      },
+      "passed": true
+    },
+    {
+      "id": "C06",
+      "check": "12 natural-month summary rows: n=144 and min/Q1/median/mean/Q3/max recomputed with linear quantiles",
+      "expected": "12 rows each n=144; all six statistics match",
+      "observed": "all 12 rows match",
+      "passed": true
+    },
+    {
+      "id": "C07",
+      "check": "district_long_term_mean has 16 districts, exactly 108 months per district, values equal 2016-2024 district means, sorted highest first",
+      "expected": "16 districts; 108 months each; descending ranks 1..16 match direct means",
+      "observed": "rows=16; sorted_desc=True; ranks=[1, 2, 3]..16",
+      "passed": true
+    },
+    {
+      "id": "C08",
+      "check": "district ranking extrema are Qingpu high and Pudong low; spread = 6.2962962963 ug/m3",
+      "expected": "rank1 Qingpu; rank16 Pudong; spread 6.296296296296296",
+      "observed": "rank1 Qingpu; rank16 Pudong; spread 6.296296296296287",
+      "passed": true
+    },
+    {
+      "id": "C09",
+      "check": "monthly_dispersion has 117 rows and all range, population SD (ddof=0), CV=SD/city mean recomputed exactly",
+      "expected": "117 rows; min/max/range/SD(ddof=0)/CV all match direct monthly district calculations",
+      "observed": "rows=117; all_formula_equal=True",
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "check": "all 117 CVs are finite and positive because every monthly city mean is positive",
+      "expected": "117 finite positive CVs",
+      "observed": "min=0.0324949731167283; max=0.1181421529529834",
+      "passed": true
+    },
+    {
+      "id": "A01",
+      "check": "S1 has exactly 117 months, same dates as city_monthly; every city computed value equals D_all city computed raw PM2.5_mean",
+      "expected": "117 rows, 2016-01..2025-09; city computed values joined exactly",
+      "observed": "rows=117; city_join_match=True",
+      "passed": true
+    },
+    {
+      "id": "A02",
+      "check": "S1 district_equal_weight_pm25_ugm3 equals the 16-district original equal-weight city mean on all 117 months",
+      "expected": "same 117 values as city_monthly.city_mean_pm25_ugm3",
+      "observed": "all equal",
+      "passed": true
+    },
+    {
+      "id": "A03",
+      "check": "S1 delta = city computed minus 16-district original equal-weight mean for every one of 117 months",
+      "expected": "delta = M[t] - C[t]",
+      "observed": "all 117 equal",
+      "passed": true
+    },
+    {
+      "id": "A04",
+      "check": "S1 one-row summary: mean delta, mean absolute delta, root mean square delta and max absolute delta equal direct calculations",
+      "expected": {
+        "n_months": 117,
+        "max_abs_date": "2016-12-01"
+      },
+      "observed": {
+        "n_months": 117,
+        "max_abs_date": "2016-12-01"
+      },
+      "passed": true
+    },
+    {
+      "id": "A05",
+      "check": "S1 sign counts reproduce 16 positive, 99 negative and 2 zero deltas; max |delta| is the 2016-12 negative gap",
+      "expected": {
+        "positive": 16,
+        "negative": 99,
+        "zero": 2,
+        "max_abs_month": "2016-12"
+      },
+      "observed": {
+        "positive": 16,
+        "negative": 99,
+        "zero": 2,
+        "largest_is_2016-12": true
+      },
+      "passed": true
+    },
+    {
+      "id": "A06",
+      "check": "both S1 tables carry the computed disclosure, non-measurement wording and the explicit 'not model forecast error' limit",
+      "expected": "required S1 disclosure text in both tables",
+      "observed": "present in both",
+      "passed": true
+    },
+    {
+      "id": "B01",
+      "check": "S2 has exactly 63 rows = 9 years x 7 indicators, 2016..2024 only, no duplicate year-indicator cell",
+      "expected": {
+        "rows": 63,
+        "years": "2016..2024",
+        "indicators": [
+          "PM2.5_mean",
+          "PM10_mean",
+          "O3_mean",
+          "NO2_mean",
+          "SO2_mean",
+          "CO_mean",
+          "AQI_Good_Rate_pct"
+        ]
+      },
+      "observed": "rows=63, combos=63",
+      "passed": true
+    },
+    {
+      "id": "B02",
+      "check": "S2 units exactly match config: CO mg/m3, AQI good-rate %, other five concentrations ug/m3",
+      "expected": {
+        "PM2.5_mean": "µg/m³",
+        "PM10_mean": "µg/m³",
+        "O3_mean": "µg/m³",
+        "NO2_mean": "µg/m³",
+        "SO2_mean": "µg/m³",
+        "CO_mean": "mg/m³",
+        "AQI_Good_Rate_pct": "%"
+      },
+      "observed": {
+        "AQI_Good_Rate_pct": "%",
+        "CO_mean": "mg/m³",
+        "NO2_mean": "µg/m³",
+        "O3_mean": "µg/m³",
+        "PM10_mean": "µg/m³",
+        "PM2.5_mean": "µg/m³",
+        "SO2_mean": "µg/m³"
+      },
+      "passed": true
+    },
+    {
+      "id": "B03",
+      "check": "each S2 cell records 16 districts and 12 months per district",
+      "expected": {
+        "n_districts": 16,
+        "n_months_per_district": 12
+      },
+      "observed": {
+        "n_districts": [
+          16
+        ],
+        "n_months_per_district": [
+          12
+        ]
+      },
+      "passed": true
+    },
+    {
+      "id": "B04",
+      "check": "every S2 cell uses 16 district annual means; each district mean averages exactly its 12 months (raw computed 2016-2024)",
+      "expected": "all year x district groups contain 12 months; min/max/mean/sd columns match raw district annual means",
+      "observed": "all_cells_match=True; months_per_district_year=[12]",
+      "passed": true
+    },
+    {
+      "id": "B05",
+      "check": "all 63 CV values equal population SD (ddof=0) divided by their 16-district annual-mean mean; no ddof=1 substitution",
+      "expected": "CV = SD(population,ddof=0) / mean of 16 district annual means",
+      "observed": "all 63 CVs equal",
+      "passed": true
+    },
+    {
+      "id": "B06",
+      "check": "S2 extrema and annual cell sets look correct: min 2020 AQI-good-rate, max 2023 NO2; both complete computed cells",
+      "expected": "min=2020 AQI_Good_Rate_pct; max=2023 NO2_mean",
+      "observed": "min=2020 AQI_Good_Rate_pct; max=2023 NO2_mean",
+      "passed": true
+    },
+    {
+      "id": "B07",
+      "check": "all 63 S2 CVs are finite and positive; disclosure states CV is relative dispersion only, not monitoring quality, causality or prediction",
+      "expected": "63 finite positive CVs; required S2 limitation wording present",
+      "observed": "63 finite positive CVs; wording present",
+      "passed": true
+    },
+    {
+      "id": "F01",
+      "check": "all six figures open as single-frame PNGs at the common 1800 x 1300 canvas",
+      "expected": "6 PNGs, 1800x1300",
+      "observed": "6 PNGs verified",
+      "passed": true
+    },
+    {
+      "id": "F02",
+      "check": "RQ1/RQ2 minimum set covers all four required chart types: monthly+trailing, natural-month distribution, district ranking, monthly range/SD/CV",
+      "expected": [
+        "rq1_monthly",
+        "rq1_natural_month_distribution",
+        "rq1_district_ranking",
+        "rq2_dispersion"
+      ],
+      "observed": [
+        "rq1_monthly",
+        "rq1_natural_month_distribution",
+        "rq1_district_ranking",
+        "rq2_dispersion"
+      ],
+      "passed": true
+    },
+    {
+      "id": "M01",
+      "check": "S1/S2 are descriptive only: forecast_use=false and test_seen=false; this run fits no model and computes no forecast metric",
+      "expected": {
+        "forecast_use": false,
+        "test_seen": false
+      },
+      "observed": {
+        "forecast_use": false,
+        "test_seen": false
+      },
+      "passed": true
+    }
+  ],
+  "check_totals": {
+    "total_checks": 36,
+    "passed": 36,
+    "failed": []
+  },
+  "summary_stats": {
+    "rq1_city_monthly": {
+      "n_months": 117,
+      "overall_mean_of_monthly_city_means": 33.201762820512826,
+      "min": {
+        "value": 12.65625,
+        "date": "2025-07-01"
+      },
+      "max": {
+        "value": 71.4375,
+        "date": "2016-01-01"
+      },
+      "trailing_12_defined": 106,
+      "trailing_12_first": {
+        "date": "2016-12-01",
+        "value": 46.989583333333336
+      },
+      "trailing_12_last": {
+        "date": "2025-09-01",
+        "value": 27.13020833333333
+      }
+    },
+    "rq1_annual": {
+      "n_years": 9,
+      "min": {
+        "year": 2022,
+        "value": 25.4828125
+      },
+      "max": {
+        "year": 2016,
+        "value": 46.989583333333336
+      }
+    },
+    "rq1_districts": {
+      "n": 16,
+      "rank1": {
+        "district": "Qingpu",
+        "mean": 37.66666666666666
+      },
+      "rank16": {
+        "district": "Pudong",
+        "mean": 31.37037037037037
+      },
+      "spread_rank1_minus_rank16": 6.296296296296287
+    },
+    "rq2_dispersion": {
+      "range_mean": 8.021367521367521,
+      "sd_pop_mean": 2.110525999088937,
+      "cv_mean": 0.06553990578540358,
+      "cv_min": 0.0324949731167283,
+      "cv_min_date": "2024-01-01",
+      "cv_max": 0.1181421529529834,
+      "cv_max_date": "2016-08-01"
+    },
+    "s1": {
+      "n": 117,
+      "mean_delta": -0.9504807692307692,
+      "mean_absolute_delta": 1.1118055555555555,
+      "root_mean_square_delta": 1.4665178983772016,
+      "max_absolute_delta": 4.1875,
+      "max_absolute_delta_date": "2016-12-01",
+      "positive_delta": 16,
+      "negative_delta": 99,
+      "zero_delta": 2
+    },
+    "s2": {
+      "n_cells": 63,
+      "cv_min": 0.0072482255236389,
+      "cv_min_year": 2020,
+      "cv_min_indicator": "AQI_Good_Rate_pct",
+      "cv_max": 0.1576730518884486,
+      "cv_max_year": 2023,
+      "cv_max_indicator": "NO2_mean"
+    }
+  },
+  "gate_assessment": {
+    "gate": "G2",
+    "outcome": "G2_PASSED",
+    "conditions": {
+      "formulas_and_equal_weight": true,
+      "complete_year_only": true,
+      "figures_match_required_set": true,
+      "S1_117_months_and_disclosure": true,
+      "S2_63_cells_complete_units_ddof0": true,
+      "no_causal_population_significance_predictive_claim_introduced": true
+    },
+    "all_conditions_passed": true,
+    "blocked": false,
+    "note": "Computational self-check only; claims/prose evidence and author-facing G2 record are documented separately in docs/04_results/rq1_rq2_findings.md and docs/01_tracking/gates/G2.md."
+  }
+}

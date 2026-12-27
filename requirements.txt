@@ -1,4 +1,5 @@
-# Pinned from the DSH bundled runtime used for the P1 run (Python 3.14.6).
+# Pinned from the DSH bundled runtime used for the P1/P2 runs (Python 3.12.14).
 pandas==3.0.1
 numpy==2.3.5
 openpyxl==3.1.5
+pillow==12.3.0

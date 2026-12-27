@@ -2,10 +2,10 @@
   "schema_version": 1,
   "plan_version": "1.0",
   "protocol_version": "0.3",
-  "updated_at": "2026-12-27T16:19:15+08:00",
+  "updated_at": "2026-12-27T16:40:39+08:00",
   "current_phase": "P2",
-  "current_task": "P2 起点已就绪：G1 通过、协议 v0.3 生效；尚未生成 RQ1/RQ2 或 S1/S2 结果",
-  "next_action": "按 P2 执行卡和协议 §3/§3.1 计算固定表图，随后写事实备忘、抽查记录并申请 G2；不得修改预测设计。",
+  "current_task": "P2 已完成并通过 G2：RQ1/RQ2 固定表图、S1/S2 描述性补充表图、事实备忘、独立抽查与验证均已落盘。",
+  "next_action": "向作者报告 P2/G2 完成并等待明确进入 P3 的指示；P3 仍为 planned/pending，不得自动开始。",
   "phases": {
     "P0": {
       "status": "done",
@@ -49,13 +49,41 @@
       ]
     },
     "P2": {
-      "status": "in_progress",
+      "status": "done",
       "effort_pct": 16,
       "gate": "G2",
-      "gate_status": "pending",
+      "gate_status": "passed",
       "entry": "G1 通过",
       "deliverable": "RQ1/RQ2 表图、v0.3 S1/S2 补充表图、事实备忘、抽查记录、G2",
-      "evidence": []
+      "evidence": [
+        "docs/00_protocol/research_protocol.md",
+        "configs/study.json",
+        "docs/01_tracking/gates/G2.md",
+        "docs/04_results/rq1_rq2_findings.md",
+        "docs/04_results/p2_validation.json",
+        "docs/04_results/p2_spot_check.md",
+        "docs/04_results/p2_spot_check.json",
+        "scripts/p02_descriptive.py",
+        "scripts/p02_spot_check.py",
+        "src/saqra/descriptive.py",
+        "src/saqra/plotting.py",
+        "tests/test_p2_descriptive.py",
+        "results/tables/rq1_city_monthly.csv",
+        "results/tables/rq1_annual_mean.csv",
+        "results/tables/rq1_month_distribution_obs.csv",
+        "results/tables/rq1_month_distribution_summary.csv",
+        "results/tables/rq1_district_long_term_mean.csv",
+        "results/tables/rq2_monthly_dispersion.csv",
+        "results/tables/s1_city_monthly_comparison.csv",
+        "results/tables/s1_city_discrepancy_summary.csv",
+        "results/tables/s2_annual_district_cv.csv",
+        "results/figures/rq1_city_monthly_and_trailing_12m.png",
+        "results/figures/rq1_natural_month_distribution.png",
+        "results/figures/rq1_district_long_term_mean_ranking.png",
+        "results/figures/rq2_monthly_range_sd_cv.png",
+        "results/figures/s1_city_computed_vs_equal_weight.png",
+        "results/figures/s2_annual_cv_heatmap.png"
+      ]
     },
     "P3": {
       "status": "planned",
@@ -111,7 +139,7 @@
     "G1-Q3 许可：作者确认公开共享及 CC BY-NC 4.0 许可依据；本地分析继续，原件与标准化 CSV 仍仅本地、不入公开 git。不得扩大为无条件再分发；署名、非商业，引用按 provenance。",
     "官方对照边界：v0.2 主窗 117 月计 1,867 个官方给值全部匹配、0 不符，另有 5 格官方未报；全表 135 月为 2,139 匹配 + 2015-01 次要镜像 16 + 5 未报；2020-03 同部门替代页，4 个月按表头重解析；2014-10 Yangpu Sources 标签异常仅在已排除段。",
     "v0.2 主窗 2016-01—2025-09；2016–2018 未进入训练目标；2016–2024 为完整年可年度/自然月比较，2025 为不完整年；P1 未做 RQ 描述/建模，开题其余引用未全部独立复核。",
-    "v0.3 补充边界：computed 仅用于已批准 S1/S2；非 PM2.5 指标含发布方重建/补全值，不得称直接实测。S1/S2 尚未执行，不得进入预测特征、模型选择或 Test。"
+    "v0.3 补充边界已实现：9个P2表、6图与事实备忘持续披露 computed 为发布方重建/补齐非直接实测；S1 是口径差非预测误差，S2 CV 无量纲非监测质量；computed 仅描述，不进特征、模型选择或 Test。"
   ],
   "signoffs": [
     {
@@ -136,5 +164,5 @@
       "status": "pending"
     }
   ],
-  "notes": "作者 2026-12-27 15:50:15 批准 v0.3 提案；v0.2 与批准版提案均已归档。v0.3 仅增加 S1/S2 描述性补充，主面板、Train/Val/Test 和模型设计不变。P1 主面板仍为 1872 行、源审计副本 2160 行，G1 保持 passed；补充源已登记 SHA-256。升级后实测 QC 46/46、unittest 11/11 通过，主面板与源审计副本 SHA 未变。作者 2026-12-27 16:19:15 批准进入 P2；当前仅完成阶段切换，尚未生成 P2 结果。"
+  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。"
 }

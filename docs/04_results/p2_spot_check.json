@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "record_id": "P2-SPOT-20261227-01",
+  "generated_at": "2026-12-27T16:38:27+08:00",
+  "protocol_version": "0.3",
+  "method": "从 original 工作簿的 16 个区—月原值直接算 C、R、range、SD(ddof=0)、CV；从全市 computed CSV 直接取 M 并算 delta；然后与正式结果表对应单元格比较。",
+  "sampling": {
+    "month_frame": "117 个月：2016-01..2025-09",
+    "seed": 20261227,
+    "random_count": 4,
+    "random_months": [
+      "2024-07",
+      "2025-09",
+      "2024-09",
+      "2023-07"
+    ],
+    "targeted_months": [
+      "2016-12",
+      "2022-04"
+    ],
+    "targeted_reason": {
+      "2016-12": "S1 最大绝对差月、首个尾随 12 月值，且已给 S1 摘要提供极端值定位",
+      "2022-04": "五个官方月报未报告但 original 保留的格中占三格；仅复核保留原值被一致纳入，不提升来源等级"
+    }
+  },
+  "sources": [
+    {
+      "path": "data\\raw\\Shanghai_Air_Quality_Dataset_2014-2025.xlsx",
+      "sha256": "693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2"
+    },
+    {
+      "path": "data\\raw\\Shanghai_Municipal_Air_Quality_Dataset_2014_2025(computed).csv",
+      "sha256": "d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6"
+    }
+  ],
+  "tolerance": 1e-12,
+  "checks": [
+    {
+      "month": "2024-07",
+      "selection": "random",
+      "values_16_original_workbook": [
+        19.0,
+        19.0,
+        19.0,
+        16.0,
+        17.0,
+        19.0,
+        18.0,
+        17.0,
+        19.0,
+        20.0,
+        21.0,
+        19.0,
+        20.0,
+        18.0,
+        21.0,
+        17.0
+      ],
+      "sum_16": 299.0,
+      "direct": {
+        "city_mean": 18.6875,
+        "trailing_12m": 30.927083333333332,
+        "range": 5.0,
+        "sd_population": 1.4017288432503627,
+        "cv": 0.0750089013110562,
+        "city_computed": 19.0,
+        "delta_s1": 0.3125
+      },
+      "published": {
+        "city_mean": 18.6875,
+        "trailing_12m": 30.927083333333332,
+        "range": 5.0,
+        "sd_population": 1.4017288432503625,
+        "cv": 0.07500890131105618,
+        "city_computed": 19.0,
+        "delta_s1": 0.3125
+      },
+      "absolute_differences": {
+        "city_mean": 0.0,
+        "trailing_12m": 0.0,
+        "range": 0.0,
+        "sd_population": 2.220446049250313e-16,
+        "cv": 1.3877787807814457e-17,
+        "city_computed": 0.0,
+        "delta_s1": 0.0
+      },
+      "max_abs_difference": 2.220446049250313e-16,
+      "within_1e-12": true,
+      "trailing_window": "2023-08..2024-07"
+    },
+    {
+      "month": "2025-09",
+      "selection": "random",
+      "values_16_original_workbook": [
+        16.1,
+        15.2,
+        15.8,
+        14.9,
+        15.7,
+        16.0,
+        15.3,
+        16.4,
+        14.7,
+        14.1,
+        17.9,
+        17.1,
+        16.2,
+        16.6,
+        16.5,
+        13.3
+      ],
+      "sum_16": 251.8,
+      "direct": {
+        "city_mean": 15.7375,
+        "trailing_12m": 27.130208333333332,
+        "range": 4.599999999999998,
+        "sd_population": 1.1067265922530278,
+        "cv": 0.07032416789534728,
+        "city_computed": 14.8,
+        "delta_s1": -0.9375
+      },
+      "published": {
+        "city_mean": 15.7375,
+        "trailing_12m": 27.130208333333332,
+        "range": 4.599999999999998,
+        "sd_population": 1.106726592253028,
+        "cv": 0.07032416789534729,
+        "city_computed": 14.8,
+        "delta_s1": -0.9375
+      },
+      "absolute_differences": {
+        "city_mean": 0.0,
+        "trailing_12m": 0.0,
+        "range": 0.0,
+        "sd_population": 2.220446049250313e-16,
+        "cv": 1.3877787807814457e-17,
+        "city_computed": 0.0,
+        "delta_s1": 0.0
+      },
+      "max_abs_difference": 2.220446049250313e-16,
+      "within_1e-12": true,
+      "trailing_window": "2024-10..2025-09"
+    },
+    {
+      "month": "2024-09",
+      "selection": "random",
+      "values_16_original_workbook": [
+        14.0,
+        14.0,
+        14.0,
+        13.0,
+        13.0,
+        14.0,
+        12.0,
+        13.0,
+        15.0,
+        14.0,
+        16.0,
+        15.0,
+        15.0,
+        15.0,
+        18.0,
+        13.0
+      ],
+      "sum_16": 228.0,
+      "direct": {
+        "city_mean": 14.25,
+        "trailing_12m": 30.671875,
+        "range": 6.0,
+        "sd_population": 1.3919410907075054,
+        "cv": 0.09768007654087757,
+        "city_computed": 14.0,
+        "delta_s1": -0.25
+      },
+      "published": {
+        "city_mean": 14.25,
+        "trailing_12m": 30.671875,
+        "range": 6.0,
+        "sd_population": 1.3919410907075056,
+        "cv": 0.09768007654087758,
+        "city_computed": 14.0,
+        "delta_s1": -0.25
+      },
+      "absolute_differences": {
+        "city_mean": 0.0,
+        "trailing_12m": 0.0,
+        "range": 0.0,
+        "sd_population": 2.220446049250313e-16,
+        "cv": 1.3877787807814457e-17,
+        "city_computed": 0.0,
+        "delta_s1": 0.0
+      },
+      "max_abs_difference": 2.220446049250313e-16,
+      "within_1e-12": true,
+      "trailing_window": "2023-10..2024-09"
+    },
+    {
+      "month": "2023-07",
+      "selection": "random",
+      "values_16_original_workbook": [
+        20.0,
+        18.0,
+        18.0,
+        17.0,
+        18.0,
+        18.0,
+        19.0,
+        18.0,
+        21.0,
+        18.0,
+        19.0,
+        17.0,
+        21.0,
+        17.0,
+        19.0,
+        17.0
+      ],
+      "sum_16": 295.0,
+      "direct": {
+        "city_mean": 18.4375,
+        "trailing_12m": 26.432291666666668,
+        "range": 4.0,
+        "sd_population": 1.27322179921646,
+        "cv": 0.06905609758462156,
+        "city_computed": 18.0,
+        "delta_s1": -0.4375
+      },
+      "published": {
+        "city_mean": 18.4375,
+        "trailing_12m": 26.432291666666668,
+        "range": 4.0,
+        "sd_population": 1.2732217992164603,
+        "cv": 0.06905609758462157,
+        "city_computed": 18.0,
+        "delta_s1": -0.4375
+      },
+      "absolute_differences": {
+        "city_mean": 0.0,
+        "trailing_12m": 0.0,
+        "range": 0.0,
+        "sd_population": 2.220446049250313e-16,
+        "cv": 1.3877787807814457e-17,
+        "city_computed": 0.0,
+        "delta_s1": 0.0
+      },
+      "max_abs_difference": 2.220446049250313e-16,
+      "within_1e-12": true,
+      "trailing_window": "2022-08..2023-07"
+    },
+    {
+      "month": "2016-12",
+      "selection": "targeted",
+      "values_16_original_workbook": [
+        60.0,
+        62.0,
+        60.0,
+        61.0,
+        61.0,
+        59.0,
+        58.0,
+        63.0,
+        64.0,
+        55.0,
+        71.0,
+        64.0,
+        67.0,
+        61.0,
+        72.0,
+        57.0
+      ],
+      "sum_16": 995.0,
+      "direct": {
+        "city_mean": 62.1875,
+        "trailing_12m": 46.989583333333336,
+        "range": 17.0,
+        "sd_population": 4.503037169511262,
+        "cv": 0.07241064795193988,
+        "city_computed": 58.0,
+        "delta_s1": -4.1875
+      },
+      "published": {
+        "city_mean": 62.1875,
+        "trailing_12m": 46.989583333333336,
+        "range": 17.0,
+        "sd_population": 4.503037169511263,
+        "cv": 0.07241064795193991,
+        "city_computed": 58.0,
+        "delta_s1": -4.1875
+      },
+      "absolute_differences": {
+        "city_mean": 0.0,
+        "trailing_12m": 0.0,
+        "range": 0.0,
+        "sd_population": 8.881784197001252e-16,
+        "cv": 2.7755575615628914e-17,
+        "city_computed": 0.0,
+        "delta_s1": 0.0
+      },
+      "max_abs_difference": 8.881784197001252e-16,
+      "within_1e-12": true,
+      "trailing_window": "2016-01..2016-12"
+    },
+    {
+      "month": "2022-04",
+      "selection": "targeted",
+      "values_16_original_workbook": [
+        24.0,
+        25.0,
+        24.0,
+        18.4,
+        23.0,
+        24.8,
+        24.0,
+        24.0,
+        24.0,
+        22.0,
+        26.0,
+        25.0,
+        27.0,
+        24.0,
+        26.0,
+        26.1
+      ],
+      "sum_16": 387.3,
+      "direct": {
+        "city_mean": 24.20625,
+        "trailing_12m": 27.407812500000002,
+        "range": 8.600000000000001,
+        "sd_population": 1.9321195453439215,
+        "cv": 0.07981903621353664,
+        "city_computed": 24.0,
+        "delta_s1": -0.2062500000000007
+      },
+      "published": {
+        "city_mean": 24.20625,
+        "trailing_12m": 27.407812500000002,
+        "range": 8.600000000000001,
+        "sd_population": 1.932119545343921,
+        "cv": 0.07981903621353663,
+        "city_computed": 24.0,
+        "delta_s1": -0.2062500000000007
+      },
+      "absolute_differences": {
+        "city_mean": 0.0,
+        "trailing_12m": 0.0,
+        "range": 0.0,
+        "sd_population": 4.440892098500626e-16,
+        "cv": 1.3877787807814457e-17,
+        "city_computed": 0.0,
+        "delta_s1": 0.0
+      },
+      "max_abs_difference": 4.440892098500626e-16,
+      "within_1e-12": true,
+      "trailing_window": "2021-05..2022-04"
+    }
+  ],
+  "summary": {
+    "months_checked": 6,
+    "random_months": 4,
+    "targeted_months": 2,
+    "numeric_fields_compared": 7,
+    "comparisons": 42,
+    "all_within_tolerance": true,
+    "max_abs_difference": 8.881784197001252e-16,
+    "discrepancies": 0,
+    "data_modified": false
+  },
+  "notes": [
+    "这是定向抽查，不是对抽样误差的推断，也不作显著性检验。",
+    "2022-04 的 C=24.20625 包含 2022-04 Changning 18.4、Hongkou 24.8、Chongming 26.1；这三格仅 [136] 标引、非官方月报直接值。复核不改变该来源限制。",
+    "2016-12 的 R=46.989583333333336 是第一个有定义的尾随 12 月值；前 11 个月保持空白不补 0。"
+  ]
+}
