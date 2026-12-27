@@ -1,0 +1,371 @@
+{
+  "schema_version": "P6.2-DISCLOSURE-REVISION-v1",
+  "revision_id": "P6.2-DOC-001",
+  "generated_at": "2026-12-27T21:07:04+08:00",
+  "phase": "P6.2",
+  "protocol_version": "0.3",
+  "status": "remediation_completed_pending_author_G6_review",
+  "authorization": {
+    "granted_by": "author",
+    "authorized_at": "2026-12-27T21:04:08+08:00",
+    "message_ref": "m04739",
+    "scope": "补写并统一强制限制披露、重登修订；不改数字、预测、参数、结果文件；不重新评分、调参或新增模型。"
+  },
+  "finding": {
+    "id": "DOC-P6-05-01",
+    "prior_status": "open_at_P6.1",
+    "source_report": "docs/03_reviews/independent_verification.md",
+    "source_section": "§8.2/§9.1",
+    "summary": "P5报告缺四项强制限制披露；RQ3缺旧区划18月/288行明说；P4报告亦被提醒。",
+    "numeric_or_structural_discrepancy": false
+  },
+  "changed_documents": [
+    {
+      "path": "docs/04_results/p5_validation_report.md",
+      "before": {
+        "bytes": 10301,
+        "sha256": "2b69922022062bad28b197056777877750e0ea7b48ab29f6150afdc9ba0cfc93"
+      },
+      "after": {
+        "bytes": 12014,
+        "sha256": "8764bced2e909959bd4eda34a416ae7f3ba8b853a7af3594cfe6253b36faac3e"
+      }
+    },
+    {
+      "path": "docs/04_results/rq3_findings.md",
+      "before": {
+        "bytes": 9036,
+        "sha256": "e761bfe6fb8f4a5340ef333030e27499b715c23d0b00bfdfa06c802b6cc34096"
+      },
+      "after": {
+        "bytes": 9689,
+        "sha256": "3dbffc2e14baba95d03162b91b837eb0129402b397c44c66d563ea58944009da"
+      }
+    }
+  ],
+  "new_document_for_blocked_original": "docs/04_results/p4_validation_report_addendum.md",
+  "why_addendum": "p4_validation_report.md 与其 p4_validation.json 已在作者确认的 test_lock_v1.json file_fingerprints 及 p4_validation.json.outputs 中冻结；只增同口径补遗，原文逐字节不改。",
+  "preserved_documents": {
+    "p4_validation_report": {
+      "path": "docs/04_results/p4_validation_report.md",
+      "before_sha256": "fef45c9e3852306da8597f0145ebaa5add6fc1474badd58717bf2d902df2a1f1",
+      "after_sha256": "fef45c9e3852306da8597f0145ebaa5add6fc1474badd58717bf2d902df2a1f1",
+      "bytes": 3220,
+      "unchanged": true
+    },
+    "p4_validation_json": {
+      "path": "docs/04_results/p4_validation.json",
+      "before_sha256": "b82e0b120b7b22ea55437df17adab69fa5539e3c1d1a7518a2abfc78a8d76687",
+      "after_sha256": "b82e0b120b7b22ea55437df17adab69fa5539e3c1d1a7518a2abfc78a8d76687",
+      "bytes": 30796,
+      "unchanged": true
+    },
+    "test_lock_v1_json": {
+      "path": "docs/00_protocol/test_lock_v1.json",
+      "sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+      "unchanged": true
+    },
+    "research_protocol": {
+      "path": "docs/00_protocol/research_protocol.md",
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+      "unchanged": true
+    }
+  },
+  "disclosure_checks": [
+    {
+      "id": "D01_old_boundary_excluded",
+      "category": "旧区划断点",
+      "key_terms": [
+        "2014-07—2015-12",
+        "18 月/288 行",
+        "17 个统计单位",
+        "117 月/1,872 行"
+      ],
+      "results": {
+        "docs/04_results/p5_validation_report.md": [
+          "2014-07—2015-12",
+          "18 月/288 行",
+          "17 个统计单位",
+          "117 月/1,872 行"
+        ],
+        "docs/04_results/rq3_findings.md": [
+          "2014-07—2015-12",
+          "18 月/288 行",
+          "17 个统计单位",
+          "117 月/1,872 行"
+        ],
+        "docs/04_results/p4_validation_report_addendum.md": [
+          "2014-07—2015-12",
+          "18 月/288 行",
+          "17 个统计单位",
+          "117 月/1,872 行"
+        ]
+      }
+    },
+    {
+      "id": "D02_five_official_silent",
+      "category": "5个官方静默值",
+      "key_terms": [
+        "2022-04 Changning 18.4",
+        "Hongkou 24.8",
+        "Chongming 26.1",
+        "2022-06 Hongkou 20.7",
+        "2022-07 Hongkou 20.7",
+        "仅 [136] 标引",
+        "非官方月报直接值"
+      ],
+      "results": {
+        "docs/04_results/p5_validation_report.md": [
+          "2022-04 Changning 18.4",
+          "Hongkou 24.8",
+          "Chongming 26.1",
+          "2022-06 Hongkou 20.7",
+          "2022-07 Hongkou 20.7",
+          "仅 [136] 标引",
+          "非官方月报直接值"
+        ],
+        "docs/04_results/rq3_findings.md": [
+          "2022-04 Changning 18.4",
+          "Hongkou 24.8",
+          "Chongming 26.1",
+          "2022-06 Hongkou 20.7",
+          "2022-07 Hongkou 20.7",
+          "仅 [136] 标引",
+          "非官方月报直接值"
+        ],
+        "docs/04_results/p4_validation_report_addendum.md": [
+          "2022-04 Changning 18.4",
+          "Hongkou 24.8",
+          "Chongming 26.1",
+          "2022-06 Hongkou 20.7",
+          "2022-07 Hongkou 20.7",
+          "仅 [136] 标引",
+          "非官方月报直接值"
+        ]
+      }
+    },
+    {
+      "id": "D03_equal_weight_16",
+      "category": "16区等权与非人口加权",
+      "key_terms": [
+        "等权",
+        "不是人口",
+        "人口暴露"
+      ],
+      "results": {
+        "docs/04_results/p5_validation_report.md": [
+          "等权",
+          "不是人口",
+          "人口暴露"
+        ],
+        "docs/04_results/rq3_findings.md": [
+          "等权",
+          "不是人口",
+          "人口暴露"
+        ],
+        "docs/04_results/p4_validation_report_addendum.md": [
+          "等权",
+          "不是人口",
+          "人口暴露"
+        ]
+      }
+    },
+    {
+      "id": "D04_computed_limit",
+      "category": "computed非实测/不进模型",
+      "key_terms": [
+        "computed",
+        "重建/补齐",
+        "非直接实测",
+        "不进入"
+      ],
+      "results": {
+        "docs/04_results/p5_validation_report.md": [
+          "computed",
+          "重建/补齐",
+          "非直接实测",
+          "不进入"
+        ],
+        "docs/04_results/rq3_findings.md": [
+          "computed",
+          "重建/补齐",
+          "非直接实测",
+          "不进入"
+        ],
+        "docs/04_results/p4_validation_report_addendum.md": [
+          "computed",
+          "重建/补齐",
+          "非直接实测",
+          "不进入"
+        ]
+      }
+    }
+  ],
+  "disclosure_checks_all_pass": true,
+  "numerical_immutability": {
+    "method": "rehash all 17 P5 result-manifest outputs and compare to p5_locked_test_results.json",
+    "protected_outputs_count": 17,
+    "protected_outputs_matched": 17,
+    "protected_outputs_changed": [],
+    "protected_outputs": [
+      {
+        "path": "results/predictions/locked_test_predictions.csv",
+        "sha256": "739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef",
+        "bytes": 133364,
+        "exists": true,
+        "observed_sha256": "739c39a866d0c9818267ad07a555960ae7c0ff4dfcae93cbc3967b6b34eafeef",
+        "match": true
+      },
+      {
+        "path": "results/rq3/tables/p5_overall_metrics.csv",
+        "sha256": "ab1840ae737dc0650d27e23fc8c46d1a172907249cc82f409f741c00b4237e36",
+        "bytes": 413,
+        "exists": true,
+        "observed_sha256": "ab1840ae737dc0650d27e23fc8c46d1a172907249cc82f409f741c00b4237e36",
+        "match": true
+      },
+      {
+        "path": "results/rq3/tables/p5_comparisons.csv",
+        "sha256": "6f0abf44ad720aa6759c2fd83edc2e4f9927e4db1d33792b6201f4b06e111717",
+        "bytes": 1395,
+        "exists": true,
+        "observed_sha256": "6f0abf44ad720aa6759c2fd83edc2e4f9927e4db1d33792b6201f4b06e111717",
+        "match": true
+      },
+      {
+        "path": "results/rq3/tables/p5_metrics_by_district.csv",
+        "sha256": "e5691c3700170a7bd1023893886e0c11e71a516b6896606b01042ab28299380c",
+        "bytes": 6161,
+        "exists": true,
+        "observed_sha256": "e5691c3700170a7bd1023893886e0c11e71a516b6896606b01042ab28299380c",
+        "match": true
+      },
+      {
+        "path": "results/rq3/tables/p5_metrics_by_natural_month.csv",
+        "sha256": "28dfaa1905a764078f34d5f41c1cc6fe0260e85349c38554460bb74cdb58856e",
+        "bytes": 4369,
+        "exists": true,
+        "observed_sha256": "28dfaa1905a764078f34d5f41c1cc6fe0260e85349c38554460bb74cdb58856e",
+        "match": true
+      },
+      {
+        "path": "results/rq3/tables/p5_stability_summary.csv",
+        "sha256": "ba952acba57e04c2313e1f3987899715ac045a1733dd6b9124ddbd681b6757a6",
+        "bytes": 2031,
+        "exists": true,
+        "observed_sha256": "ba952acba57e04c2313e1f3987899715ac045a1733dd6b9124ddbd681b6757a6",
+        "match": true
+      },
+      {
+        "path": "results/rq3/tables/p5_stability_method_replicates.csv",
+        "sha256": "4042f9461cb07011f03c02cd035e90d7d24b6b975592a79b228fdadb0706c400",
+        "bytes": 1178949,
+        "exists": true,
+        "observed_sha256": "4042f9461cb07011f03c02cd035e90d7d24b6b975592a79b228fdadb0706c400",
+        "match": true
+      },
+      {
+        "path": "results/rq3/tables/p5_stability_comparison_replicates.csv",
+        "sha256": "a4f5b69b3e599d5b2e7e6d4ed7074e2ab2fe6b895220d2232357372a865e6beb",
+        "bytes": 2069246,
+        "exists": true,
+        "observed_sha256": "a4f5b69b3e599d5b2e7e6d4ed7074e2ab2fe6b895220d2232357372a865e6beb",
+        "match": true
+      },
+      {
+        "path": "results/rq3/tables/p5_stability_block_starts.csv",
+        "sha256": "611eacbad13431e509cd15f92e33c84a1dbfa716344d9d19a27e73a15cc8b1de",
+        "bytes": 392561,
+        "exists": true,
+        "observed_sha256": "611eacbad13431e509cd15f92e33c84a1dbfa716344d9d19a27e73a15cc8b1de",
+        "match": true
+      },
+      {
+        "path": "results/rq3/figures/p5_overall_error.png",
+        "sha256": "50e0a0e47deaae3397b6fba19f503cdf3e7b06320ab6ee7fc360b463adae078e",
+        "bytes": 163721,
+        "exists": true,
+        "observed_sha256": "50e0a0e47deaae3397b6fba19f503cdf3e7b06320ab6ee7fc360b463adae078e",
+        "match": true
+      },
+      {
+        "path": "results/rq3/figures/p5_stability_ranges.png",
+        "sha256": "1baa4af8b318f0c5195ed7787463324f2dd85199a2958f9ffe8bbd298d6874a8",
+        "bytes": 182033,
+        "exists": true,
+        "observed_sha256": "1baa4af8b318f0c5195ed7787463324f2dd85199a2958f9ffe8bbd298d6874a8",
+        "match": true
+      },
+      {
+        "path": "results/rq3/figures/p5_district_errors.png",
+        "sha256": "58bf1e57220ae8c49ffc9eaf80c48b47317f58c50e6c3084f92c90f7869d1cb1",
+        "bytes": 272125,
+        "exists": true,
+        "observed_sha256": "58bf1e57220ae8c49ffc9eaf80c48b47317f58c50e6c3084f92c90f7869d1cb1",
+        "match": true
+      },
+      {
+        "path": "results/rq3/figures/p5_month_errors.png",
+        "sha256": "7ec5d64dd75b3127b2de8bc4cd04aa273dadbb05cca83fbbd0211ebfe811171e",
+        "bytes": 188384,
+        "exists": true,
+        "observed_sha256": "7ec5d64dd75b3127b2de8bc4cd04aa273dadbb05cca83fbbd0211ebfe811171e",
+        "match": true
+      },
+      {
+        "path": "docs/04_results/p5_leakage_recheck.json",
+        "sha256": "9301cd30018ef38722490d7ea8864b58f7e4c52ed22d1f55538dbaff060986e5",
+        "bytes": 23230,
+        "exists": true,
+        "observed_sha256": "9301cd30018ef38722490d7ea8864b58f7e4c52ed22d1f55538dbaff060986e5",
+        "match": true
+      },
+      {
+        "path": "docs/04_results/p5_locked_test_execution.json",
+        "sha256": "bb00243d390775df72eec98a6cfff76deed8106892925bddf1b8a9e0107abfb9",
+        "bytes": 6481,
+        "exists": true,
+        "observed_sha256": "bb00243d390775df72eec98a6cfff76deed8106892925bddf1b8a9e0107abfb9",
+        "match": true
+      },
+      {
+        "path": "experiments/p5_locked_test_attempt.json",
+        "sha256": "f1bba88bfb4e2ef77986529c23985462f7cacd09a2a0741e8af1af3dff28f6bd",
+        "bytes": 1042,
+        "exists": true,
+        "observed_sha256": "f1bba88bfb4e2ef77986529c23985462f7cacd09a2a0741e8af1af3dff28f6bd",
+        "match": true
+      },
+      {
+        "path": "docs/04_results/p5_postcheck_recovery.json",
+        "sha256": "de8288dd59b4482e8b8e0d808e11da585b595fe962c58d4fde91ae904aa3db3f",
+        "bytes": 4468,
+        "exists": true,
+        "observed_sha256": "de8288dd59b4482e8b8e0d808e11da585b595fe962c58d4fde91ae904aa3db3f",
+        "match": true
+      }
+    ],
+    "additional_unchanged": [
+      "docs/04_results/p4_validation.json",
+      "docs/04_results/p4_validation_report.md",
+      "docs/00_protocol/test_lock_v1.json",
+      "docs/00_protocol/research_protocol.md"
+    ],
+    "numerical_prediction_parameter_result_files_modified": false,
+    "new_locked_test_scoring_passes": 0,
+    "new_model_fits": 0,
+    "new_bootstrap_runs": 0
+  },
+  "gate": {
+    "G6": "pending",
+    "G6_passed": false,
+    "author_signed": false,
+    "author_required_for_G6": true,
+    "phase_6_2_started": true,
+    "phase_6_2_remediation_complete": true,
+    "p7_started": false,
+    "test_seen": true,
+    "locked_test_execution_index": 1
+  },
+  "boundary": "本文件仅为P6.2文档合规整改与登记；不是G6通过或作者签字，不进入P7，不重新评分。"
+}
