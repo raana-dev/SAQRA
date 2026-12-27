@@ -1,0 +1,8 @@
+{
+  "estimator": "LinearRegression",
+  "fit_intercept": true,
+  "library": "scikit-learn",
+  "method_id": "ols",
+  "n_features": 31,
+  "regularization": null
+}

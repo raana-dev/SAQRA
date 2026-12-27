@@ -1,0 +1,12 @@
+{
+  "candidate_id": "historical_same_month_mean",
+  "mae": 3.9009114583333333,
+  "method_id": "historical_same_month_mean",
+  "n": 192,
+  "n_districts": 16,
+  "n_val_months": 12,
+  "rmse": 4.615248376645075,
+  "split": "Val",
+  "test_evaluated": false,
+  "validation_only": true
+}

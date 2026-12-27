@@ -1,0 +1,16 @@
+{
+  "branch": "main",
+  "dirty": true,
+  "head": "81d6d877e6853ec43ee46ed3205e23ffd9ac2e84",
+  "note": "wip=true means the worktree had unstaged/uncommitted changes at launch; validation runs are not locked-test runs.",
+  "porcelain": [
+    "?? configs/p4_validation.json",
+    "?? docs/04_results/p4_leakage_recheck.json",
+    "?? scripts/_tmp_p4_dry.py",
+    "?? scripts/p04_validate_models.py",
+    "?? src/saqra/experiment_log.py",
+    "?? src/saqra/modeling.py"
+  ],
+  "porcelain_sha256": "154c42e8a946ee6b0728fe62350d12084f93b3231d8167a14a388882862215e6",
+  "wip": true
+}

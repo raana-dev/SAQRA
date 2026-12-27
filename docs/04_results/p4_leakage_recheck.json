@@ -1,0 +1,847 @@
+{
+  "artifact_id": "P4-LEAKAGE-RECHECK-v1",
+  "check_totals": {
+    "failed": [],
+    "passed": 27,
+    "total_checks": 27
+  },
+  "checks": [
+    {
+      "check": "Locked main panel shape and window match config D_all.",
+      "expected": {
+        "districts": 16,
+        "end": "2025-09-01",
+        "missing_cells": 0,
+        "months": 117,
+        "rows": 1872,
+        "start": "2016-01-01"
+      },
+      "id": "S01",
+      "observed": {
+        "districts": 16,
+        "end": "2025-09-01",
+        "missing_cells": 0,
+        "months": 117,
+        "rows": 1872,
+        "start": "2016-01-01"
+      },
+      "passed": true
+    },
+    {
+      "check": "Dataset columns and their order exactly equal the P3 contract (35 columns: 3 identity/target + 31 features + split).",
+      "expected": [
+        "target_date",
+        "district",
+        "y",
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag12",
+        "mean_lag1_3",
+        "month_02",
+        "month_03",
+        "month_04",
+        "month_05",
+        "month_06",
+        "month_07",
+        "month_08",
+        "month_09",
+        "month_10",
+        "month_11",
+        "month_12",
+        "district_Changning",
+        "district_Chongming",
+        "district_Fengxian",
+        "district_Hongkou",
+        "district_Huangpu",
+        "district_Jiading",
+        "district_Jingan",
+        "district_Jinshan",
+        "district_Minhang",
+        "district_Pudong",
+        "district_Putuo",
+        "district_Qingpu",
+        "district_Songjiang",
+        "district_Xuhui",
+        "district_Yangpu",
+        "split"
+      ],
+      "id": "S02",
+      "observed": [
+        "target_date",
+        "district",
+        "y",
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag12",
+        "mean_lag1_3",
+        "month_02",
+        "month_03",
+        "month_04",
+        "month_05",
+        "month_06",
+        "month_07",
+        "month_08",
+        "month_09",
+        "month_10",
+        "month_11",
+        "month_12",
+        "district_Changning",
+        "district_Chongming",
+        "district_Fengxian",
+        "district_Hongkou",
+        "district_Huangpu",
+        "district_Jiading",
+        "district_Jingan",
+        "district_Jinshan",
+        "district_Minhang",
+        "district_Pudong",
+        "district_Putuo",
+        "district_Qingpu",
+        "district_Songjiang",
+        "district_Xuhui",
+        "district_Yangpu",
+        "split"
+      ],
+      "passed": true
+    },
+    {
+      "check": "Feature-list is exactly the five allowed lag features plus 11 month and 15 district dummies; no more, no fewer.",
+      "expected": [
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag12",
+        "mean_lag1_3",
+        "month_02",
+        "month_03",
+        "month_04",
+        "month_05",
+        "month_06",
+        "month_07",
+        "month_08",
+        "month_09",
+        "month_10",
+        "month_11",
+        "month_12",
+        "district_Changning",
+        "district_Chongming",
+        "district_Fengxian",
+        "district_Hongkou",
+        "district_Huangpu",
+        "district_Jiading",
+        "district_Jingan",
+        "district_Jinshan",
+        "district_Minhang",
+        "district_Pudong",
+        "district_Putuo",
+        "district_Qingpu",
+        "district_Songjiang",
+        "district_Xuhui",
+        "district_Yangpu"
+      ],
+      "id": "S03",
+      "observed": [
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag12",
+        "mean_lag1_3",
+        "month_02",
+        "month_03",
+        "month_04",
+        "month_05",
+        "month_06",
+        "month_07",
+        "month_08",
+        "month_09",
+        "month_10",
+        "month_11",
+        "month_12",
+        "district_Changning",
+        "district_Chongming",
+        "district_Fengxian",
+        "district_Hongkou",
+        "district_Huangpu",
+        "district_Jiading",
+        "district_Jingan",
+        "district_Jinshan",
+        "district_Minhang",
+        "district_Pudong",
+        "district_Putuo",
+        "district_Qingpu",
+        "district_Songjiang",
+        "district_Xuhui",
+        "district_Yangpu"
+      ],
+      "passed": true
+    },
+    {
+      "check": "No year, other pollutant, AQI, weather, computed, S1/S2, or other extra feature is present.",
+      "expected": {
+        "extra_columns": [],
+        "forbidden_features": []
+      },
+      "id": "S04",
+      "observed": {
+        "extra_columns": [],
+        "forbidden_features": []
+      },
+      "passed": true
+    },
+    {
+      "check": "Target rows: 1,296 = 81 consecutive months x 16 districts; each month has 16 rows and each district has 81 rows.",
+      "expected": {
+        "districts": 16,
+        "max_rows_per_district": 81,
+        "max_rows_per_month": 16,
+        "min_rows_per_district": 81,
+        "min_rows_per_month": 16,
+        "months": 81,
+        "rows": 1296
+      },
+      "id": "B01",
+      "observed": {
+        "districts": 16,
+        "max_rows_per_district": 81,
+        "max_rows_per_month": 16,
+        "min_rows_per_district": 81,
+        "min_rows_per_month": 16,
+        "months": 81,
+        "rows": 1296
+      },
+      "passed": true
+    },
+    {
+      "check": "Target months are exactly 2019-01 through 2025-09 with no gaps.",
+      "expected": [
+        "2019-01",
+        "2019-02",
+        "2019-03",
+        "2019-04",
+        "2019-05",
+        "2019-06",
+        "2019-07",
+        "2019-08",
+        "2019-09",
+        "2019-10",
+        "2019-11",
+        "2019-12",
+        "2020-01",
+        "2020-02",
+        "2020-03",
+        "2020-04",
+        "2020-05",
+        "2020-06",
+        "2020-07",
+        "2020-08",
+        "2020-09",
+        "2020-10",
+        "2020-11",
+        "2020-12",
+        "2021-01",
+        "2021-02",
+        "2021-03",
+        "2021-04",
+        "2021-05",
+        "2021-06",
+        "2021-07",
+        "2021-08",
+        "2021-09",
+        "2021-10",
+        "2021-11",
+        "2021-12",
+        "2022-01",
+        "2022-02",
+        "2022-03",
+        "2022-04",
+        "2022-05",
+        "2022-06",
+        "2022-07",
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-11",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+      ],
+      "id": "B02",
+      "observed": [
+        "2019-01",
+        "2019-02",
+        "2019-03",
+        "2019-04",
+        "2019-05",
+        "2019-06",
+        "2019-07",
+        "2019-08",
+        "2019-09",
+        "2019-10",
+        "2019-11",
+        "2019-12",
+        "2020-01",
+        "2020-02",
+        "2020-03",
+        "2020-04",
+        "2020-05",
+        "2020-06",
+        "2020-07",
+        "2020-08",
+        "2020-09",
+        "2020-10",
+        "2020-11",
+        "2020-12",
+        "2021-01",
+        "2021-02",
+        "2021-03",
+        "2021-04",
+        "2021-05",
+        "2021-06",
+        "2021-07",
+        "2021-08",
+        "2021-09",
+        "2021-10",
+        "2021-11",
+        "2021-12",
+        "2022-01",
+        "2022-02",
+        "2022-03",
+        "2022-04",
+        "2022-05",
+        "2022-06",
+        "2022-07",
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-11",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09"
+      ],
+      "passed": true
+    },
+    {
+      "check": "The target_date x district key is unique (1,296 unique rows).",
+      "expected": {
+        "duplicate_rows": 0,
+        "unique_keys": 1296
+      },
+      "id": "B03",
+      "observed": {
+        "duplicate_rows": 0,
+        "unique_keys": 1296
+      },
+      "passed": true
+    },
+    {
+      "check": "Split row counts are fixed: Train 768, Val 192, Test 336.",
+      "expected": {
+        "Test": 336,
+        "Train": 768,
+        "Val": 192
+      },
+      "id": "B04",
+      "observed": {
+        "Test": 336,
+        "Train": 768,
+        "Val": 192
+      },
+      "passed": true
+    },
+    {
+      "check": "Each split has the configured monthly boundaries and size: Train 48 months/768, Val 12/192, Test 21/336.",
+      "expected": {
+        "Test": {
+          "end": "2025-09-01",
+          "months": 21,
+          "rows": 336,
+          "start": "2024-01-01"
+        },
+        "Train": {
+          "end": "2022-12-01",
+          "months": 48,
+          "rows": 768,
+          "start": "2019-01-01"
+        },
+        "Val": {
+          "end": "2023-12-01",
+          "months": 12,
+          "rows": 192,
+          "start": "2023-01-01"
+        }
+      },
+      "id": "B05",
+      "observed": {
+        "Test": {
+          "end": "2025-09-01",
+          "months": 21,
+          "rows": 336,
+          "start": "2024-01-01"
+        },
+        "Train": {
+          "end": "2022-12-01",
+          "months": 48,
+          "rows": 768,
+          "start": "2019-01-01"
+        },
+        "Val": {
+          "end": "2023-12-01",
+          "months": 12,
+          "rows": 192,
+          "start": "2023-01-01"
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "Never split the same target month's 16 districts across different splits.",
+      "expected": {
+        "mixed_split_months": 0
+      },
+      "id": "B06",
+      "observed": {
+        "mixed_split_months": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "Row order is target_date ascending then config district_order; no random shuffle.",
+      "expected": {
+        "row_sequence_matches_contract": true,
+        "rows": 1296
+      },
+      "id": "B07",
+      "observed": {
+        "row_sequence_matches_contract": true,
+        "rows": 1296
+      },
+      "passed": true
+    },
+    {
+      "check": "No missing cells, no nonfinite feature/target values, all numeric columns numeric.",
+      "expected": {
+        "all_numeric_finite": true,
+        "missing_cells": 0,
+        "non_numeric_columns": []
+      },
+      "id": "B08",
+      "observed": {
+        "all_numeric_finite": true,
+        "missing_cells": 0,
+        "non_numeric_columns": []
+      },
+      "passed": true
+    },
+    {
+      "check": "Target y equals the same district original PM2.5 monthly mean at target_date for all 1,296 rows.",
+      "expected": {
+        "max_abs_diff": 0.0,
+        "missing_lookups": 0,
+        "value_mismatches": 0
+      },
+      "id": "B09",
+      "observed": {
+        "max_abs_diff": 0.0,
+        "missing_lookups": 0,
+        "value_mismatches": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "No target date belongs to two splits and every split is contiguous by configured boundaries.",
+      "expected": {
+        "mixed_split_months": 0,
+        "split_boundary_violations": 0
+      },
+      "id": "B10",
+      "observed": {
+        "mixed_split_months": 0,
+        "split_boundary_violations": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "lag1 equals same-district panel PM2.5 at target month minus 1 months for all rows.",
+      "expected": {
+        "all_source_dates_strictly_before_target": true,
+        "missing_source_lookups": 0,
+        "offset_months": 1,
+        "value_mismatches": 0
+      },
+      "id": "L02",
+      "observed": {
+        "all_source_dates_strictly_before_target": true,
+        "max_abs_diff": 0.0,
+        "missing_source_lookups": 0,
+        "offset_months": 1,
+        "rows_checked": 1296,
+        "source_date_max": "2025-08-01",
+        "source_date_min": "2018-12-01",
+        "value_mismatches": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "lag2 equals same-district panel PM2.5 at target month minus 2 months for all rows.",
+      "expected": {
+        "all_source_dates_strictly_before_target": true,
+        "missing_source_lookups": 0,
+        "offset_months": 2,
+        "value_mismatches": 0
+      },
+      "id": "L03",
+      "observed": {
+        "all_source_dates_strictly_before_target": true,
+        "max_abs_diff": 0.0,
+        "missing_source_lookups": 0,
+        "offset_months": 2,
+        "rows_checked": 1296,
+        "source_date_max": "2025-07-01",
+        "source_date_min": "2018-11-01",
+        "value_mismatches": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "lag3 equals same-district panel PM2.5 at target month minus 3 months for all rows.",
+      "expected": {
+        "all_source_dates_strictly_before_target": true,
+        "missing_source_lookups": 0,
+        "offset_months": 3,
+        "value_mismatches": 0
+      },
+      "id": "L04",
+      "observed": {
+        "all_source_dates_strictly_before_target": true,
+        "max_abs_diff": 0.0,
+        "missing_source_lookups": 0,
+        "offset_months": 3,
+        "rows_checked": 1296,
+        "source_date_max": "2025-06-01",
+        "source_date_min": "2018-10-01",
+        "value_mismatches": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "lag12 equals same-district panel PM2.5 at target month minus 12 months for all rows.",
+      "expected": {
+        "all_source_dates_strictly_before_target": true,
+        "missing_source_lookups": 0,
+        "offset_months": 12,
+        "value_mismatches": 0
+      },
+      "id": "L05",
+      "observed": {
+        "all_source_dates_strictly_before_target": true,
+        "max_abs_diff": 0.0,
+        "missing_source_lookups": 0,
+        "offset_months": 12,
+        "rows_checked": 1296,
+        "source_date_max": "2024-09-01",
+        "source_date_min": "2018-01-01",
+        "value_mismatches": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "All four lag sources exist and have source month strictly earlier than target month for all 1,296 rows.",
+      "expected": {
+        "all_lags_valid": true
+      },
+      "id": "L01",
+      "observed": {
+        "all_lags_valid": true
+      },
+      "passed": true
+    },
+    {
+      "check": "mean_lag1_3 = (lag1 + lag2 + lag3) / 3 for every row; target month is not included.",
+      "expected": {
+        "max_abs_error": 0.0,
+        "value_mismatches": 0
+      },
+      "id": "L06",
+      "observed": {
+        "max_abs_error": 7.105427357601002e-15,
+        "value_mismatches": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "Month dummy columns are exactly month_02..month_12 and omit reference month_01.",
+      "expected": [
+        "month_02",
+        "month_03",
+        "month_04",
+        "month_05",
+        "month_06",
+        "month_07",
+        "month_08",
+        "month_09",
+        "month_10",
+        "month_11",
+        "month_12"
+      ],
+      "id": "C01",
+      "observed": [
+        "month_02",
+        "month_03",
+        "month_04",
+        "month_05",
+        "month_06",
+        "month_07",
+        "month_08",
+        "month_09",
+        "month_10",
+        "month_11",
+        "month_12"
+      ],
+      "passed": true
+    },
+    {
+      "check": "Month dummies are 0/1 with one for the target month (2-12); January reference rows have all month dummies zero.",
+      "expected": {
+        "january_rows_all_zero": true,
+        "value_mismatches": 0
+      },
+      "id": "C02",
+      "observed": {
+        "january_nonzero_ones": 0,
+        "january_rows": 112,
+        "value_mismatches": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "District dummy columns exactly correspond to unicode-sorted district_order minus its first district (reference Baoshan).",
+      "expected": [
+        "district_Changning",
+        "district_Chongming",
+        "district_Fengxian",
+        "district_Hongkou",
+        "district_Huangpu",
+        "district_Jiading",
+        "district_Jingan",
+        "district_Jinshan",
+        "district_Minhang",
+        "district_Pudong",
+        "district_Putuo",
+        "district_Qingpu",
+        "district_Songjiang",
+        "district_Xuhui",
+        "district_Yangpu"
+      ],
+      "id": "C03",
+      "observed": [
+        "district_Changning",
+        "district_Chongming",
+        "district_Fengxian",
+        "district_Hongkou",
+        "district_Huangpu",
+        "district_Jiading",
+        "district_Jingan",
+        "district_Jinshan",
+        "district_Minhang",
+        "district_Pudong",
+        "district_Putuo",
+        "district_Qingpu",
+        "district_Songjiang",
+        "district_Xuhui",
+        "district_Yangpu"
+      ],
+      "passed": true
+    },
+    {
+      "check": "District dummies are 0/1 for the named districts; reference Baoshan has all zeros in every district block. No duplicate columns.",
+      "expected": {
+        "reference_range_nonzero_ones": 0,
+        "reference_rows": 81,
+        "value_mismatches": 0
+      },
+      "id": "C04",
+      "observed": {
+        "reference_nonzero_ones": 0,
+        "reference_rows": 81,
+        "value_mismatches": 0
+      },
+      "passed": true
+    },
+    {
+      "check": "Perturbation test: changing all PM2.5 at and after each target month leaves that month's 16x31 feature block unchanged within absolute tolerance 1e-12 (0 of 40,176 cells outside tolerance; CSV round-trip creates only ~7e-15 float-repr noise); the cutoff-month y changes for all 16 districts.",
+      "expected": {
+        "cutoffs_tested": 81,
+        "feature_cells_changed": 0,
+        "feature_cells_compared": 40176,
+        "passed": true
+      },
+      "id": "P01",
+      "observed": {
+        "comparison_tolerance_abs": 1e-12,
+        "cutoffs_tested": 81,
+        "failed_cutoffs": [],
+        "feature_cells_changed": 0,
+        "feature_cells_compared": 40176,
+        "max_abs_change_among_cutoff_features": 7.105427357601002e-15,
+        "passed": true,
+        "raw_inexact_cells_before_tolerance": 369
+      },
+      "passed": true
+    },
+    {
+      "check": "P3 has not fitted a model, selected hyperparameters, or computed validation/test forecast metrics.",
+      "expected": {
+        "models_fitted": 0,
+        "validation_or_test_metrics_computed": false
+      },
+      "id": "F01",
+      "observed": {
+        "models_fitted": 0,
+        "validation_or_test_metrics_computed": false
+      },
+      "passed": true
+    },
+    {
+      "check": "Test labels were not used for tuning or model selection; splits come only from fixed config date windows and all task design was fixed before seeing Test performance.",
+      "expected": {
+        "test_labels_used_for_tuning_or_selection": false
+      },
+      "id": "F02",
+      "observed": {
+        "test_labels_used_for_tuning_or_selection": false
+      },
+      "passed": true
+    }
+  ],
+  "gate_assessment": {
+    "all_conditions_passed": true,
+    "blocked": false,
+    "conditions": {
+      "feature_list_exact": true,
+      "test_labels_never_used_for_tuning_or_selection": true,
+      "time_group_boundary_checks_passed": true
+    },
+    "outcome": "G3_PASSED"
+  },
+  "generated_at": "2026-12-27T17:27:26+08:00",
+  "inputs": {
+    "forecast_dataset": {
+      "bytes": 150769,
+      "path": "data/processed/forecast_dataset.csv",
+      "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+    },
+    "main_panel": {
+      "bytes": 58499,
+      "path": "data/processed/pm25_panel.csv",
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+    },
+    "study_config": {
+      "bytes": 9028,
+      "path": "configs/study.json",
+      "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da"
+    }
+  },
+  "phase": "P4",
+  "prior_p3_report": {
+    "bytes": 24398,
+    "path": "docs/05_data/p3_leakage_report.json",
+    "sha256": "699e375ff42f59da46877b9525cda6eeadef5fdf26d3fdd647f48b6996849aec"
+  },
+  "purpose": "Fresh automatic leakage recheck before P4 model fitting; original P3 report is not changed.",
+  "schema_version": 1,
+  "summary": {
+    "districts": 16,
+    "feature_cell_count_per_row": 31,
+    "feature_columns": 31,
+    "lag12_semantics": "same district same natural month one year earlier; not a trailing 12-month mean",
+    "perturbation": {
+      "check": "P01: for each of the 81 target months, change all panel PM2.5 values on and after the cutoff; the cutoff month's 16x31 feature block must be unchanged within absolute tolerance 1e-12; cutoff y must actually change 16 rows.",
+      "comparison_tolerance_abs": 1e-12,
+      "cutoffs_tested": 81,
+      "failed_cutoffs": [],
+      "feature_cells_changed": 0,
+      "feature_cells_compared": 40176,
+      "future_cutoffs_with_feature_change": 80,
+      "future_feature_cells_changed": 242176,
+      "implementation": "Re-run the dataset builder after perturbation; compare all 31 feature columns for the cutoff month with np.isclose(rtol=0, atol=1e-12). All 81 target dates are used as cutoffs. Future-month changes are reported as confirmation; they are not required.",
+      "max_abs_change_among_cutoff_features": 7.105427357601002e-15,
+      "passed": true,
+      "raw_inexact_cells_before_tolerance": 369,
+      "rows_above_cutoff": 1296,
+      "target_label_rows_changed_max": 16,
+      "target_label_rows_changed_min": 16,
+      "transform": "pm25_ugm3 -> pm25_ugm3 * 2.75 + 137 for every panel row with date >= cutoff"
+    },
+    "splits": {
+      "Test": 336,
+      "Train": 768,
+      "Val": 192
+    },
+    "target_months": 81,
+    "target_rows": 1296
+  }
+}

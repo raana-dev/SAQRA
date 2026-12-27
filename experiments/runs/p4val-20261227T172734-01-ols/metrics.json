@@ -1,0 +1,12 @@
+{
+  "candidate_id": "ols",
+  "mae": 2.452511701799716,
+  "method_id": "ols",
+  "n": 192,
+  "n_districts": 16,
+  "n_val_months": 12,
+  "rmse": 3.03133792646314,
+  "split": "Val",
+  "test_evaluated": false,
+  "validation_only": true
+}

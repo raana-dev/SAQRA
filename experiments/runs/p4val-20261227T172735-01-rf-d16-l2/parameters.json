@@ -1,0 +1,12 @@
+{
+  "all_other_parameters": "scikit-learn 1.8.0 defaults",
+  "candidate_id": "rf_d16_l2",
+  "implementation_version": "1.8.0",
+  "library": "scikit-learn",
+  "max_depth": 16,
+  "method_id": "random_forest",
+  "min_samples_leaf": 2,
+  "n_estimators": 500,
+  "n_features": 31,
+  "random_state": 42
+}

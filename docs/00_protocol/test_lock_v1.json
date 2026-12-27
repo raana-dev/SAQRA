@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "lock_id": "SAQRA-TEST-LOCK-v1",
+  "lock_version": "1.0",
+  "status": "awaiting_author_confirmation",
+  "phase": "P4",
+  "created_at": "2026-12-27T17:33:09+08:00",
+  "test_seen": false,
+  "locked_test_runs_allowed": 1,
+  "locked_test_runs_completed": 0,
+  "protocol_version": "0.3",
+  "protocol_path": "docs/00_protocol/research_protocol.md",
+  "protocol_sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+  "purpose": "Freeze the final feature matrix, four methods, RF selection, scoring and stability rules before any Test-label scoring. This file is a proposed lock, not an author sign-off.",
+  "test_window": {
+    "start": "2024-01-01",
+    "end": "2025-09-01",
+    "months": 21,
+    "districts": 16,
+    "rows": 336,
+    "split": "Test",
+    "definition": "fixed forecast_dataset split; target dates must be in this window"
+  },
+  "final_fit": {
+    "period": "Train union Val",
+    "start": "2019-01-01",
+    "end": "2023-12-01",
+    "months": 60,
+    "rows": 960,
+    "note": "Refit only after author G4 confirmation and before the single locked Test scoring; validation fitted on Train only."
+  },
+  "feature_matrix": {
+    "path": "data/processed/forecast_dataset.csv",
+    "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+    "rows": 1296,
+    "columns": 35,
+    "feature_version": "saqra-forecast-features-v1",
+    "dataset_version": "saqra-forecast-dataset-v1",
+    "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910",
+    "feature_columns": [
+      "lag1",
+      "lag2",
+      "lag3",
+      "lag12",
+      "mean_lag1_3",
+      "month_02",
+      "month_03",
+      "month_04",
+      "month_05",
+      "month_06",
+      "month_07",
+      "month_08",
+      "month_09",
+      "month_10",
+      "month_11",
+      "month_12",
+      "district_Changning",
+      "district_Chongming",
+      "district_Fengxian",
+      "district_Hongkou",
+      "district_Huangpu",
+      "district_Jiading",
+      "district_Jingan",
+      "district_Jinshan",
+      "district_Minhang",
+      "district_Pudong",
+      "district_Putuo",
+      "district_Qingpu",
+      "district_Songjiang",
+      "district_Xuhui",
+      "district_Yangpu"
+    ],
+    "feature_count": 31,
+    "note": "Identity target_date and district, target y and metadata-only split are not features. No others pollutants, AQI, meteorology, computed S1/S2 values or extra features."
+  },
+  "methods": [
+    {
+      "method_id": "persistence",
+      "description": "Predicted next-month PM2.5 for the same district is the observed value one month earlier (lag1).",
+      "fit_period": "none; no estimated parameters",
+      "baseline": true
+    },
+    {
+      "method_id": "historical_same_month_mean",
+      "description": "One fixed arithmetic mean per district x natural-month group from target values in the stated fit period; no expanding window; no Test labels in fitting.",
+      "fit_period_validation": "Train only (2019-01-01 to 2022-12-01)",
+      "fit_period_locked_test": "Train union Val (2019-01-01 to 2023-12-01)",
+      "baseline": true
+    },
+    {
+      "method_id": "ols",
+      "description": "Ordinary least squares with intercept, no extra regularization, on the same 31-column matrix; scikit-learn LinearRegression(fit_intercept=True).",
+      "baseline": false
+    },
+    {
+      "method_id": "random_forest",
+      "description": "Random forest on the same 31-column matrix using the selected hyperparameters and random_state=42 from Validation; all other scikit-learn 1.8.0 defaults.",
+      "baseline": false
+    }
+  ],
+  "all_four_methods_retained": true,
+  "selected_random_forest": {
+    "candidate_id": "rf_d16_l1",
+    "n_estimators": 500,
+    "max_depth": 16,
+    "min_samples_leaf": 1,
+    "random_state": 42,
+    "other_parameters": "scikit-learn 1.8.0 defaults",
+    "n_features": 31,
+    "validation_mae": 4.6091348857383565,
+    "validation_rmse": 5.4300295792109115,
+    "validation_selection_rank": 1,
+    "validation_selection_rule": "min Val MAE; tie Val RMSE lower; then min_samples_leaf larger; then max_depth smaller (None deepest)"
+  },
+  "rf_grid_scope": {
+    "candidates": 9,
+    "max_depth_levels": [
+      8,
+      16,
+      null
+    ],
+    "min_samples_leaf_levels": [
+      1,
+      2,
+      4
+    ],
+    "n_estimators": 500,
+    "random_state": 42,
+    "selected_candidate_id": "rf_d16_l1"
+  },
+  "baseline_fit_periods": {
+    "validation": "Train only: 2019-01-01 to 2022-12-01",
+    "locked_test_refit": "Train union Val: 2019-01-01 to 2023-12-01",
+    "historical_same_month_mean_group": [
+      "district",
+      "natural_month"
+    ]
+  },
+  "metrics": {
+    "primary": "MAE",
+    "also_report": "RMSE",
+    "delta_mae": "MAE_baseline - MAE_model",
+    "delta_rmse": "RMSE_baseline - RMSE_model",
+    "relative_improvement_pct": "(baseline - model) / baseline * 100; if baseline is zero, report not computable",
+    "group_checks": "district and natural-month breakdowns are descriptive only",
+    "comparison_pairs": "OLS and selected RF each compared with both persistence and historical_same_month_mean",
+    "test_use": "single locked Test scoring only after G4 author sign-off; report point MAE and RMSE plus delta and relative improvement"
+  },
+  "stability": {
+    "method": "circular consecutive 3-month block bootstrap over the 21 Test months",
+    "block_length_months": 3,
+    "possible_start_months": 21,
+    "draws_per_replicate": 7,
+    "replicates": 5000,
+    "seed": 42,
+    "district_unit": "each block includes all 16 districts in those same months",
+    "sampling": "sample 7 start blocks uniformly with replacement from the 21 circular starts and concatenate in draw order to reconstruct 21 months",
+    "recompute": "each replicate recomputes model and baseline MAE/RMSE and delta_MAE for each reported comparison",
+    "reported": "2.5th and 97.5th percentiles of delta_MAE; 95% stability range, not a formal significance interval",
+    "claim": "stability only; not a significance test"
+  },
+  "conclusion_tiers": [
+    {
+      "id": "evidence_supports_improvement",
+      "label": "有证据支持改善",
+      "rule": "both point MAE and RMSE are lower than the baseline and the 2.5th percentile of delta_MAE is greater than zero"
+    },
+    {
+      "id": "possible_improvement_uncertain",
+      "label": "提示可能改善，但不确定",
+      "rule": "both point MAE and RMSE are lower than the baseline but the 2.5th percentile of delta_MAE is at most zero"
+    },
+    {
+      "id": "no_improvement_shown",
+      "label": "未显示改善",
+      "rule": "all other cases, including one or both point metrics not lower; if one metric is lower and another is higher, explicitly report conflicting directions"
+    }
+  ],
+  "author_confirmation": {
+    "required_by": "author",
+    "status": "pending",
+    "author_confirmed": false,
+    "confirmed_at": null,
+    "confirmed_by": null,
+    "record": "docs/01_tracking/gates/G4.md",
+    "question": "请作者确认：未看 Test 成绩；四方法均保留；31特征、四方法规则、RF选中参数、验证期和Test拟合期、指标、稳定性和三档结论规则不改；可执行唯一一次locked_test。"
+  },
+  "gate_status_at_lock_creation": "G4 pending / awaiting author confirmation",
+  "test_execution": {
+    "allowed_before_signoff": false,
+    "after_signoff": "exactly one locked_test run",
+    "requires_worktree_dirty_false": true,
+    "notes": "locked_test registry stage permitted only after author confirmation; P4 validation runs are not locked_test."
+  },
+  "validation_snapshot": {
+    "validation_artifact": "docs/04_results/p4_validation.json",
+    "validation_checks": "21/21",
+    "leakage_checks": "27/27",
+    "validation_runs": 12,
+    "rf_candidates": 9,
+    "cleared_for_test": false,
+    "note": "The code_fingerprints recorded in p4_validation.json were captured during validation. requirements.txt was afterwards edited only to pin the installed package versions; model, data, features and selection are unchanged."
+  },
+  "file_fingerprints": {
+    "docs/00_protocol/research_protocol.md": {
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+      "bytes": 33258
+    },
+    "configs/study.json": {
+      "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da",
+      "bytes": 9028
+    },
+    "configs/p4_validation.json": {
+      "sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+      "bytes": 6253
+    },
+    "data/processed/forecast_dataset.csv": {
+      "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+      "bytes": 150769
+    },
+    "data/processed/pm25_panel.csv": {
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+      "bytes": 58499
+    },
+    "docs/05_data/forecast_dataset_metadata.json": {
+      "sha256": "58f8253165133d430027595eed5ed7b82b58f6108939922087ad34ca4fbd9062",
+      "bytes": 20354
+    },
+    "docs/05_data/forecast_split_manifest.json": {
+      "sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb",
+      "bytes": 1525
+    },
+    "docs/05_data/forecast_split_manifest.csv": {
+      "sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376",
+      "bytes": 31707
+    },
+    "docs/04_results/p4_validation.json": {
+      "sha256": "b82e0b120b7b22ea55437df17adab69fa5539e3c1d1a7518a2abfc78a8d76687",
+      "bytes": 30796
+    },
+    "docs/04_results/p4_leakage_recheck.json": {
+      "sha256": "656cea3cb84c7e37f7111675565d2d31a84d1e6b5fa9310d0d0a4fd1ea2834d0",
+      "bytes": 22207
+    },
+    "docs/04_results/p4_rf_grid.csv": {
+      "sha256": "fa3afe060717f215c3193ee697e80ace2acd44ea44009b8073d9054cc25b1c10",
+      "bytes": 1116
+    },
+    "docs/04_results/p4_method_validation.csv": {
+      "sha256": "88bcd1818093a5b01a764b86b976d742d96b79e10297be92611f4a968a963637",
+      "bytes": 446
+    },
+    "docs/04_results/p4_validation_comparisons.csv": {
+      "sha256": "b6b9253ecbc66f76c7b73cade151eb65814ea6c6c06e402aa7b7f4aa4bf60861",
+      "bytes": 1270
+    },
+    "docs/04_results/p4_validation_report.md": {
+      "sha256": "fef45c9e3852306da8597f0145ebaa5add6fc1474badd58717bf2d902df2a1f1",
+      "bytes": 3220
+    },
+    "experiments/registry.csv": {
+      "sha256": "0a8827b04eb7b93a6c2f083bde41ed5bf9999771eecb15cb9330eea015e94d6b",
+      "bytes": 14863
+    },
+    "src/saqra/modeling.py": {
+      "sha256": "aa237364604ae1677a9525fdae7ce941e0a3892aa36a932ce674f56172861955",
+      "bytes": 10994
+    },
+    "src/saqra/experiment_log.py": {
+      "sha256": "f7ac0fbc8e640738c01d05dc1401e27b3ae2364947a38e48f4329c1fcd8a0e34",
+      "bytes": 14028
+    },
+    "src/saqra/forecast_data.py": {
+      "sha256": "d0affa78404d0d846201b6c378694e462a027dbb1a91f40534f9c2c0c19e48fd",
+      "bytes": 31802
+    },
+    "src/saqra/data.py": {
+      "sha256": "cde12c5166a75f6a5ebb1aad973393ee9074656476b1cffbf212479d73d3aa49",
+      "bytes": 5056
+    },
+    "src/saqra/descriptive.py": {
+      "sha256": "1f644eb7e8007e1eed902ab9a000599746d3aaea7e4b4824212dbe46143decc5",
+      "bytes": 17092
+    },
+    "scripts/p04_validate_models.py": {
+      "sha256": "2b87764b49c8f8502366ab868f60122f9aae2aa46d6f00f26e6700cf2b359665",
+      "bytes": 33181
+    },
+    "requirements.txt": {
+      "sha256": "b9f43d80d03891e4c71978e47fd6e69e79db9a8423764e5620fcc1024f2fa619",
+      "bytes": 256
+    }
+  },
+  "validation_run_code_snapshot": {
+    "requirements_txt_sha256": "686ea787ce3003f570d44c3b4cc99b6dd3c5609f1c262f5ae290dd60d9a5ade3",
+    "requirements_txt_bytes": 138,
+    "note": "Historical validation snapshot intentionally retained in p4_validation.json; current requirements.txt is listed in file_fingerprints."
+  }
+}

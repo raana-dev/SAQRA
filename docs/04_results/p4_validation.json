@@ -1,0 +1,928 @@
+{
+  "artifact_id": "P4-VALIDATION-v1",
+  "check_totals": {
+    "failed": [],
+    "passed": 21,
+    "total_checks": 21
+  },
+  "checks": [
+    {
+      "check": "Forecast dataset sha256 matches the P4 config",
+      "id": "V01_DATASET_SHA",
+      "observed": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+      "passed": true
+    },
+    {
+      "check": "The fitted matrix is exactly the 31 fixed columns",
+      "id": "V02_FEATURES_31",
+      "observed": 31,
+      "passed": true
+    },
+    {
+      "check": "Train=768 rows/48 months and Val=192 rows/12 months; no Test scoring",
+      "id": "V03_SPLIT_SIZES",
+      "observed": {
+        "test_scored": false,
+        "train_rows": 768,
+        "val_rows": 192
+      },
+      "passed": true
+    },
+    {
+      "check": "Fresh automatic leakage recheck is G3_PASSED with 27/27 checks",
+      "id": "V04_LEAKAGE_RECHECK",
+      "observed": {
+        "failed": [],
+        "outcome": "G3_PASSED",
+        "passed": 27
+      },
+      "passed": true
+    },
+    {
+      "check": "Perturbation leaves all 40,176 cutoff-month feature cells unchanged",
+      "id": "V05_PERTURBATION_NONE",
+      "observed": {
+        "cells_changed": 0,
+        "cells_compared": 40176
+      },
+      "passed": true
+    },
+    {
+      "check": "Exactly 12 validation runs succeeded and 0 failed",
+      "id": "V06_RUN_COUNT",
+      "observed": {
+        "rows": 12,
+        "success": 12
+      },
+      "passed": true
+    },
+    {
+      "check": "registry.csv has exactly the plan section 5.3 columns",
+      "id": "V07_REGISTRY_COLUMNS",
+      "observed": [
+        "run_id",
+        "ts",
+        "phase",
+        "stage",
+        "purpose",
+        "git_commit",
+        "worktree_dirty",
+        "data_sha256",
+        "config_sha256",
+        "feature_version",
+        "split_version",
+        "model",
+        "params_json",
+        "seed",
+        "command",
+        "metrics_json",
+        "predictions_path",
+        "status",
+        "notes"
+      ],
+      "passed": true
+    },
+    {
+      "check": "All run IDs and directories are unique and present",
+      "id": "V08_RUN_IDS",
+      "observed": {
+        "n": 12,
+        "unique": true
+      },
+      "passed": true
+    },
+    {
+      "check": "Every run has 192 Val predictions with method and true y columns",
+      "id": "V09_PREDICTION_ROWS",
+      "observed": "all 12 files checked",
+      "passed": true
+    },
+    {
+      "check": "MAE and RMSE recompute from saved predictions to 1e-12",
+      "id": "V10_METRICS_RECOMPUTE",
+      "observed": [
+        {
+          "candidate_id": "persistence",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "historical_same_month_mean",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "ols",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_d8_l1",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_d8_l2",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_d8_l4",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_d16_l1",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_d16_l2",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_d16_l4",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_dNone_l1",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_dNone_l2",
+          "recomputed": true
+        },
+        {
+          "candidate_id": "rf_dNone_l4",
+          "recomputed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "check": "Persistence prediction equals the observed lag1 for all 192 Val rows",
+      "id": "V11_PERSISTENCE",
+      "observed": "max abs diff checked",
+      "passed": true
+    },
+    {
+      "check": "Historical same-month mean equals an independent Train-only district x month mean",
+      "id": "V12_HSM",
+      "observed": "192 values checked",
+      "passed": true
+    },
+    {
+      "check": "The complete 3x3 grid contains nine unique candidate IDs",
+      "id": "V13_RF_GRID",
+      "observed": [
+        "rf_d8_l1",
+        "rf_d8_l2",
+        "rf_d8_l4",
+        "rf_d16_l1",
+        "rf_d16_l2",
+        "rf_d16_l4",
+        "rf_dNone_l1",
+        "rf_dNone_l2",
+        "rf_dNone_l4"
+      ],
+      "passed": true
+    },
+    {
+      "check": "Selected RF has the minimum pre-registered selection key (MAE, RMSE, -leaf, depth)",
+      "id": "V14_SELECTION",
+      "observed": {
+        "ranking": [
+          "rf_d16_l1",
+          "rf_d16_l4",
+          "rf_dNone_l4",
+          "rf_dNone_l1",
+          "rf_d8_l1",
+          "rf_d8_l4",
+          "rf_d8_l2",
+          "rf_d16_l2",
+          "rf_dNone_l2"
+        ],
+        "selected": "rf_d16_l1",
+        "selection_key": [
+          4.6091348857383565,
+          5.4300295792109115,
+          -1,
+          16.0
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "All four pre-specified methods are retained after Val (none deleted by score)",
+      "id": "V15_ALL_FOUR",
+      "observed": [
+        "persistence",
+        "historical_same_month_mean",
+        "ols",
+        "random_forest"
+      ],
+      "passed": true
+    },
+    {
+      "check": "Every metric has n=192, split=Val, validation_only=true and test_evaluated=false",
+      "id": "V16_VAL_ONLY",
+      "observed": "12 metrics objects checked",
+      "passed": true
+    },
+    {
+      "check": "All 8 validation comparison rows have exact arithmetic and positive means better",
+      "id": "V17_COMPARISON_ARITHMETIC",
+      "observed": 4,
+      "passed": true
+    },
+    {
+      "check": "Every registry config_sha256 equals the current frozen P4 config sha and dataset sha",
+      "id": "V18_CONFIG_SHA_ROWS",
+      "observed": {
+        "config_sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+        "data_sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+      },
+      "passed": true
+    },
+    {
+      "check": "Validation runs record worktree dirtiness from their starting git state",
+      "id": "V19_WIP_MARKED",
+      "observed": [
+        "1"
+      ],
+      "passed": true
+    },
+    {
+      "check": "The run environment has sklearn 1.8.0 and Python 3.12.14",
+      "id": "V20_ENV_PIN",
+      "observed": {
+        "python": "3.12.14",
+        "scikit-learn": "1.8.0"
+      },
+      "passed": true
+    },
+    {
+      "check": "This report is validation evidence only; G4 author sign-off is still pending",
+      "id": "V21_LOCK_NOT_ASSERTED",
+      "observed": "G4 remains pending_author_signoff",
+      "passed": true
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline_id": "persistence",
+      "baseline_mae": 5.723958333333333,
+      "baseline_rmse": 7.160001745809843,
+      "candidate_id": "ols",
+      "delta_mae": 3.271446631533617,
+      "delta_rmse": 4.128663819346702,
+      "model_id": "ols",
+      "model_mae": 2.452511701799716,
+      "model_rmse": 3.03133792646314,
+      "note": "Validation-only diagnostic; not a locked-Test estimate and not a formal significance claim.",
+      "relative_mae_improvement_pct": 57.153571724700136,
+      "relative_rmse_improvement_pct": 57.66288844500447
+    },
+    {
+      "baseline_id": "historical_same_month_mean",
+      "baseline_mae": 3.9009114583333333,
+      "baseline_rmse": 4.615248376645075,
+      "candidate_id": "ols",
+      "delta_mae": 1.4483997565336173,
+      "delta_rmse": 1.5839104501819352,
+      "model_id": "ols",
+      "model_mae": 2.452511701799716,
+      "model_rmse": 3.03133792646314,
+      "note": "Validation-only diagnostic; not a locked-Test estimate and not a formal significance claim.",
+      "relative_mae_improvement_pct": 37.12977779691639,
+      "relative_rmse_improvement_pct": 34.31907279783963
+    },
+    {
+      "baseline_id": "persistence",
+      "baseline_mae": 5.723958333333333,
+      "baseline_rmse": 7.160001745809843,
+      "candidate_id": "rf_d16_l1",
+      "delta_mae": 1.1148234475949765,
+      "delta_rmse": 1.7299721665989312,
+      "model_id": "random_forest",
+      "model_mae": 4.6091348857383565,
+      "model_rmse": 5.4300295792109115,
+      "note": "Validation-only diagnostic; not a locked-Test estimate and not a formal significance claim.",
+      "relative_mae_improvement_pct": 19.47644239656374,
+      "relative_rmse_improvement_pct": 24.16161654724932
+    },
+    {
+      "baseline_id": "historical_same_month_mean",
+      "baseline_mae": 3.9009114583333333,
+      "baseline_rmse": 4.615248376645075,
+      "candidate_id": "rf_d16_l1",
+      "delta_mae": -0.7082234274050232,
+      "delta_rmse": -0.8147812025658361,
+      "model_id": "random_forest",
+      "model_mae": 4.6091348857383565,
+      "model_rmse": 5.4300295792109115,
+      "note": "Validation-only diagnostic; not a locked-Test estimate and not a formal significance claim.",
+      "relative_mae_improvement_pct": -18.155332028674447,
+      "relative_rmse_improvement_pct": -17.654113843340287
+    }
+  ],
+  "design": {
+    "all_four_methods_entered_final_test": true,
+    "evaluate_months": 12,
+    "evaluate_rows": 192,
+    "evaluate_split": "Val",
+    "fit_months": 48,
+    "fit_rows": 768,
+    "fit_split": "Train",
+    "n_features": 31,
+    "selection_rule": "min Val MAE; ties Val RMSE lower; then min_samples_leaf larger; then max_depth smaller (None deepest)",
+    "test_evaluated": false
+  },
+  "fingerprints": {
+    "code_fingerprints": {
+      "requirements.txt": {
+        "bytes": 138,
+        "path": "requirements.txt",
+        "sha256": "686ea787ce3003f570d44c3b4cc99b6dd3c5609f1c262f5ae290dd60d9a5ade3"
+      },
+      "scripts/p04_validate_models.py": {
+        "bytes": 33181,
+        "path": "scripts/p04_validate_models.py",
+        "sha256": "2b87764b49c8f8502366ab868f60122f9aae2aa46d6f00f26e6700cf2b359665"
+      },
+      "src/saqra/data.py": {
+        "bytes": 5056,
+        "path": "src/saqra/data.py",
+        "sha256": "cde12c5166a75f6a5ebb1aad973393ee9074656476b1cffbf212479d73d3aa49"
+      },
+      "src/saqra/descriptive.py": {
+        "bytes": 17092,
+        "path": "src/saqra/descriptive.py",
+        "sha256": "1f644eb7e8007e1eed902ab9a000599746d3aaea7e4b4824212dbe46143decc5"
+      },
+      "src/saqra/experiment_log.py": {
+        "bytes": 14028,
+        "path": "src/saqra/experiment_log.py",
+        "sha256": "f7ac0fbc8e640738c01d05dc1401e27b3ae2364947a38e48f4329c1fcd8a0e34"
+      },
+      "src/saqra/forecast_data.py": {
+        "bytes": 31802,
+        "path": "src/saqra/forecast_data.py",
+        "sha256": "d0affa78404d0d846201b6c378694e462a027dbb1a91f40534f9c2c0c19e48fd"
+      },
+      "src/saqra/modeling.py": {
+        "bytes": 10994,
+        "path": "src/saqra/modeling.py",
+        "sha256": "aa237364604ae1677a9525fdae7ce941e0a3892aa36a932ce674f56172861955"
+      }
+    },
+    "dataset_version": "saqra-forecast-dataset-v1",
+    "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910",
+    "feature_version": "saqra-forecast-features-v1",
+    "p4_config_sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+    "split_version": "forecast_split_manifest:0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb"
+  },
+  "gate_assessment": {
+    "agent_can_sign": false,
+    "blocked": true,
+    "blocked_reason": "G4 是先于锁定测试的作者签字关口；本报告只提供自动验证证据。",
+    "outcome": "G4_AWAITING_AUTHOR_SIGNOFF"
+  },
+  "generated_at": "2026-12-27T17:27:36+08:00",
+  "inputs": {
+    "forecast_dataset": {
+      "bytes": 150769,
+      "path": "data/processed/forecast_dataset.csv",
+      "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+    },
+    "main_panel": {
+      "bytes": 58499,
+      "path": "data/processed/pm25_panel.csv",
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+    },
+    "p4_config": {
+      "bytes": 6253,
+      "path": "configs/p4_validation.json",
+      "sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259"
+    },
+    "protocol": {
+      "bytes": 33258,
+      "path": "docs/00_protocol/research_protocol.md",
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2"
+    },
+    "study_config": {
+      "bytes": 9028,
+      "path": "configs/study.json",
+      "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da"
+    }
+  },
+  "leakage_recheck": {
+    "check_totals": {
+      "failed": [],
+      "passed": 27,
+      "total_checks": 27
+    },
+    "outcome": "G3_PASSED",
+    "path": "docs/04_results/p4_leakage_recheck.json",
+    "sha256": "656cea3cb84c7e37f7111675565d2d31a84d1e6b5fa9310d0d0a4fd1ea2834d0"
+  },
+  "method_validation": [
+    {
+      "candidate_id": "persistence",
+      "mae": 5.723958333333333,
+      "method_id": "persistence",
+      "method_label_zh": "持续性基线",
+      "n": 192,
+      "rmse": 7.160001745809843,
+      "validation_only": true
+    },
+    {
+      "candidate_id": "historical_same_month_mean",
+      "mae": 3.9009114583333333,
+      "method_id": "historical_same_month_mean",
+      "method_label_zh": "历史同月均值基线",
+      "n": 192,
+      "rmse": 4.615248376645075,
+      "validation_only": true
+    },
+    {
+      "candidate_id": "ols",
+      "mae": 2.452511701799716,
+      "method_id": "ols",
+      "method_label_zh": "普通线性回归（OLS）",
+      "n": 192,
+      "rmse": 3.03133792646314,
+      "validation_only": true
+    },
+    {
+      "candidate_id": "rf_d16_l1",
+      "mae": 4.6091348857383565,
+      "method_id": "random_forest",
+      "method_label_zh": "随机森林回归",
+      "n": 192,
+      "rmse": 5.4300295792109115,
+      "validation_only": true
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 1116,
+      "path": "docs/04_results/p4_rf_grid.csv",
+      "sha256": "fa3afe060717f215c3193ee697e80ace2acd44ea44009b8073d9054cc25b1c10"
+    },
+    {
+      "bytes": 446,
+      "path": "docs/04_results/p4_method_validation.csv",
+      "sha256": "88bcd1818093a5b01a764b86b976d742d96b79e10297be92611f4a968a963637"
+    },
+    {
+      "bytes": 1270,
+      "path": "docs/04_results/p4_validation_comparisons.csv",
+      "sha256": "b6b9253ecbc66f76c7b73cade151eb65814ea6c6c06e402aa7b7f4aa4bf60861"
+    },
+    {
+      "bytes": 3220,
+      "path": "docs/04_results/p4_validation_report.md",
+      "sha256": "fef45c9e3852306da8597f0145ebaa5add6fc1474badd58717bf2d902df2a1f1"
+    },
+    {
+      "bytes": 22207,
+      "path": "docs/04_results/p4_leakage_recheck.json",
+      "sha256": "656cea3cb84c7e37f7111675565d2d31a84d1e6b5fa9310d0d0a4fd1ea2834d0"
+    }
+  ],
+  "phase": "P4",
+  "protocol_version": "0.3",
+  "rf_grid": [
+    {
+      "candidate_id": "rf_d8_l1",
+      "max_depth": 8,
+      "min_samples_leaf": 1,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-d8-l1",
+      "selected": false,
+      "selection_rank": 5,
+      "val_mae": 4.636702383797437,
+      "val_rmse": 5.436882399687693
+    },
+    {
+      "candidate_id": "rf_d8_l2",
+      "max_depth": 8,
+      "min_samples_leaf": 2,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-d8-l2",
+      "selected": false,
+      "selection_rank": 7,
+      "val_mae": 4.686048694741436,
+      "val_rmse": 5.545643159203395
+    },
+    {
+      "candidate_id": "rf_d8_l4",
+      "max_depth": 8,
+      "min_samples_leaf": 4,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-d8-l4",
+      "selected": false,
+      "selection_rank": 6,
+      "val_mae": 4.655425591257985,
+      "val_rmse": 5.547647847654779
+    },
+    {
+      "candidate_id": "rf_d16_l1",
+      "max_depth": 16,
+      "min_samples_leaf": 1,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-d16-l1",
+      "selected": true,
+      "selection_rank": 1,
+      "val_mae": 4.6091348857383565,
+      "val_rmse": 5.4300295792109115
+    },
+    {
+      "candidate_id": "rf_d16_l2",
+      "max_depth": 16,
+      "min_samples_leaf": 2,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-d16-l2",
+      "selected": false,
+      "selection_rank": 8,
+      "val_mae": 4.690343537641218,
+      "val_rmse": 5.538652019731323
+    },
+    {
+      "candidate_id": "rf_d16_l4",
+      "max_depth": 16,
+      "min_samples_leaf": 4,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-d16-l4",
+      "selected": false,
+      "selection_rank": 2,
+      "val_mae": 4.613514547258597,
+      "val_rmse": 5.494041587148337
+    },
+    {
+      "candidate_id": "rf_dNone_l1",
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-dnone-l1",
+      "selected": false,
+      "selection_rank": 4,
+      "val_mae": 4.628955208333333,
+      "val_rmse": 5.447299589571118
+    },
+    {
+      "candidate_id": "rf_dNone_l2",
+      "max_depth": "None",
+      "min_samples_leaf": 2,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-dnone-l2",
+      "selected": false,
+      "selection_rank": 9,
+      "val_mae": 4.692455387049296,
+      "val_rmse": 5.5432874244297
+    },
+    {
+      "candidate_id": "rf_dNone_l4",
+      "max_depth": "None",
+      "min_samples_leaf": 4,
+      "n_estimators": 500,
+      "n_train": 768,
+      "n_val": 192,
+      "random_state": 42,
+      "run_id": "p4val-20261227T172735-01-rf-dnone-l4",
+      "selected": false,
+      "selection_rank": 3,
+      "val_mae": 4.61457135953032,
+      "val_rmse": 5.494907303032387
+    }
+  ],
+  "runs": {
+    "entries": [
+      {
+        "candidate_id": "persistence",
+        "method_id": "persistence",
+        "metrics_json": {
+          "bytes": 250,
+          "path": "experiments/runs/p4val-20261227T172734-01-persistence/metrics.json",
+          "sha256": "946a51b6410be047cc135a9887a6ed62d31a90501264554a2bcd0360e0f62569"
+        },
+        "predictions": {
+          "bytes": 11354,
+          "path": "experiments/runs/p4val-20261227T172734-01-persistence/predictions.csv",
+          "sha256": "c6504ccf22fa1cafcdb74ec944b1b80eaa242b88a4da3996bea145b234a98522"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172734-01-persistence",
+        "run_id": "p4val-20261227T172734-01-persistence",
+        "run_index": 1,
+        "run_json": {
+          "bytes": 5476,
+          "path": "experiments/runs/p4val-20261227T172734-01-persistence/run.json",
+          "sha256": "1de60c46a50edfa3d38f7ea0e84d4f05fff9aed74a851282ccf51336b30ef1f5"
+        }
+      },
+      {
+        "candidate_id": "historical_same_month_mean",
+        "method_id": "historical_same_month_mean",
+        "metrics_json": {
+          "bytes": 281,
+          "path": "experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/metrics.json",
+          "sha256": "f8e005cbace128a3d1e63ea3eb14caacb68f934bfb8557a7b7305c08695e953a"
+        },
+        "predictions": {
+          "bytes": 14973,
+          "path": "experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/predictions.csv",
+          "sha256": "b3d7d08c5351e893a313141e4ef1bbc67cc2a229905c5bb9dfc5e503cfe594b8"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172734-01-historical-same-month-mean",
+        "run_id": "p4val-20261227T172734-01-historical-same-month-mean",
+        "run_index": 2,
+        "run_json": {
+          "bytes": 6567,
+          "path": "experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/run.json",
+          "sha256": "d8d1c037b96474cd5f44dafff999b36acd65b55a0bcbaa5e28ab58c52aed1b85"
+        }
+      },
+      {
+        "candidate_id": "ols",
+        "method_id": "ols",
+        "metrics_json": {
+          "bytes": 233,
+          "path": "experiments/runs/p4val-20261227T172734-01-ols/metrics.json",
+          "sha256": "12cd2da42e8e258e35d810b57befe1e7beae1e614423bee72d075395f8b9ffeb"
+        },
+        "predictions": {
+          "bytes": 20627,
+          "path": "experiments/runs/p4val-20261227T172734-01-ols/predictions.csv",
+          "sha256": "2afcb884126b52ef32063cba396f99f645715d69aa39991e5b3601a0ecce72ec"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172734-01-ols",
+        "run_id": "p4val-20261227T172734-01-ols",
+        "run_index": 3,
+        "run_json": {
+          "bytes": 7476,
+          "path": "experiments/runs/p4val-20261227T172734-01-ols/run.json",
+          "sha256": "86c972b6eebeb647dbc934cff5dd856ef4721cc41424f03dc1888602ec744620"
+        }
+      },
+      {
+        "candidate_id": "rf_d8_l1",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 249,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l1/metrics.json",
+          "sha256": "811df6b1d98a2c4501db7a03a67e8273c83cd06901196b2cf7b54d66a81d911c"
+        },
+        "predictions": {
+          "bytes": 21413,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l1/predictions.csv",
+          "sha256": "4789af992ef04e6ba96ee59d145d3c8332394f907457f2fb530cd51a66103eb5"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-d8-l1",
+        "run_id": "p4val-20261227T172735-01-rf-d8-l1",
+        "run_index": 4,
+        "run_json": {
+          "bytes": 8453,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l1/run.json",
+          "sha256": "c0ebdf5395417b7a2a783414bd2a3c5257ffc577bcc7e5b112870f8b77d6766a"
+        }
+      },
+      {
+        "candidate_id": "rf_d8_l2",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 249,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l2/metrics.json",
+          "sha256": "4c92a9229455c2227ee7950795d83ba9c476c9c8f1a7065a02a515b7b23280d6"
+        },
+        "predictions": {
+          "bytes": 21371,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l2/predictions.csv",
+          "sha256": "066eced51cd31573da116ba94b3d06eb4c94d737b556c3d0d3b27ebb11a079fd"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-d8-l2",
+        "run_id": "p4val-20261227T172735-01-rf-d8-l2",
+        "run_index": 5,
+        "run_json": {
+          "bytes": 9312,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l2/run.json",
+          "sha256": "ea29d4856984a19c2f58230136a8160952350ffb319cc43ae763046485ea2008"
+        }
+      },
+      {
+        "candidate_id": "rf_d8_l4",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 249,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l4/metrics.json",
+          "sha256": "6ad22028a391db39cc76ad15691da1d5e42d5412f46cb87530e1a1e21a70d77d"
+        },
+        "predictions": {
+          "bytes": 21423,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l4/predictions.csv",
+          "sha256": "925457a87534b929cf8eb92a591acbece76977a36b3480283f4f6d18c508a126"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-d8-l4",
+        "run_id": "p4val-20261227T172735-01-rf-d8-l4",
+        "run_index": 6,
+        "run_json": {
+          "bytes": 10171,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d8-l4/run.json",
+          "sha256": "313f15d998945a38d4085abd64c79915cf0e080d36e6f137fe59c092ebfec25a"
+        }
+      },
+      {
+        "candidate_id": "rf_d16_l1",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 252,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l1/metrics.json",
+          "sha256": "e81704c725b7cb34d60177631f9afbd24c933fd81c13cf92ab5ab57c80eb9882"
+        },
+        "predictions": {
+          "bytes": 20909,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l1/predictions.csv",
+          "sha256": "54c26b145d412e4ff7f8df547ac04312716e4d309493395b370f40a772fe140e"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-d16-l1",
+        "run_id": "p4val-20261227T172735-01-rf-d16-l1",
+        "run_index": 7,
+        "run_json": {
+          "bytes": 11038,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l1/run.json",
+          "sha256": "6e65163d960dac943b160802b88cf2384bdfcefab41f2ba12e8caf92bff9f7f0"
+        }
+      },
+      {
+        "candidate_id": "rf_d16_l2",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 250,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l2/metrics.json",
+          "sha256": "6b68803cc837693269a535a71953af58c4a57fbf5bb636d55f7f4d5713f03e69"
+        },
+        "predictions": {
+          "bytes": 21620,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l2/predictions.csv",
+          "sha256": "874c8d0451f7e1b6a2f5baf338c76287dc72c3f5d751b4b0dddb9c66cec71f29"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-d16-l2",
+        "run_id": "p4val-20261227T172735-01-rf-d16-l2",
+        "run_index": 8,
+        "run_json": {
+          "bytes": 11906,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l2/run.json",
+          "sha256": "f210c1173e60fd4659fe043ed4f3741d08f938be0cf95bcef96416f7177fdd30"
+        }
+      },
+      {
+        "candidate_id": "rf_d16_l4",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 250,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l4/metrics.json",
+          "sha256": "72590d3752574281a885e0847b90a81108038a36a4ef390b0ced91b2974a6e2a"
+        },
+        "predictions": {
+          "bytes": 21588,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l4/predictions.csv",
+          "sha256": "459ea9c10023ec85de49978f959b363351d497995fa1a32c9804ff6402953679"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-d16-l4",
+        "run_id": "p4val-20261227T172735-01-rf-d16-l4",
+        "run_index": 9,
+        "run_json": {
+          "bytes": 12776,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-d16-l4/run.json",
+          "sha256": "d9de5deb0f1ef9126248e1f79ae2ab48a5b8992b060c02756ab451f93a672b21"
+        }
+      },
+      {
+        "candidate_id": "rf_dNone_l1",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 252,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l1/metrics.json",
+          "sha256": "4e13f1a5649857f6977fa8ac198d0becbb8ec74e1b3b18c6815ee0e3e3d1bec7"
+        },
+        "predictions": {
+          "bytes": 19490,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l1/predictions.csv",
+          "sha256": "58087fb7ecc114d7904b0528d075a66e6866f6e36ef0e5a1429210c226ef0036"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l1",
+        "run_id": "p4val-20261227T172735-01-rf-dnone-l1",
+        "run_index": 10,
+        "run_json": {
+          "bytes": 13658,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l1/run.json",
+          "sha256": "ad976d962a9fff91d4f317f81f8593a8b3279db35cc8744c8801b4f16502fa6c"
+        }
+      },
+      {
+        "candidate_id": "rf_dNone_l2",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 250,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l2/metrics.json",
+          "sha256": "916483f9fdd1170217da298ec6995a9e84bb4f7fcf424910c0ce36df2b1f8cd4"
+        },
+        "predictions": {
+          "bytes": 21955,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l2/predictions.csv",
+          "sha256": "b1dc22bb13907b3b60df1977dec3537434f51a03a8d2025a9f5e4bb146e12b4e"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l2",
+        "run_id": "p4val-20261227T172735-01-rf-dnone-l2",
+        "run_index": 11,
+        "run_json": {
+          "bytes": 14548,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l2/run.json",
+          "sha256": "163e5e0b18c36086565c6b52a0ac62350098fa0217ad84ee8a7cb451b6c63305"
+        }
+      },
+      {
+        "candidate_id": "rf_dNone_l4",
+        "method_id": "random_forest",
+        "metrics_json": {
+          "bytes": 251,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l4/metrics.json",
+          "sha256": "5037cac91f99ebc25e9b0c8016b76126cc035f0dbfb4759371637a18c2502359"
+        },
+        "predictions": {
+          "bytes": 21973,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l4/predictions.csv",
+          "sha256": "c3fc2a4c41380d7da4a899028ce751b2244dc5094f877caf5749b848519850a7"
+        },
+        "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l4",
+        "run_id": "p4val-20261227T172735-01-rf-dnone-l4",
+        "run_index": 12,
+        "run_json": {
+          "bytes": 15441,
+          "path": "experiments/runs/p4val-20261227T172735-01-rf-dnone-l4/run.json",
+          "sha256": "0d2e0246abd5f8a21623fb23754e36f56b9a8641771515ec7548d4b1ed8ceec3"
+        }
+      }
+    ],
+    "expected": 12,
+    "failed": 0,
+    "registry": {
+      "bytes": 14863,
+      "path": "experiments/registry.csv",
+      "sha256": "0a8827b04eb7b93a6c2f083bde41ed5bf9999771eecb15cb9330eea015e94d6b"
+    },
+    "successful": 12
+  },
+  "schema_version": 1,
+  "scope": "Train-only fit and Val-only evaluation for the four fixed methods; RF selection uses Val MAE and pre-registered tie-breaks. No Test label was scored. G4 author sign-off pending.",
+  "selected_rf": {
+    "candidate_id": "rf_d16_l1",
+    "max_depth": 16,
+    "min_samples_leaf": 1,
+    "n_estimators": 500,
+    "random_state": 42,
+    "ranking": [
+      "rf_d16_l1",
+      "rf_d16_l4",
+      "rf_dNone_l4",
+      "rf_dNone_l1",
+      "rf_d8_l1",
+      "rf_d8_l4",
+      "rf_d8_l2",
+      "rf_d16_l2",
+      "rf_dNone_l2"
+    ],
+    "selection_key": [
+      4.6091348857383565,
+      5.4300295792109115,
+      -1,
+      16.0
+    ],
+    "val_mae": 4.6091348857383565,
+    "val_rmse": 5.4300295792109115
+  },
+  "test_metrics_computed": false,
+  "test_seen": false,
+  "validation_assessment": {
+    "all_checks_passed": true,
+    "outcome": "P4_VALIDATION_PASSED"
+  },
+  "validation_only": true
+}

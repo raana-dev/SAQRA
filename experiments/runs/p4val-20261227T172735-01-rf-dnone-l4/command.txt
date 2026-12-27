@@ -1,0 +1,1 @@
+python scripts/p04_validate_models.py

@@ -1,5 +1,10 @@
-# Pinned from the DSH bundled runtime used for the P1/P2 runs (Python 3.12.14).
+# Pinned for the P1–P4 runs (Python 3.12.14); P4 scikit-learn stack installed offline from verified wheels.
 pandas==3.0.1
 numpy==2.3.5
 openpyxl==3.1.5
 pillow==12.3.0
+scikit-learn==1.8.0
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+cloudpickle==3.1.3

@@ -1,0 +1,9 @@
+{
+  "expanding": false,
+  "fit": "Train-only district x calendar-month target mean",
+  "grouping": [
+    "district",
+    "calendar_month"
+  ],
+  "method_id": "historical_same_month_mean"
+}

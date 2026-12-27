@@ -224,7 +224,7 @@ class P3ForecastContractTest(unittest.TestCase):
         self.assertEqual(self.report["summary"]["lag12_semantics"], "same district same natural month one year earlier; not a trailing 12-month mean")
         self.assertEqual([c["name"] for c in m["columns"]], list(self.df.columns))
 
-    def test_no_model_fitting_code_or_artifact_before_p4(self):
+    def test_p3_build_code_remains_model_free_and_p4_evidence_is_recorded(self):
         for rel in ("scripts/p03_build_forecast_dataset.py", "src/saqra/forecast_data.py"):
             text = (ROOT / rel).read_text(encoding="utf-8")
             self.assertNotIn("sklearn", text)
@@ -232,24 +232,25 @@ class P3ForecastContractTest(unittest.TestCase):
             self.assertNotIn("RandomForest", text)
             self.assertNotIn("mean_absolute_error", text)
         self.assertEqual(self.state["phases"]["P3"]["status"], "done")
-        self.assertEqual(self.state["phases"]["P4"]["status"], "planned")
+        self.assertEqual(self.state["phases"]["P4"]["status"], "in_progress")
         self.assertEqual(self.state["phases"]["P4"]["gate_status"], "pending")
+        self.assertTrue(self.state["phases"]["P4"]["evidence"])
 
-    def test_state_records_p3_g3_closed_while_p4_remains_planned(self):
+    def test_state_records_p3_g3_closed_with_p4_validation_awaiting_author_g4(self):
         s = self.state
         self.assertEqual(s["protocol_version"], "0.3")
-        self.assertEqual(s["current_phase"], "P3")
+        self.assertEqual(s["current_phase"], "P4")
         self.assertEqual(s["phases"]["P3"]["status"], "done")
         self.assertEqual(s["phases"]["P3"]["gate_status"], "passed")
         self.assertEqual(s["phases"]["P3"]["effort_pct"], 10)
         self.assertGreaterEqual(len(s["phases"]["P3"]["evidence"]), 8)
         for rel in s["phases"]["P3"]["evidence"]:
             self.assertTrue((ROOT / rel).is_file(), rel)
-        self.assertEqual(s["phases"]["P4"]["status"], "planned")
+        self.assertEqual(s["phases"]["P4"]["status"], "in_progress")
         self.assertEqual(s["phases"]["P4"]["gate_status"], "pending")
-        self.assertEqual(s["phases"]["P4"]["evidence"], [])
-        self.assertEqual(s["blocked_by"], [])
-        self.assertEqual(s["awaiting_student"], [])
+        self.assertTrue(s["phases"]["P4"]["evidence"])
+        self.assertTrue(s["blocked_by"])
+        self.assertTrue(s["awaiting_student"])
         self.assertEqual(s["phases"]["P1"]["status"], "done")
         self.assertEqual(s["phases"]["P2"]["status"], "done")
 

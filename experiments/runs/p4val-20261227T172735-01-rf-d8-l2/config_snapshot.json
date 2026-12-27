@@ -1,0 +1,470 @@
+[
+  {
+    "bytes": 6253,
+    "document": {
+      "all_four_methods_entered_final_test": true,
+      "config_id": "saqra-p4-validation-v1",
+      "config_version": "p4-20261227-v1",
+      "dataset": {
+        "bytes": 150769,
+        "columns": 35,
+        "dataset_version": "saqra-forecast-dataset-v1",
+        "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910",
+        "feature_version": "saqra-forecast-features-v1",
+        "path": "data/processed/forecast_dataset.csv",
+        "rows": 1296,
+        "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+      },
+      "experiment_records": {
+        "git_dirty_must_be_marked_wip": true,
+        "index": "plan.md section 5.3: required columns run_id, ts, phase, stage, purpose, git_commit, worktree_dirty, data_sha256, config_sha256, feature_version, split_version, model, params_json, seed, command, metrics_json, predictions_path, status, notes",
+        "index_csv": "experiments/registry.csv",
+        "require_unique_immutable_run_directory": true,
+        "runs_directory": "experiments/runs",
+        "stage_values": [
+          "validation",
+          "locked_test",
+          "post_test_diagnostic",
+          "exploratory"
+        ],
+        "status_values": [
+          "success",
+          "failed",
+          "invalidated"
+        ]
+      },
+      "feature_columns": [
+        "lag1",
+        "lag2",
+        "lag3",
+        "lag12",
+        "mean_lag1_3",
+        "month_02",
+        "month_03",
+        "month_04",
+        "month_05",
+        "month_06",
+        "month_07",
+        "month_08",
+        "month_09",
+        "month_10",
+        "month_11",
+        "month_12",
+        "district_Changning",
+        "district_Chongming",
+        "district_Fengxian",
+        "district_Hongkou",
+        "district_Huangpu",
+        "district_Jiading",
+        "district_Jingan",
+        "district_Jinshan",
+        "district_Minhang",
+        "district_Pudong",
+        "district_Putuo",
+        "district_Qingpu",
+        "district_Songjiang",
+        "district_Xuhui",
+        "district_Yangpu"
+      ],
+      "feature_count": 31,
+      "final_test_plan_after_G4": {
+        "end": "2025-09-01",
+        "fit_on": "Train union Val (2019-01-01..2023-12-01)",
+        "historical_same_month_mean": "refit group mean using Train union Val y only",
+        "months": 21,
+        "ols": "refit ordinary least squares on Train union Val",
+        "persistence": "no fit; use actual previous-month observed y",
+        "random_forest": "refit selected RF parameters and seed on Train union Val",
+        "rows": 336,
+        "start": "2024-01-01",
+        "test_evaluations_allowed": 1,
+        "test_seen": false
+      },
+      "generated_on": "2026-12-27",
+      "identity_columns": [
+        "target_date",
+        "district"
+      ],
+      "methods": [
+        {
+          "fit": "none",
+          "id": "persistence",
+          "label_zh": "持续性基线",
+          "prediction": "lag1 = target-month minus-one prior observed PM2.5 for the same district"
+        },
+        {
+          "fit": "group mean of Train y by district x calendar month; no expanding mean",
+          "id": "historical_same_month_mean",
+          "label_zh": "历史同月均值基线",
+          "prediction": "same district x same natural month mean from Train target values only"
+        },
+        {
+          "fit": "sklearn.linear_model.LinearRegression(fit_intercept=True), no regularization, same 31 columns",
+          "id": "ols",
+          "label_zh": "普通线性回归（OLS）",
+          "prediction": "linear predictor in the fixed feature matrix"
+        },
+        {
+          "fit": "one selected rf_grid candidate; same 31 columns",
+          "id": "random_forest",
+          "label_zh": "随机森林回归",
+          "prediction": "fitted random forest prediction"
+        }
+      ],
+      "metrics": {
+        "definitions": {
+          "mae": "mean absolute error over rows of the evaluated split",
+          "rmse": "sqrt(mean squared error) over rows of the evaluated split"
+        },
+        "primary": "mae",
+        "required": [
+          "mae",
+          "rmse"
+        ]
+      },
+      "notes": [
+        "This P4 configuration only implements the pre-existing v0.3 protocol sections 4.3,4.4 and 5; it does not change research questions, features, splits, or RQ1/RQ2 artifacts.",
+        "P4 fits only on Train and scores only on Val. Test targets are never used for any fit, selection, metric, stability computation or diagnostic.",
+        "All 9 RF combinations and both baselines and OLS are retained; the complete validation run record is evidence only, not a final test result."
+      ],
+      "phase": "P4",
+      "protocol": {
+        "bytes": 33258,
+        "path": "docs/00_protocol/research_protocol.md",
+        "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2"
+      },
+      "protocol_version": "0.3",
+      "purpose": "P4 fixed validation design and selection rule; no protocol change. Test is not evaluated in P4.",
+      "rf_grid": {
+        "all_other_parameters": "scikit-learn 1.8.0 defaults",
+        "enumerate_order": "max_depth in [8,16,None], then min_samples_leaf in [1,2,4]",
+        "expected_combinations": 9,
+        "implementation_version_pin": "1.8.0",
+        "library": "scikit-learn",
+        "max_depth": [
+          8,
+          16,
+          null
+        ],
+        "min_samples_leaf": [
+          1,
+          2,
+          4
+        ],
+        "n_estimators": 500,
+        "random_state": 42
+      },
+      "schema_version": 1,
+      "selection": {
+        "applied_only_to_random_forest_grid": true,
+        "primary": "Val MAE minimum (ascending)",
+        "tie_break": [
+          "Val RMSE ascending",
+          "min_samples_leaf descending",
+          "max_depth ascending; None is deepest"
+        ],
+        "validation_never_deletes_a_method": true
+      },
+      "split_column": "split",
+      "stability_locked_for_test": {
+        "blocks": "circular consecutive 3-month blocks from the 21 Test months, each block = all 16 districts",
+        "draw": "uniform with replacement 7 start blocks, concatenate 21 months",
+        "protocol_reference": "research_protocol.md section 5.2",
+        "repeats": 5000,
+        "reported": "2.5 and 97.5 percentiles of delta_MAE = MAE_baseline - MAE_model; not a significance test",
+        "seed": 42,
+        "starts": 21
+      },
+      "study_config": {
+        "bytes": 9028,
+        "path": "configs/study.json",
+        "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da"
+      },
+      "target_column": "y",
+      "validation": {
+        "evaluate_end": "2023-12-01",
+        "evaluate_months": 12,
+        "evaluate_rows": 192,
+        "evaluate_split": "Val",
+        "evaluate_start": "2023-01-01",
+        "fit_end": "2022-12-01",
+        "fit_months": 48,
+        "fit_rows": 768,
+        "fit_split": "Train",
+        "fit_start": "2019-01-01"
+      }
+    },
+    "path": "configs/p4_validation.json",
+    "sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259"
+  },
+  {
+    "bytes": 9028,
+    "document": {
+      "author_rulings": [
+        {
+          "author_quote": "Q1: 主分析从 2016-01 起",
+          "effect": "D_all 2016-01-01 to 2025-09-01 (117 months, 1872 rows); D_full 2016-01-01 to 2024-12-01 (108 months, 1728 rows); Train, Val and Test unchanged. Excluded prefix 2014-07-01 to 2015-12-01 (18 months, 288 rows) never enters any analysis window.",
+          "id": "G1-Q1",
+          "ts": "2026-12-27T14:50:26+08:00"
+        },
+        {
+          "author_quote": "Q2: 保留 original 原值，持续披露来源限制",
+          "effect": "Keep the five official-report-silent original values without imputation; disclose in every downstream product that they are cited only via [136] and are not direct official monthly-report values.",
+          "id": "G1-Q2",
+          "ts": "2026-12-27T14:50:26+08:00"
+        },
+        {
+          "author_quote": "Q3: 本地分析继续，已确认公开共享，CC BY-NC 4.0",
+          "effect": "Author adopts CC BY-NC 4.0 as the licence basis for this task and confirms the standard as publicly shared. Local analysis continues. Preserve attribution and non-commercial terms; do not treat this as an unconditional redistribution right. Raw xlsx and derived CSV panels remain git-ignored in this repository.",
+          "id": "G1-Q3",
+          "ts": "2026-12-27T14:50:26+08:00"
+        }
+      ],
+      "config_version": "p1-20261227-v0.3",
+      "dataset": {
+        "access_date": "2026-12-27",
+        "authors": [
+          "邓伟",
+          "杨海霖",
+          "上海海事大学"
+        ],
+        "citation": "邓伟；杨海霖；上海海事大学. 2014年7月至2025年9月上海市及16个行政区时空连续空气质量数据集[DS/OL]. 国家生态科学数据中心, 2026. https://doi.org/10.1038/s41597-026-07922-9. https://cstr.cn/15732.11.nesdc.ecodb.rs.airquality.shanghai.",
+        "cstr": "https://cstr.cn/15732.11.nesdc.ecodb.rs.airquality.shanghai",
+        "name": "2014年7月至2025年9月上海市及16个行政区时空连续空气质量数据集",
+        "nesdc_detail_url": "https://www.nesdc.org.cn/sdo/detail?id=6ae95c1a7e281726cbd2b414",
+        "nesdc_license_display": "CC BY-NC 4.0",
+        "paper_doi": "10.1038/s41597-026-07922-9",
+        "publisher": "国家生态科学数据中心",
+        "raw_bytes": 327296,
+        "raw_md5": "487b070ae4892854bee198e6e50af2e5",
+        "raw_path": "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx",
+        "raw_sha256": "693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2",
+        "raw_sheet": "District-level_Data(original)",
+        "release_year": 2026,
+        "short_name": "NESDC Shanghai 16-district air quality dataset, 2014-07 to 2025-09",
+        "zenodo_concept_doi": "10.5281/zenodo.18017957",
+        "zenodo_concept_record": 18017957,
+        "zenodo_license_id": "cc-by-4.0",
+        "zenodo_record_url": "https://zenodo.org/records/18017958",
+        "zenodo_version_doi": "10.5281/zenodo.18017958",
+        "zenodo_version_record": 18017958
+      },
+      "district_order": [
+        "Huangpu",
+        "Jing'an",
+        "Xuhui",
+        "Changning",
+        "Putuo",
+        "Hongkou",
+        "Yangpu",
+        "Baoshan",
+        "Minhang",
+        "Pudong",
+        "Jiading",
+        "Jinshan",
+        "Songjiang",
+        "Fengxian",
+        "Qingpu",
+        "Chongming"
+      ],
+      "district_zh_names": {
+        "Baoshan": "宝山区",
+        "Changning": "长宁区",
+        "Chongming": "崇明区",
+        "Fengxian": "奉贤区",
+        "Hongkou": "虹口区",
+        "Huangpu": "黄浦区",
+        "Jiading": "嘉定区",
+        "Jing'an": "静安区",
+        "Jinshan": "金山区",
+        "Minhang": "闵行区",
+        "Pudong": "浦东新区",
+        "Putuo": "普陀区",
+        "Qingpu": "青浦区",
+        "Songjiang": "松江区",
+        "Xuhui": "徐汇区",
+        "Yangpu": "杨浦区"
+      },
+      "excluded_prefix": {
+        "authority": "G1-Q1",
+        "end": "2015-12-01",
+        "expected_months": 18,
+        "expected_rows": 288,
+        "reason": "Official monthly reports in this interval use 17 statistical units (old Jing-an and Zhabei separately); the original sheet has 16 labels and Jing-an is the old Jing-an value. Excluded from every analysis window under protocol v0.2.",
+        "start": "2014-07-01"
+      },
+      "mandatory_disclosures": {
+        "computed_statement": "The computed CSVs are publisher-reconstructed and gap-filled spatiotemporally continuous products. They are used only for approved descriptive supplements S1/S2, never as raw measurements, replacement original PM2.5, forecast features, model selection, or Test evidence.",
+        "excluded_prefix": "2014-07-01..2015-12-01 is excluded from all analysis; never describe the full 2160-row source sheet as a current-16-district sample.",
+        "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout.",
+        "official_silent_values": [
+          {
+            "date": "2022-04-01",
+            "district": "Changning",
+            "pm25_ugm3": 18.4
+          },
+          {
+            "date": "2022-04-01",
+            "district": "Hongkou",
+            "pm25_ugm3": 24.8
+          },
+          {
+            "date": "2022-04-01",
+            "district": "Chongming",
+            "pm25_ugm3": 26.1
+          },
+          {
+            "date": "2022-06-01",
+            "district": "Hongkou",
+            "pm25_ugm3": 20.7
+          },
+          {
+            "date": "2022-07-01",
+            "district": "Hongkou",
+            "pm25_ugm3": 20.7
+          }
+        ],
+        "protocol_section": "2.4",
+        "protocol_version": "0.3"
+      },
+      "panel_date_rule": "first day of the target month, stored as YYYY-MM-DD",
+      "panel_sort": [
+        "date:ascending",
+        "district:district_order"
+      ],
+      "plan_version": "1.0",
+      "protocol_version": "0.3",
+      "quality_bounds": {
+        "pm25_ugm3_max_sanity_inclusive": 500,
+        "pm25_ugm3_min_exclusive": 0
+      },
+      "random_state": 42,
+      "raw_fields": {
+        "district": "District",
+        "month": "Month",
+        "pm25": "PM2.5_mean",
+        "year": "Year"
+      },
+      "schema_version": 1,
+      "source_extent": {
+        "end": "2025-09-01",
+        "expected_months": 135,
+        "expected_rows": 2160,
+        "note": "Full District-level_Data(original) extent preserved as a standardized source-audit artifact only. It is not the main analysis dataset because of G1-Q1.",
+        "start": "2014-07-01"
+      },
+      "standard_columns": [
+        "date",
+        "year",
+        "month",
+        "district",
+        "pm25_ugm3"
+      ],
+      "supplementary": {
+        "S1": {
+          "city_field": "PM2.5_mean",
+          "delta": "city_computed_PM2.5_mean_minus_equal_weight_district_PM2.5",
+          "district_reference": "equal_weight_mean_of_16_original_districts",
+          "end": "2025-09-01",
+          "expected_months": 117,
+          "join_keys": [
+            "Year",
+            "Month"
+          ],
+          "start": "2016-01-01",
+          "summary_statistics": [
+            "mean_delta",
+            "mean_absolute_delta",
+            "root_mean_square_delta",
+            "max_absolute_delta"
+          ],
+          "window": "D_all"
+        },
+        "S2": {
+          "annual_aggregation": "equal_weight_mean_of_12_months_per_district",
+          "cv_ddof": 0,
+          "cv_formula": "population_sd_of_16_district_annual_means_divided_by_their_mean",
+          "districts_per_cell": 16,
+          "end_year": 2024,
+          "expected_cv_cells": 63,
+          "expected_years": 9,
+          "indicators": [
+            "PM2.5_mean",
+            "PM10_mean",
+            "O3_mean",
+            "NO2_mean",
+            "SO2_mean",
+            "CO_mean",
+            "AQI_Good_Rate_pct"
+          ],
+          "months_per_district_year": 12,
+          "start_year": 2016,
+          "units": {
+            "AQI_Good_Rate_pct": "%",
+            "CO_mean": "mg/m³",
+            "NO2_mean": "µg/m³",
+            "O3_mean": "µg/m³",
+            "PM10_mean": "µg/m³",
+            "PM2.5_mean": "µg/m³",
+            "SO2_mean": "µg/m³"
+          }
+        },
+        "approval_decision_id": "D-20261227-015",
+        "approved_at": "2026-12-27T15:50:15+08:00",
+        "city_computed": {
+          "path": "data/raw/Shanghai_Municipal_Air_Quality_Dataset_2014_2025(computed).csv",
+          "role": "S1_only",
+          "sha256": "d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6"
+        },
+        "district_computed": {
+          "path": "data/raw/Shanghai_District_Air_Quality_Dataset_2014_2025+(computed).csv",
+          "role": "S2_only",
+          "sha256": "03d0efc39ab453dfd90af2b04f0702ffd08fa82335ebcf16195d307ee5253dbc"
+        },
+        "forecast_use": false,
+        "imputation_by_this_study": false,
+        "main_panel_unchanged_sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+        "proposal_archive": "docs/00_protocol/archive/research_protocol_v0.3_proposal.md",
+        "status": "approved_for_P2",
+        "test_seen": false
+      },
+      "units": {
+        "pm25_ugm3": "µg/m³"
+      },
+      "windows": {
+        "D_all": {
+          "end": "2025-09-01",
+          "expected_months": 117,
+          "expected_rows": 1872,
+          "start": "2016-01-01"
+        },
+        "D_full": {
+          "end": "2024-12-01",
+          "expected_months": 108,
+          "expected_rows": 1728,
+          "start": "2016-01-01"
+        },
+        "Test": {
+          "end": "2025-09-01",
+          "expected_months": 21,
+          "expected_rows": 336,
+          "start": "2024-01-01"
+        },
+        "Train": {
+          "end": "2022-12-01",
+          "expected_months": 48,
+          "expected_rows": 768,
+          "start": "2019-01-01"
+        },
+        "Val": {
+          "end": "2023-12-01",
+          "expected_months": 12,
+          "expected_rows": 192,
+          "start": "2023-01-01"
+        }
+      }
+    },
+    "path": "configs/study.json",
+    "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da"
+  }
+]

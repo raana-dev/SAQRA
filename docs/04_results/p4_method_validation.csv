@@ -1,0 +1,5 @@
+method_id,method_label_zh,candidate_id,n,mae,rmse,validation_only
+persistence,持续性基线,persistence,192,5.723958333333333,7.160001745809843,True
+historical_same_month_mean,历史同月均值基线,historical_same_month_mean,192,3.9009114583333333,4.615248376645075,True
+ols,普通线性回归（OLS）,ols,192,2.452511701799716,3.03133792646314,True
+random_forest,随机森林回归,rf_d16_l1,192,4.6091348857383565,5.4300295792109115,True

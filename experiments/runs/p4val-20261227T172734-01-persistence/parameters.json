@@ -1,0 +1,5 @@
+{
+  "fit": "none",
+  "method_id": "persistence",
+  "prediction_rule": "yhat[d,t] = observed lag1 = y[d,t-1]"
+}

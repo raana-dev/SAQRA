@@ -1,0 +1,12 @@
+{
+  "candidate_id": "rf_d16_l1",
+  "mae": 4.6091348857383565,
+  "method_id": "random_forest",
+  "n": 192,
+  "n_districts": 16,
+  "n_val_months": 12,
+  "rmse": 5.4300295792109115,
+  "split": "Val",
+  "test_evaluated": false,
+  "validation_only": true
+}

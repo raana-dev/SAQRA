@@ -1,0 +1,28 @@
+{
+  "branch": "main",
+  "dirty": true,
+  "head": "81d6d877e6853ec43ee46ed3205e23ffd9ac2e84",
+  "note": "wip=true means the worktree had unstaged/uncommitted changes at launch; validation runs are not locked-test runs.",
+  "porcelain": [
+    "?? configs/p4_validation.json",
+    "?? docs/04_results/p4_leakage_recheck.json",
+    "?? experiments/registry.csv",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/command.txt",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/config_snapshot.json",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/data_fingerprint.json",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/environment.json",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/fit_summary.json",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/git_state.json",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/log.txt",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/metrics.json",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/parameters.json",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/predictions.csv",
+    "?? experiments/runs/p4val-20261227T172734-01-persistence/run.json",
+    "?? scripts/_tmp_p4_dry.py",
+    "?? scripts/p04_validate_models.py",
+    "?? src/saqra/experiment_log.py",
+    "?? src/saqra/modeling.py"
+  ],
+  "porcelain_sha256": "fd1b9088a5fe53cb306c80e6d767a377f34895c951c1e55223731de7228eab3c",
+  "wip": true
+}

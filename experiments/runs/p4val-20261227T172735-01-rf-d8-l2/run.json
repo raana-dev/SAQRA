@@ -1,0 +1,198 @@
+{
+  "artifact_id": "SAQRA-EXPERIMENT-RUN-v1",
+  "command": "python scripts/p04_validate_models.py",
+  "data_fingerprint": {
+    "code_fingerprints": {
+      "requirements.txt": {
+        "bytes": 138,
+        "path": "requirements.txt",
+        "sha256": "686ea787ce3003f570d44c3b4cc99b6dd3c5609f1c262f5ae290dd60d9a5ade3"
+      },
+      "scripts/p04_validate_models.py": {
+        "bytes": 33181,
+        "path": "scripts/p04_validate_models.py",
+        "sha256": "2b87764b49c8f8502366ab868f60122f9aae2aa46d6f00f26e6700cf2b359665"
+      },
+      "src/saqra/data.py": {
+        "bytes": 5056,
+        "path": "src/saqra/data.py",
+        "sha256": "cde12c5166a75f6a5ebb1aad973393ee9074656476b1cffbf212479d73d3aa49"
+      },
+      "src/saqra/descriptive.py": {
+        "bytes": 17092,
+        "path": "src/saqra/descriptive.py",
+        "sha256": "1f644eb7e8007e1eed902ab9a000599746d3aaea7e4b4824212dbe46143decc5"
+      },
+      "src/saqra/experiment_log.py": {
+        "bytes": 14028,
+        "path": "src/saqra/experiment_log.py",
+        "sha256": "f7ac0fbc8e640738c01d05dc1401e27b3ae2364947a38e48f4329c1fcd8a0e34"
+      },
+      "src/saqra/forecast_data.py": {
+        "bytes": 31802,
+        "path": "src/saqra/forecast_data.py",
+        "sha256": "d0affa78404d0d846201b6c378694e462a027dbb1a91f40534f9c2c0c19e48fd"
+      },
+      "src/saqra/modeling.py": {
+        "bytes": 10994,
+        "path": "src/saqra/modeling.py",
+        "sha256": "aa237364604ae1677a9525fdae7ce941e0a3892aa36a932ce674f56172861955"
+      }
+    },
+    "dataset": {
+      "bytes": 150769,
+      "path": "data/processed/forecast_dataset.csv",
+      "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+    },
+    "dataset_version": "saqra-forecast-dataset-v1",
+    "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910",
+    "feature_version": "saqra-forecast-features-v1",
+    "main_panel": {
+      "bytes": 58499,
+      "path": "data/processed/pm25_panel.csv",
+      "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+    },
+    "metadata": {
+      "bytes": 20354,
+      "path": "docs/05_data/forecast_dataset_metadata.json",
+      "sha256": "58f8253165133d430027595eed5ed7b82b58f6108939922087ad34ca4fbd9062"
+    },
+    "p4_config": {
+      "bytes": 6253,
+      "path": "configs/p4_validation.json",
+      "sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259"
+    },
+    "p4_config_sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+    "protocol": {
+      "bytes": 33258,
+      "path": "docs/00_protocol/research_protocol.md",
+      "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2"
+    },
+    "split_manifest_csv": {
+      "bytes": 31707,
+      "path": "docs/05_data/forecast_split_manifest.csv",
+      "sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376"
+    },
+    "split_manifest_json": {
+      "bytes": 1525,
+      "path": "docs/05_data/forecast_split_manifest.json",
+      "sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb"
+    },
+    "split_version": "forecast_split_manifest:0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb",
+    "study_config": {
+      "bytes": 9028,
+      "path": "configs/study.json",
+      "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da"
+    }
+  },
+  "environment": {
+    "Pillow": "12.3.0",
+    "joblib": "1.6.0",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "python_executable": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "error": null,
+  "finished_at": "2026-12-27T17:27:35+08:00",
+  "git": {
+    "branch": "main",
+    "dirty": true,
+    "head": "81d6d877e6853ec43ee46ed3205e23ffd9ac2e84",
+    "note": "wip=true means the worktree had unstaged/uncommitted changes at launch; validation runs are not locked-test runs.",
+    "porcelain": [
+      "?? configs/p4_validation.json",
+      "?? docs/04_results/p4_leakage_recheck.json",
+      "?? experiments/registry.csv",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/command.txt",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/config_snapshot.json",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/data_fingerprint.json",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/environment.json",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/fit_summary.json",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/git_state.json",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/log.txt",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/metrics.json",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/parameters.json",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/predictions.csv",
+      "?? experiments/runs/p4val-20261227T172734-01-historical-same-month-mean/run.json",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/command.txt",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/config_snapshot.json",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/data_fingerprint.json",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/environment.json",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/fit_summary.json",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/git_state.json",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/log.txt",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/metrics.json",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/parameters.json",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/predictions.csv",
+      "?? experiments/runs/p4val-20261227T172734-01-ols/run.json",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/command.txt",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/config_snapshot.json",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/data_fingerprint.json",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/environment.json",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/fit_summary.json",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/git_state.json",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/log.txt",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/metrics.json",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/parameters.json",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/predictions.csv",
+      "?? experiments/runs/p4val-20261227T172734-01-persistence/run.json",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/command.txt",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/config_snapshot.json",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/data_fingerprint.json",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/environment.json",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/fit_summary.json",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/git_state.json",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/log.txt",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/metrics.json",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/parameters.json",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/predictions.csv",
+      "?? experiments/runs/p4val-20261227T172735-01-rf-d8-l1/run.json",
+      "?? scripts/_tmp_p4_dry.py",
+      "?? scripts/p04_validate_models.py",
+      "?? src/saqra/experiment_log.py",
+      "?? src/saqra/modeling.py"
+    ],
+    "porcelain_sha256": "f689aecc9ab0d8dbee62d9e3e2ac56a91fb8a14dda7bc57d24fecff3db593d52",
+    "wip": true
+  },
+  "metrics": {
+    "candidate_id": "rf_d8_l2",
+    "mae": 4.686048694741436,
+    "method_id": "random_forest",
+    "n": 192,
+    "n_districts": 16,
+    "n_val_months": 12,
+    "rmse": 5.545643159203395,
+    "split": "Val",
+    "test_evaluated": false,
+    "validation_only": true
+  },
+  "model": "rf_d8_l2",
+  "notes": "Validation-only; fit on Train; evaluated on Val only; no Test scoring; not a locked-test result.",
+  "parameters": {
+    "all_other_parameters": "scikit-learn 1.8.0 defaults",
+    "candidate_id": "rf_d8_l2",
+    "implementation_version": "1.8.0",
+    "library": "scikit-learn",
+    "max_depth": 8,
+    "method_id": "random_forest",
+    "min_samples_leaf": 2,
+    "n_estimators": 500,
+    "n_features": 31,
+    "random_state": 42
+  },
+  "phase": "P4",
+  "purpose": "P4 validation: fit on Train only and score Val; pre-registered four-method comparison and nine-candidate RF selection; no Test evaluation.",
+  "run_dir": "experiments/runs/p4val-20261227T172735-01-rf-d8-l2",
+  "run_id": "p4val-20261227T172735-01-rf-d8-l2",
+  "schema_version": 1,
+  "seed": 42,
+  "stage": "validation",
+  "started_at": "2026-12-27T17:27:35+08:00",
+  "status": "success"
+}

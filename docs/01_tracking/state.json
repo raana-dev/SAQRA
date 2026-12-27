@@ -2,10 +2,10 @@
   "schema_version": 1,
   "plan_version": "1.0",
   "protocol_version": "0.3",
-  "updated_at": "2026-12-27T17:02:38+08:00",
-  "current_phase": "P3",
-  "current_task": "P3 已完成：1,296 行 × 35 列（31 个允许特征）forecast_dataset、数据字典、切分清单、27/27 自动泄漏检查与 30/30 unittest 已冻结；G3 passed，等待作者明确 P4 指令。未拟合模型、未计算预测指标。",
-  "next_action": "向作者报告 P3/G3 完成并等待 P4 明确指令；不得自动开始 P4、拟合模型、选择参数或对验证/Test 评分。",
+  "updated_at": "2026-12-27T17:34:18+08:00",
+  "current_phase": "P4",
+  "current_task": "P4 验证与测试锁定材料已完成：仅用 Train 拟合、Val 评价，12 个 validation run 入账（四方法＋9组RF），p4_validation 21/21、泄漏复检 27/27；按规则选中 rf_d16_l1；docs/00_protocol/test_lock_v1.md/json 已冻结但不自签。G4 待作者签字，Test 未评分、P5 未开始。",
+  "next_action": "向作者报告 P4 验证结果与 test_lock_v1 并等待 G4 作者签字确认；在此前不得运行 locked_test、不得读取或评分 Test、不得进入 P5，也不得修改已提交的验证设计和选参规则。",
   "phases": {
     "P0": {
       "status": "done",
@@ -109,13 +109,31 @@
       ]
     },
     "P4": {
-      "status": "planned",
+      "status": "in_progress",
       "effort_pct": 17,
       "gate": "G4",
       "gate_status": "pending",
-      "entry": "G3 通过",
-      "deliverable": "验证运行记录、9 组选参记录、测试锁定清单、G4 签字",
-      "evidence": []
+      "entry": "作者 2026-12-27 17:10:40 批准进入 P4；G3 通过",
+      "deliverable": "Val 验证运行记录（12条：4方法+9组RF）、按固定规则选参（rf_d16_l1）、泄漏复检、test_lock_v1 与 G4 待作者签字",
+      "evidence": [
+        "configs/p4_validation.json",
+        "src/saqra/modeling.py",
+        "src/saqra/experiment_log.py",
+        "scripts/p04_validate_models.py",
+        "tests/test_p4_validation_contract.py",
+        "docs/04_results/p4_validation.json",
+        "docs/04_results/p4_validation_report.md",
+        "docs/04_results/p4_leakage_recheck.json",
+        "docs/04_results/p4_rf_grid.csv",
+        "docs/04_results/p4_method_validation.csv",
+        "docs/04_results/p4_validation_comparisons.csv",
+        "docs/00_protocol/test_lock_v1.md",
+        "docs/00_protocol/test_lock_v1.json",
+        "docs/01_tracking/gates/G4.md",
+        "experiments/registry.csv",
+        "requirements.txt"
+      ],
+      "next_action": "等待作者 G4 签字，再进入 P5 唯一一次 locked_test"
     },
     "P5": {
       "status": "planned",
@@ -145,8 +163,31 @@
       "evidence": []
     }
   },
-  "blocked_by": [],
-  "awaiting_student": [],
+  "blocked_by": [
+    {
+      "id": "G4-TEST-LOCK-AUTHOR-PENDING",
+      "question_id": "G4-test-lock-author-signoff",
+      "reason": "G4 是作者签字关口；当前 author_confirmed=false、G4 pending、locked_test 未运行、Test 未评分。",
+      "who_can_unblock": "author",
+      "next_step": "作者确认 test_lock_v1 并在 G4.md 记录确认后，才可进入 P5 的唯一一次 locked_test。",
+      "evidence": [
+        "docs/00_protocol/test_lock_v1.md",
+        "docs/00_protocol/test_lock_v1.json",
+        "docs/01_tracking/gates/G4.md",
+        "docs/04_results/p4_validation.json"
+      ]
+    }
+  ],
+  "awaiting_student": [
+    {
+      "id": "G4-test-lock-author-signoff",
+      "blocker": "G4 待作者签字：P4 已备妥 Val-only 验证、9组RF选参和 test_lock_v1，但不能由 agent 自批。",
+      "topic": "G4 测试锁定（P4→P5）",
+      "question": "是否确认未看 Test、四方法均保留，且 test_lock_v1 的31特征、四方法规则、选中RF参数/seed、拟合期、指标、稳定性与三档规则冻结不改，并允许唯一一次 locked_test？",
+      "recommendation": "请作者审阅 docs/00_protocol/test_lock_v1.md、docs/04_results/p4_validation_report.md 与 docs/01_tracking/gates/G4.md，明确回复确认后记录签字；确认前保持 P4 in_progress、G4 pending、P5 planned。",
+      "protocol_change_required": false
+    }
+  ],
   "open_risks": [
     "G1-Q2 持续披露：5 个 original PM2.5 值无可读官方月报明文，仅 [136] 标引，不是官方月报直接值（2022-04 Changning 18.4、Hongkou 24.8、Chongming 26.1；2022-06 Hongkou 20.7；2022-07 Hongkou 20.7）。按作者裁断保留原值；所有下游产物必须显著披露，不得称全部官方月报逐值核实。",
     "G1-Q1 排除：2014-07—2015-12 共 18 月/288 行是旧静安/闸北 17 统计单位口径，已退出全部主分析窗口、训练/验证/测试及 16 区描述；原表源审计副本保留但不得作为现行 16 区分析证据。",
@@ -155,7 +196,9 @@
     "v0.2 主窗 2016-01—2025-09；2016–2018 未进入训练目标；2016–2024 为完整年可年度/自然月比较，2025 为不完整年；P1 未做 RQ 描述/建模，开题其余引用未全部独立复核。",
     "v0.3 补充边界已实现：9个P2表、6图与事实备忘持续披露 computed 为发布方重建/补齐非直接实测；S1 是口径差非预测误差，S2 CV 无量纲非监测质量；computed 仅描述，不进特征、模型选择或 Test。",
     "P3 预测表边界（不得越界）：1,296 行=2019-01—2025-09×16区；只允许 5 个同区滞后派生特征+11月+15区哑变量共31列；y 是目标非特征，split 仅元数据不可入模；特征源月严格早于目标月，lag12 是去年同月非12月滚动均值，computed S1/S2 从未作为预测输入。",
-    "P3 没有拟合模型、预测指标或选参；P4 前仍需作者明确指令，P4 必须再次自动泄漏检查并取得 G4 作者签字后才可唯一一次 Test。P01 扰动 81 cutoff×16区×31特征=40,176 格 changed=0（绝对容差 1e-12；最大表观差 7.1e-15 仅 CSV 浮点回读噪声，容差前 369 格）。"
+    "P4 已完成 Val-only 验证但 G4 仍待作者签字：Val 192 行只用于 9 组 RF 选参和诊断，不能按 Val 分数删除任何方法；OLS 的 Val 误差最低，选中 RF 优于 persistence 但差于 historical_same_month_mean。四方法（含两个基线）必须全部进入最终 Test。在作者确认前不得运行 locked_test、不得使用 Test 标签评分或进入 P5，亦不得自签 G4。",
+    "P4 验证的 12 个 run 在提交前 dirty 工作树上执行并如实标记 worktree_dirty=1/wip=true；仅属 validation stage。唯一 locked_test 必须在作者 G4 确认后的干净提交上运行，并另记账。",
+    "P4 validation report 的 code fingerprint 中 requirements.txt 是运行前历史快照（138B，686ea787…）；验证后只为记录已安装依赖 pin 更新 requirements.txt（当前 256B，b9f43d80…），模型/特征/配置/数据/选参未改，差异已在 test_lock 中披露。"
   ],
   "signoffs": [
     {
@@ -171,7 +214,11 @@
       "phase": "P4",
       "required_by": "author",
       "status": "pending",
-      "expected_record": "docs/00_protocol/test_lock_v1.md"
+      "expected_record": "docs/00_protocol/test_lock_v1.md",
+      "lock_json": "docs/00_protocol/test_lock_v1.json",
+      "prepared_by": "lead_agent",
+      "prepared_at": "2026-12-27T17:34:18+08:00",
+      "author_confirmed": false
     },
     {
       "id": "G7-final-acceptance",
@@ -180,5 +227,5 @@
       "status": "pending"
     }
   ],
-  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。 作者 2026-12-27 16:52:16 明确批准进入 P3（“作者审核通过，确认进入 P3，按协议执行。”）。P3 已按协议 v0.3 完成：forecast_dataset 1,296×35（31 特征）；p3_leakage_report 27/27、G3_PASSED；关闭后 unittest 30/30；P3 done/G3 passed，P4 仍 planned/pending。未拟合模型、未计算验证/测试指标。"
+  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。 作者 2026-12-27 16:52:16 明确批准进入 P3（“作者审核通过，确认进入 P3，按协议执行。”）。P3 已按协议 v0.3 完成：forecast_dataset 1,296×35（31 特征）；p3_leakage_report 27/27、G3_PASSED；关闭后 unittest 30/30；P3 done/G3 passed，P4 仍 planned/pending。未拟合模型、未计算验证/测试指标。 作者 2026-12-27 17:10:40 明确批准进入 P4（“作者审核通过，确认进入 P4，按协议执行。”）。P4 已按协议 v0.3 完成 Train-only fit 与 Val-only evaluation：12 个 validation run、9组RF全记录并选 rf_d16_l1；p4_validation 21/21、泄漏复检 27/27；test_lock_v1 已备妥仍待作者 G4 签字。P4 in_progress、G4 pending、P5 planned；未运行 locked_test、未看 Test 成绩。"
 }

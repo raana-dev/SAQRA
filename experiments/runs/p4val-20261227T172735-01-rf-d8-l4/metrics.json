@@ -1,0 +1,12 @@
+{
+  "candidate_id": "rf_d8_l4",
+  "mae": 4.655425591257985,
+  "method_id": "random_forest",
+  "n": 192,
+  "n_districts": 16,
+  "n_val_months": 12,
+  "rmse": 5.547647847654779,
+  "split": "Val",
+  "test_evaluated": false,
+  "validation_only": true
+}

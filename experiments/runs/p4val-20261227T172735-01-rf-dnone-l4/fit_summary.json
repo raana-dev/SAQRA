@@ -1,0 +1,8 @@
+{
+  "fit_rows": 768,
+  "max_depth": null,
+  "min_samples_leaf": 4,
+  "n_estimators": 500,
+  "n_features": 31,
+  "random_state": 42
+}

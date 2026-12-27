@@ -1,0 +1,84 @@
+{
+  "code_fingerprints": {
+    "requirements.txt": {
+      "bytes": 138,
+      "path": "requirements.txt",
+      "sha256": "686ea787ce3003f570d44c3b4cc99b6dd3c5609f1c262f5ae290dd60d9a5ade3"
+    },
+    "scripts/p04_validate_models.py": {
+      "bytes": 33181,
+      "path": "scripts/p04_validate_models.py",
+      "sha256": "2b87764b49c8f8502366ab868f60122f9aae2aa46d6f00f26e6700cf2b359665"
+    },
+    "src/saqra/data.py": {
+      "bytes": 5056,
+      "path": "src/saqra/data.py",
+      "sha256": "cde12c5166a75f6a5ebb1aad973393ee9074656476b1cffbf212479d73d3aa49"
+    },
+    "src/saqra/descriptive.py": {
+      "bytes": 17092,
+      "path": "src/saqra/descriptive.py",
+      "sha256": "1f644eb7e8007e1eed902ab9a000599746d3aaea7e4b4824212dbe46143decc5"
+    },
+    "src/saqra/experiment_log.py": {
+      "bytes": 14028,
+      "path": "src/saqra/experiment_log.py",
+      "sha256": "f7ac0fbc8e640738c01d05dc1401e27b3ae2364947a38e48f4329c1fcd8a0e34"
+    },
+    "src/saqra/forecast_data.py": {
+      "bytes": 31802,
+      "path": "src/saqra/forecast_data.py",
+      "sha256": "d0affa78404d0d846201b6c378694e462a027dbb1a91f40534f9c2c0c19e48fd"
+    },
+    "src/saqra/modeling.py": {
+      "bytes": 10994,
+      "path": "src/saqra/modeling.py",
+      "sha256": "aa237364604ae1677a9525fdae7ce941e0a3892aa36a932ce674f56172861955"
+    }
+  },
+  "dataset": {
+    "bytes": 150769,
+    "path": "data/processed/forecast_dataset.csv",
+    "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483"
+  },
+  "dataset_version": "saqra-forecast-dataset-v1",
+  "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910",
+  "feature_version": "saqra-forecast-features-v1",
+  "main_panel": {
+    "bytes": 58499,
+    "path": "data/processed/pm25_panel.csv",
+    "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208"
+  },
+  "metadata": {
+    "bytes": 20354,
+    "path": "docs/05_data/forecast_dataset_metadata.json",
+    "sha256": "58f8253165133d430027595eed5ed7b82b58f6108939922087ad34ca4fbd9062"
+  },
+  "p4_config": {
+    "bytes": 6253,
+    "path": "configs/p4_validation.json",
+    "sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259"
+  },
+  "p4_config_sha256": "f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259",
+  "protocol": {
+    "bytes": 33258,
+    "path": "docs/00_protocol/research_protocol.md",
+    "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2"
+  },
+  "split_manifest_csv": {
+    "bytes": 31707,
+    "path": "docs/05_data/forecast_split_manifest.csv",
+    "sha256": "589914c2547b813689c2d2aef2cfe37db127747fc6e871d02501c5a16669c376"
+  },
+  "split_manifest_json": {
+    "bytes": 1525,
+    "path": "docs/05_data/forecast_split_manifest.json",
+    "sha256": "0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb"
+  },
+  "split_version": "forecast_split_manifest:0d3b6a0523761c42ea8252d98aca9c2b2adcfa1a37a0a658cfcd792e2ae922bb",
+  "study_config": {
+    "bytes": 9028,
+    "path": "configs/study.json",
+    "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da"
+  }
+}

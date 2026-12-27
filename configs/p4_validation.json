@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "config_id": "saqra-p4-validation-v1",
+  "config_version": "p4-20261227-v1",
+  "phase": "P4",
+  "protocol_version": "0.3",
+  "generated_on": "2026-12-27",
+  "purpose": "P4 fixed validation design and selection rule; no protocol change. Test is not evaluated in P4.",
+  "protocol": {
+    "path": "docs/00_protocol/research_protocol.md",
+    "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+    "bytes": 33258
+  },
+  "study_config": {
+    "path": "configs/study.json",
+    "sha256": "0e06dc67d3fd795e38472e1b38feba08ec3725c77aa609f9b5d179e9127a62da",
+    "bytes": 9028
+  },
+  "dataset": {
+    "path": "data/processed/forecast_dataset.csv",
+    "sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+    "bytes": 150769,
+    "dataset_version": "saqra-forecast-dataset-v1",
+    "feature_version": "saqra-forecast-features-v1",
+    "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910",
+    "rows": 1296,
+    "columns": 35
+  },
+  "feature_columns": [
+    "lag1",
+    "lag2",
+    "lag3",
+    "lag12",
+    "mean_lag1_3",
+    "month_02",
+    "month_03",
+    "month_04",
+    "month_05",
+    "month_06",
+    "month_07",
+    "month_08",
+    "month_09",
+    "month_10",
+    "month_11",
+    "month_12",
+    "district_Changning",
+    "district_Chongming",
+    "district_Fengxian",
+    "district_Hongkou",
+    "district_Huangpu",
+    "district_Jiading",
+    "district_Jingan",
+    "district_Jinshan",
+    "district_Minhang",
+    "district_Pudong",
+    "district_Putuo",
+    "district_Qingpu",
+    "district_Songjiang",
+    "district_Xuhui",
+    "district_Yangpu"
+  ],
+  "feature_count": 31,
+  "target_column": "y",
+  "split_column": "split",
+  "identity_columns": [
+    "target_date",
+    "district"
+  ],
+  "validation": {
+    "fit_split": "Train",
+    "evaluate_split": "Val",
+    "fit_months": 48,
+    "fit_rows": 768,
+    "evaluate_months": 12,
+    "evaluate_rows": 192,
+    "fit_start": "2019-01-01",
+    "fit_end": "2022-12-01",
+    "evaluate_start": "2023-01-01",
+    "evaluate_end": "2023-12-01"
+  },
+  "methods": [
+    {
+      "id": "persistence",
+      "label_zh": "持续性基线",
+      "fit": "none",
+      "prediction": "lag1 = target-month minus-one prior observed PM2.5 for the same district"
+    },
+    {
+      "id": "historical_same_month_mean",
+      "label_zh": "历史同月均值基线",
+      "fit": "group mean of Train y by district x calendar month; no expanding mean",
+      "prediction": "same district x same natural month mean from Train target values only"
+    },
+    {
+      "id": "ols",
+      "label_zh": "普通线性回归（OLS）",
+      "fit": "sklearn.linear_model.LinearRegression(fit_intercept=True), no regularization, same 31 columns",
+      "prediction": "linear predictor in the fixed feature matrix"
+    },
+    {
+      "id": "random_forest",
+      "label_zh": "随机森林回归",
+      "fit": "one selected rf_grid candidate; same 31 columns",
+      "prediction": "fitted random forest prediction"
+    }
+  ],
+  "all_four_methods_entered_final_test": true,
+  "selection": {
+    "primary": "Val MAE minimum (ascending)",
+    "tie_break": [
+      "Val RMSE ascending",
+      "min_samples_leaf descending",
+      "max_depth ascending; None is deepest"
+    ],
+    "applied_only_to_random_forest_grid": true,
+    "validation_never_deletes_a_method": true
+  },
+  "rf_grid": {
+    "library": "scikit-learn",
+    "implementation_version_pin": "1.8.0",
+    "n_estimators": 500,
+    "max_depth": [
+      8,
+      16,
+      null
+    ],
+    "min_samples_leaf": [
+      1,
+      2,
+      4
+    ],
+    "random_state": 42,
+    "all_other_parameters": "scikit-learn 1.8.0 defaults",
+    "expected_combinations": 9,
+    "enumerate_order": "max_depth in [8,16,None], then min_samples_leaf in [1,2,4]"
+  },
+  "metrics": {
+    "primary": "mae",
+    "required": [
+      "mae",
+      "rmse"
+    ],
+    "definitions": {
+      "mae": "mean absolute error over rows of the evaluated split",
+      "rmse": "sqrt(mean squared error) over rows of the evaluated split"
+    }
+  },
+  "stability_locked_for_test": {
+    "protocol_reference": "research_protocol.md section 5.2",
+    "blocks": "circular consecutive 3-month blocks from the 21 Test months, each block = all 16 districts",
+    "starts": 21,
+    "draw": "uniform with replacement 7 start blocks, concatenate 21 months",
+    "repeats": 5000,
+    "seed": 42,
+    "reported": "2.5 and 97.5 percentiles of delta_MAE = MAE_baseline - MAE_model; not a significance test"
+  },
+  "final_test_plan_after_G4": {
+    "start": "2024-01-01",
+    "end": "2025-09-01",
+    "months": 21,
+    "rows": 336,
+    "fit_on": "Train union Val (2019-01-01..2023-12-01)",
+    "persistence": "no fit; use actual previous-month observed y",
+    "historical_same_month_mean": "refit group mean using Train union Val y only",
+    "ols": "refit ordinary least squares on Train union Val",
+    "random_forest": "refit selected RF parameters and seed on Train union Val",
+    "test_evaluations_allowed": 1,
+    "test_seen": false
+  },
+  "experiment_records": {
+    "runs_directory": "experiments/runs",
+    "index_csv": "experiments/registry.csv",
+    "require_unique_immutable_run_directory": true,
+    "git_dirty_must_be_marked_wip": true,
+    "index": "plan.md section 5.3: required columns run_id, ts, phase, stage, purpose, git_commit, worktree_dirty, data_sha256, config_sha256, feature_version, split_version, model, params_json, seed, command, metrics_json, predictions_path, status, notes",
+    "status_values": [
+      "success",
+      "failed",
+      "invalidated"
+    ],
+    "stage_values": [
+      "validation",
+      "locked_test",
+      "post_test_diagnostic",
+      "exploratory"
+    ]
+  },
+  "notes": [
+    "This P4 configuration only implements the pre-existing v0.3 protocol sections 4.3,4.4 and 5; it does not change research questions, features, splits, or RQ1/RQ2 artifacts.",
+    "P4 fits only on Train and scores only on Val. Test targets are never used for any fit, selection, metric, stability computation or diagnostic.",
+    "All 9 RF combinations and both baselines and OLS are retained; the complete validation run record is evidence only, not a final test result."
+  ]
+}
