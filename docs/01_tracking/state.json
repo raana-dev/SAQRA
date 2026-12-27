@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "plan_version": "1.0",
-  "protocol_version": "0.1",
-  "updated_at": "2026-12-27T13:35:01+08:00",
+  "protocol_version": "0.2",
+  "updated_at": "2026-12-27T14:58:29+08:00",
   "current_phase": "P1",
-  "current_task": "P1：数据体检（G1 未通过，P1 blocked；候选面板与质量/来源证据已落盘，等待作者裁断）",
-  "next_action": "请作者回答 docs/01_tracking/gates/G1.md 的 G1-Q1（区划窗口）、G1-Q2（官方月报未报告的 5 格）、G1-Q3（许可/再分发）；未获裁断前不进入 P2。",
+  "current_task": "P1 数据体检完成，G1 passed（协议 v0.2 生效）；等待作者指示是否进入 P2",
+  "next_action": "向作者报告 G1 通过、P1 完成与持续强制披露；在作者明确指示前不开始 P2。",
   "phases": {
     "P0": {
       "status": "done",
@@ -25,13 +25,15 @@
       ]
     },
     "P1": {
-      "status": "blocked",
+      "status": "done",
       "effort_pct": 12,
       "gate": "G1",
-      "gate_status": "pending",
+      "gate_status": "passed",
       "entry": "G0 通过",
-      "deliverable": "原件与 SHA-256、来源/许可记录、质量报告、标准化面板、G1",
+      "deliverable": "v0.2 数据体检：原件身份与来源许可、官方月报审计、标准化主分析面板（2016-01 起）、质量报告、G1",
       "evidence": [
+        "docs/00_protocol/research_protocol.md",
+        "docs/00_protocol/archive/research_protocol_v0.1.md",
         "configs/study.json",
         "src/saqra/data.py",
         "scripts/p01_data_qc.py",
@@ -42,6 +44,7 @@
         "docs/05_data/official_report_audit.json",
         "docs/01_tracking/gates/G1.md",
         "data/processed/pm25_panel.csv",
+        "data/processed/pm25_panel_source_audit.csv",
         "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx"
       ]
     },
@@ -100,64 +103,14 @@
       "evidence": []
     }
   },
-  "blocked_by": [
-    {
-      "id": "G1-B1_ADMIN_BOUNDARY",
-      "question_id": "G1-Q1",
-      "reason": "2014-07—2015-12（18 月×16 行=288 行）官方月报为 17 个统计单位；original 只有 16 行、无闸北，Jing'an 是旧静安单列值。Jing'an 跨 2016-01 行政范围不同，不能称现行 16 区。",
-      "who_can_unblock": "作者（研究负责人）",
-      "next_step": "请作者在 G1-Q1 中选择主分析窗口/区划口径；建议主分析从 2016-01 起（D_all 改为 117 月/1,872 行），但需作者批准协议升版。",
-      "evidence": "docs/05_data/official_report_audit.json#administrative_boundary"
-    },
-    {
-      "id": "G1-B2_OFFICIAL_SILENT_VALUES",
-      "question_id": "G1-Q2",
-      "reason": "original 有 5 格 PM2.5 值但可读官方月报未报告，且来源仅另列 [136] 的笼统主页；没有可定位的历史查询记录。5 格：2022-04 Changning 18.4、Hongkou 24.8、Chongming 26.1；2022-06 Hongkou 20.7；2022-07 Hongkou 20.7。",
-      "who_can_unblock": "作者（研究负责人）",
-      "next_step": "请作者在 G1-Q2 中选：接受 original 原值并显著披露仅 [136] 标引、设为缺失并预指定处理、或先向数据方索取证据。实现 agent 不静默选择。",
-      "evidence": "docs/05_data/official_report_audit.json#summary"
-    },
-    {
-      "id": "G1-B3_LICENCE_AMBIGUITY",
-      "question_id": "G1-Q3",
-      "reason": "NESDC 页面许可标签（CC BY-NC 4.0）与链接（CC BY 4.0）不一致且页脚限制复制传播；Zenodo 记录为 cc-by-4.0；文章许可 CC BY-NC-ND 4.0 不自动等于数据许可。利用及再分发依据未确认。",
-      "who_can_unblock": "作者（研究负责人）",
-      "next_step": "请作者在 G1-Q3 确认许可依据和是否允许公开分发原件/派生面板；若作者要求先取得数据方书面澄清，则继续停在 P1。",
-      "evidence": "docs/05_data/provenance.md"
-    }
-  ],
-  "awaiting_student": [
-    {
-      "id": "G1-Q1",
-      "blocker": "G1-B1_ADMIN_BOUNDARY",
-      "topic": "行政区划断点与主分析窗口",
-      "question": "2014-07—2015-12 官方为旧静安/闸北 17 统计单位口径，original 的 Jing'an 是旧静安且无闸北。请选：(1) 主分析从 2016-01 起（D_all 117 月/1,872 行，D_full 108 月/1,728 行，Train/Val/Test 不变；推荐，需协议升版）；(2) 保留旧窗但修改口径/RQ 表述；(3) 扩展数据规则另补证。",
-      "recommendation": "选项 1：主分析从 2016-01 起，前 18 月只可作明确标为旧静安/不含闸北的补充。",
-      "protocol_change_required": true
-    },
-    {
-      "id": "G1-Q2",
-      "blocker": "G1-B2_OFFICIAL_SILENT_VALUES",
-      "topic": "5 个官方月报未报告的 original 值",
-      "question": "2022-04 Changning 18.4、Hongkou 24.8、Chongming 26.1；2022-06 Hongkou 20.7；2022-07 Hongkou 20.7 有 original 值且 Sources 加列 [136]，但官方月报未报告。请选：(A) 接受 original 原值并在全产物明确披露仅 [136] 标引、非官方月报直接值；(B) 设缺失并按不插值原则预指定处理（需协议升版/重算窗口）；(C) 先停并索取 [136] 可定位证据。",
-      "recommendation": "若作者认定指定 original 表即数据口径，最小改动是 A 并持续披露；若要求逐值官方月报核实，选 C 或 B。",
-      "protocol_change_required": true
-    },
-    {
-      "id": "G1-Q3",
-      "blocker": "G1-B3_LICENCE_AMBIGUITY",
-      "topic": "数据许可依据与再分发范围",
-      "question": "请确认以哪项许可作为本任务再利用的依据，以及是否允许把原始 xlsx 与派生候选面板放入公开仓库/附件分发（当前仅本地、.gitignore 排除）。NESDC 标签/链接/页脚冲突，Zenodo 记录为 cc-by-4.0。",
-      "recommendation": "若无书面澄清，维持本地使用并仅引用来源；请作者给出可登记的许可依据与范围。",
-      "protocol_change_required": false
-    }
-  ],
+  "blocked_by": [],
+  "awaiting_student": [],
   "open_risks": [
-    "G1-B1：2014-07—2015-12 为旧 17 统计单位口径、original 缺闸北且 Jing'an 为旧静安单列值（288 行）；未获作者选择前所有含该段的 16 区比较/RQ 结论均不成立。",
-    "G1-B2：5 个 original 值只有笼统 [136] 标引、无官方月报或可定位快照支持；不能称全部值经官方月报逐值核实。",
-    "G1-B3：NESDC 许可显示/链接/页脚互相冲突，Zenodo 为 cc-by-4.0；数据再利用及再分发依据未确认，候选面板与原件暂不入公开 git。",
-    "官方对照边界：2015-01 原 URL 404，仅用非官方次要镜像核对 16 值；2020-03 用同部门官方替代页；4 个月月报列序不同已按表头重解析。已报告的 2,139 个值匹配、0 不符，但不构成 5 个未报值的支持。",
-    "2014/2025 是不完整年；P1 未分析也未形成 RQ 结论；开题报告其余参考文献未在 P1 全部独立复核。另外若作者选 2016-01 起主窗口，已声明的 D_all/D_full 行数与月份需重算。"
+    "G1-Q2 持续披露：5 个 original PM2.5 值无可读官方月报明文，仅 [136] 标引，不是官方月报直接值（2022-04 Changning 18.4、Hongkou 24.8、Chongming 26.1；2022-06 Hongkou 20.7；2022-07 Hongkou 20.7）。按作者裁断保留原值；所有下游产物必须显著披露，不得称全部官方月报逐值核实。",
+    "G1-Q1 排除：2014-07—2015-12 共 18 月/288 行是旧静安/闸北 17 统计单位口径，已退出全部主分析窗口、训练/验证/测试及 16 区描述；原表源审计副本保留但不得作为现行 16 区分析证据。",
+    "G1-Q3 许可：作者确认公开共享及 CC BY-NC 4.0 许可依据；本地分析继续，原件与标准化 CSV 仍仅本地、不入公开 git。不得扩大为无条件再分发；署名、非商业，引用按 provenance。",
+    "官方对照边界：v0.2 主窗 117 月计 1,867 个官方给值全部匹配、0 不符，另有 5 格官方未报；全表 135 月为 2,139 匹配 + 2015-01 次要镜像 16 + 5 未报；2020-03 同部门替代页，4 个月按表头重解析；2014-10 Yangpu Sources 标签异常仅在已排除段。",
+    "v0.2 主窗 2016-01—2025-09；2016–2018 未进入训练目标；2016–2024 为完整年可年度/自然月比较，2025 为不完整年；P1 未做 RQ 描述/建模，开题其余引用未全部独立复核。"
   ],
   "signoffs": [
     {
@@ -182,5 +135,5 @@
       "status": "pending"
     }
   ],
-  "notes": "状态更正：protocol_version 由旧字符串 0.1-draft 改为生效版 0.1（research_protocol.md 头表仍 v0.1 生效版，内容未改）。P1 数据体检发现三项 G1 阻塞，P1=blocked、G1=pending 未通过、awaiting_student 3 条；候选面板只作质控产物，不得用于 P2。2026-12-27 13:10:04 作者 G0 确认记录保持不变。 最终复核：p01_data_qc.py 重跑 38/38；tests/test_p1_data_contract.py unittest 8/8 通过（仅将回构 panel 的 ISO date 字符串转 datetime 后比较，未改源数值、配置或面板）；scripts/_tmp_* 临时取证文件已清理，仅留 scripts/p01_data_qc.py；候选面板 SHA-256 未变。"
+  "notes": "v0.2 依据作者 2026-12-27 14:50:26 的 G1-Q1/Q2/Q3 裁断生效（m00886）：主分析从 2016-01 起，5 格 original 原值保留并持续披露，许可依据 CC BY-NC 4.0 已确认、本地分析继续。P1 已重跑 QC 46/46 通过；unittest 10/10 通过（首次两处测试断言写错，已改为匹配 config 披露原文和实际源值种类数，未改数据、配置或 QC）；G1 passed，P1 done；未开始 P2。主面板 1872 行、源审计副本 2160 行。"
 }

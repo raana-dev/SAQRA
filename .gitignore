@@ -1,6 +1,7 @@
-# Raw source is local-only until the data-licence question in docs/05_data/provenance.md is resolved.
+# Local-only data after G1-Q3: author adopts CC BY-NC 4.0 as the task licence basis and confirms the standard as publicly shared. Raw xlsx and derived CSV panels remain in the working tree, not redistributed through this repository; preserve attribution and non-commercial terms.
 data/raw/*.xlsx
 data/processed/pm25_panel.csv
+data/processed/pm25_panel_source_audit.csv
 
 # Python caches
 __pycache__/

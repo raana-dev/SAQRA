@@ -4267,5 +4267,34 @@
       "official_alternate_page": 1,
       "header_aware_reparse": 4
     }
+  },
+  "main_window_summary": {
+    "start": "2016-01",
+    "end": "2025-09",
+    "months": 117,
+    "official_report_values_compared": 1867,
+    "official_report_values_matched": 1867,
+    "official_report_values_mismatched": 0,
+    "official_pm25_values_not_reported": 5,
+    "total_dataset_values": 1872,
+    "dataset_values_supported_by_readable_official_monthly_report": 1867,
+    "dataset_values_supported_only_by_source_136": 5,
+    "months_with_any_official_missing": [
+      "2022-04",
+      "2022-06",
+      "2022-07"
+    ],
+    "legacy_17_unit_months_in_window": 0,
+    "verification_basis_counts": {
+      "direct_monthly_report": 112,
+      "official_alternate_page": 1,
+      "header_aware_reparse": 4
+    },
+    "note": "Added after author G1-Q1/Q2 rulings and protocol v0.2. Counts computed from monthly_report_audit; original 2014-07..2025-09 summary above remains unchanged as the full-source audit."
+  },
+  "author_rulings_applied": {
+    "ts": "2026-12-27T14:50:26+08:00",
+    "quote": "Q1: 主分析从 2016-01 起; Q2: 保留 original 原值，持续披露来源限制; Q3: 本地分析继续，已确认公开共享，CC BY-NC 4.0",
+    "protocol_version": "0.2"
   }
 }

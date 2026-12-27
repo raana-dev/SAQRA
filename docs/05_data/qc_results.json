@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
-  "artifact_id": "P1-QC-v1",
+  "schema_version": 2,
+  "artifact_id": "P1-QC-v2",
   "generated_by": "scripts/p01_data_qc.py",
-  "scope": "P1 structural, type, range, completeness, and window-count checks only; no modeling, no imputation, no interpolation.",
+  "scope": "P1 structural, type, range, completeness, and window-count checks for protocol v0.2; no modeling, no imputation, no interpolation.",
   "input": {
     "path": "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx",
     "sheet": "District-level_Data(original)",
@@ -27,6 +27,22 @@
   },
   "output": {
     "path": "data/processed/pm25_panel.csv",
+    "sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+    "bytes": 58499,
+    "rows": 1872,
+    "columns": [
+      "date",
+      "year",
+      "month",
+      "district",
+      "pm25_ugm3"
+    ],
+    "encoding": "utf-8",
+    "newline": "LF",
+    "note": "G1-passed main analysis panel under protocol v0.2: D_all only (2016-01—2025-09; 117 months; 16 districts; 1,872 rows)."
+  },
+  "source_audit_output": {
+    "path": "data/processed/pm25_panel_source_audit.csv",
     "sha256": "37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9",
     "bytes": 67523,
     "rows": 2160,
@@ -37,15 +53,13 @@
       "district",
       "pm25_ugm3"
     ],
-    "encoding": "utf-8",
-    "newline": "LF",
-    "note": "Candidate standardized panel; do not use in P2 until G1 is passed. Local-only pending licence decision."
+    "note": "Full standardized source extent (2014-07—2025-09; 2,160 rows) retained for provenance audit only. Never use in any analysis window; first 18 months are excluded by G1-Q1."
   },
   "config": {
     "path": "configs/study.json",
-    "config_version": "p1-20261227",
+    "config_version": "p1-20261227-v0.2",
     "plan_version": "1.0",
-    "protocol_version": "0.1"
+    "protocol_version": "0.2"
   },
   "checks": [
     {
@@ -102,14 +116,21 @@
     },
     {
       "id": "Q07",
-      "check": "raw row count",
+      "check": "full source sheet row count",
       "expected": 2160,
       "observed": 2160,
       "passed": true
     },
     {
       "id": "Q08",
-      "check": "standard column order",
+      "check": "source-audit standardized artifact row count",
+      "expected": 2160,
+      "observed": 2160,
+      "passed": true
+    },
+    {
+      "id": "Q09",
+      "check": "source-audit artifact has standard columns",
       "expected": [
         "date",
         "year",
@@ -127,84 +148,96 @@
       "passed": true
     },
     {
-      "id": "Q09",
-      "check": "written row count",
-      "expected": 2160,
-      "observed": 2160,
-      "passed": true
-    },
-    {
       "id": "Q10",
-      "check": "written columns exactly five",
-      "expected": 5,
-      "observed": 5,
+      "check": "main standard column order",
+      "expected": [
+        "date",
+        "year",
+        "month",
+        "district",
+        "pm25_ugm3"
+      ],
+      "observed": [
+        "date",
+        "year",
+        "month",
+        "district",
+        "pm25_ugm3"
+      ],
       "passed": true
     },
     {
       "id": "Q11",
-      "check": "no missing cell in standard panel",
+      "check": "main written row count",
+      "expected": 1872,
+      "observed": 1872,
+      "passed": true
+    },
+    {
+      "id": "Q12",
+      "check": "no missing cell in main panel",
       "expected": 0,
       "observed": 0,
       "passed": true
     },
     {
-      "id": "Q12",
+      "id": "Q13",
       "check": "year is integer",
       "expected": "integer",
       "observed": "int64",
       "passed": true
     },
     {
-      "id": "Q13",
+      "id": "Q14",
       "check": "month is integer",
       "expected": "integer",
       "observed": "int64",
       "passed": true
     },
     {
-      "id": "Q14",
+      "id": "Q15",
       "check": "pm25_ugm3 is floating",
       "expected": "float",
       "observed": "float64",
       "passed": true
     },
     {
-      "id": "Q15",
-      "check": "all PM2.5 values finite",
-      "expected": 0,
-      "observed": 0,
-      "passed": true
-    },
-    {
       "id": "Q16",
-      "check": "month is within 1..12",
+      "check": "all main PM2.5 values finite",
       "expected": 0,
       "observed": 0,
       "passed": true
     },
     {
       "id": "Q17",
+      "check": "month is within 1..12",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "Q18",
       "check": "date is first day of month",
       "expected": true,
       "observed": true,
       "passed": true
     },
     {
-      "id": "Q18",
+      "id": "Q19",
       "check": "date agrees with year and month",
       "expected": 0,
       "observed": 0,
       "passed": true
     },
     {
-      "id": "Q19",
+      "id": "Q20",
       "check": "no duplicate month x district key",
       "expected": 0,
       "observed": 0,
       "passed": true
     },
     {
-      "id": "Q20",
+      "id": "Q21",
       "check": "every month has exactly 16 rows",
       "expected": [
         16
@@ -215,18 +248,18 @@
       "passed": true
     },
     {
-      "id": "Q21",
-      "check": "every district has exactly 135 rows",
+      "id": "Q22",
+      "check": "every district has exactly 117 rows",
       "expected": [
-        135
+        117
       ],
       "observed": [
-        135
+        117
       ],
       "passed": true
     },
     {
-      "id": "Q22",
+      "id": "Q23",
       "check": "district label set equals frozen 16-label codebook",
       "expected": [
         "Baoshan",
@@ -267,34 +300,34 @@
       "passed": true
     },
     {
-      "id": "Q23",
-      "check": "135 unique calendar months",
-      "expected": 135,
-      "observed": 135,
-      "passed": true
-    },
-    {
       "id": "Q24",
-      "check": "months are a contiguous 2014-07..2025-09 sequence",
-      "expected": 135,
-      "observed": 135,
+      "check": "117 unique calendar months",
+      "expected": 117,
+      "observed": 117,
       "passed": true
     },
     {
       "id": "Q25",
-      "check": "date range endpoints",
+      "check": "months are a contiguous 2016-01..2025-09 sequence",
+      "expected": 117,
+      "observed": 117,
+      "passed": true
+    },
+    {
+      "id": "Q26",
+      "check": "main date range endpoints",
       "expected": [
-        "2014-07-01",
+        "2016-01-01",
         "2025-09-01"
       ],
       "observed": [
-        "2014-07-01",
+        "2016-01-01",
         "2025-09-01"
       ],
       "passed": true
     },
     {
-      "id": "Q26",
+      "id": "Q27",
       "check": "rows sorted by date then frozen district order",
       "expected": true,
       "observed": true,
@@ -302,60 +335,67 @@
     },
     {
       "id": "Q28",
-      "check": "PM2.5 strictly greater than zero",
+      "check": "G1-Q1 excluded prefix has zero rows in main panel",
       "expected": 0,
       "observed": 0,
       "passed": true
     },
     {
       "id": "Q29",
-      "check": "PM2.5 not above sanity ceiling 500",
+      "check": "PM2.5 strictly greater than zero",
       "expected": 0,
       "observed": 0,
       "passed": true
     },
     {
       "id": "Q30",
-      "check": "standardization preserves multiset of all PM2.5 values without rounding",
+      "check": "PM2.5 not above sanity ceiling 500",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "id": "Q31",
+      "check": "source-audit standardization preserves multiset of all PM2.5 values without rounding",
       "expected": true,
       "observed": true,
       "passed": true
     },
     {
-      "id": "Q31",
-      "check": "row count is preserved by standardization",
-      "expected": 2160,
-      "observed": 2160,
+      "id": "Q32",
+      "check": "main panel preserves multiset of PM2.5 values from source rows in window",
+      "expected": true,
+      "observed": true,
       "passed": true
     },
     {
-      "id": "Q32-D_all",
+      "id": "Q33-D_all",
       "check": "window D_all row/month counts",
       "expected": [
-        2160,
-        135
+        1872,
+        117
       ],
       "observed": [
-        2160,
-        135
+        1872,
+        117
       ],
       "passed": true
     },
     {
-      "id": "Q32-D_full",
+      "id": "Q33-D_full",
       "check": "window D_full row/month counts",
       "expected": [
-        1920,
-        120
+        1728,
+        108
       ],
       "observed": [
-        1920,
-        120
+        1728,
+        108
       ],
       "passed": true
     },
     {
-      "id": "Q32-Train",
+      "id": "Q33-Train",
       "check": "window Train row/month counts",
       "expected": [
         768,
@@ -368,7 +408,7 @@
       "passed": true
     },
     {
-      "id": "Q32-Val",
+      "id": "Q33-Val",
       "check": "window Val row/month counts",
       "expected": [
         192,
@@ -381,7 +421,7 @@
       "passed": true
     },
     {
-      "id": "Q32-Test",
+      "id": "Q33-Test",
       "check": "window Test row/month counts",
       "expected": [
         336,
@@ -394,47 +434,153 @@
       "passed": true
     },
     {
-      "id": "Q33",
-      "check": "no records outside D_all range",
+      "id": "Q34",
+      "check": "no main-panel records outside D_all range",
       "expected": 0,
       "observed": 0,
       "passed": true
     },
     {
-      "id": "Q34",
-      "check": "boundary anomaly count in audit equals 18 months x 16 rows",
+      "id": "Q35",
+      "check": "boundary anomaly count in full-source audit equals 18 months x 16 rows",
       "expected": 288,
       "observed": 288,
       "passed": true
     },
     {
-      "id": "Q35",
-      "check": "official-silent value count in audit is the recorded five cells",
+      "id": "Q36",
+      "check": "official-silent value count in full-source audit is the recorded five cells",
       "expected": 5,
       "observed": 5,
+      "passed": true
+    },
+    {
+      "id": "Q37",
+      "check": "main panel equals source-audit rows selected by its exact date window",
+      "expected": true,
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "Q38",
+      "check": "source-audit standardized artifact covers declared full source extent",
+      "expected": [
+        "2014-07-01",
+        "2025-09-01",
+        135
+      ],
+      "observed": [
+        "2014-07-01",
+        "2025-09-01",
+        135
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q39",
+      "check": "excluded prefix is exactly 18 months / 288 rows in source-audit artifact",
+      "expected": [
+        18,
+        288
+      ],
+      "observed": [
+        18,
+        288
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q40",
+      "check": "all five official-silent cells remain in main panel and equal the mandatory disclosure list",
+      "expected": [
+        [
+          "2022-04-01",
+          "Changning",
+          18.4
+        ],
+        [
+          "2022-04-01",
+          "Chongming",
+          26.1
+        ],
+        [
+          "2022-04-01",
+          "Hongkou",
+          24.8
+        ],
+        [
+          "2022-06-01",
+          "Hongkou",
+          20.7
+        ],
+        [
+          "2022-07-01",
+          "Hongkou",
+          20.7
+        ]
+      ],
+      "observed": [
+        [
+          "2022-04-01",
+          "Changning",
+          18.4
+        ],
+        [
+          "2022-04-01",
+          "Chongming",
+          26.1
+        ],
+        [
+          "2022-04-01",
+          "Hongkou",
+          24.8
+        ],
+        [
+          "2022-06-01",
+          "Hongkou",
+          20.7
+        ],
+        [
+          "2022-07-01",
+          "Hongkou",
+          20.7
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q41",
+      "check": "configuration is protocol v0.2",
+      "expected": "0.2",
+      "observed": "0.2",
+      "passed": true
+    },
+    {
+      "id": "Q42",
+      "check": "all three author G1 rulings are recorded in config",
+      "expected": 3,
+      "observed": 3,
       "passed": true
     }
   ],
   "check_totals": {
-    "total_checks": 38,
-    "passed": 38,
+    "total_checks": 46,
+    "passed": 46,
     "failed": []
   },
   "structure": {
-    "rows": 2160,
+    "rows": 1872,
     "columns": 5,
-    "months": 135,
+    "months": 117,
     "districts": 16,
-    "date_min": "2014-07-01",
+    "date_min": "2016-01-01",
     "date_max": "2025-09-01",
     "duplicate_month_district_keys": 0,
     "rows_per_month_min": 16,
     "rows_per_month_max": 16,
-    "rows_per_district_min": 135,
-    "rows_per_district_max": 135,
+    "rows_per_district_min": 117,
+    "rows_per_district_max": 117,
     "year_row_counts": {
-      "2014": 96,
-      "2015": 192,
       "2016": 192,
       "2017": 192,
       "2018": 192,
@@ -447,40 +593,40 @@
       "2025": 144
     },
     "district_row_counts": {
-      "Baoshan": 135,
-      "Changning": 135,
-      "Chongming": 135,
-      "Fengxian": 135,
-      "Hongkou": 135,
-      "Huangpu": 135,
-      "Jiading": 135,
-      "Jing'an": 135,
-      "Jinshan": 135,
-      "Minhang": 135,
-      "Pudong": 135,
-      "Putuo": 135,
-      "Qingpu": 135,
-      "Songjiang": 135,
-      "Xuhui": 135,
-      "Yangpu": 135
+      "Baoshan": 117,
+      "Changning": 117,
+      "Chongming": 117,
+      "Fengxian": 117,
+      "Hongkou": 117,
+      "Huangpu": 117,
+      "Jiading": 117,
+      "Jing'an": 117,
+      "Jinshan": 117,
+      "Minhang": 117,
+      "Pudong": 117,
+      "Putuo": 117,
+      "Qingpu": 117,
+      "Songjiang": 117,
+      "Xuhui": 117,
+      "Yangpu": 117
     },
     "window_summary": {
       "D_all": {
-        "start": "2014-07-01",
+        "start": "2016-01-01",
         "end": "2025-09-01",
-        "expected_rows": 2160,
-        "observed_rows": 2160,
-        "expected_months": 135,
-        "observed_months": 135,
+        "expected_rows": 1872,
+        "observed_rows": 1872,
+        "expected_months": 117,
+        "observed_months": 117,
         "passed": true
       },
       "D_full": {
-        "start": "2015-01-01",
+        "start": "2016-01-01",
         "end": "2024-12-01",
-        "expected_rows": 1920,
-        "observed_rows": 1920,
-        "expected_months": 120,
-        "observed_months": 120,
+        "expected_rows": 1728,
+        "observed_rows": 1728,
+        "expected_months": 108,
+        "observed_months": 108,
         "passed": true
       },
       "Train": {
@@ -512,21 +658,36 @@
       }
     }
   },
+  "source_extent": {
+    "rows": 2160,
+    "months": 135,
+    "date_min": "2014-07-01",
+    "date_max": "2025-09-01",
+    "sha256": "37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9"
+  },
+  "excluded_prefix": {
+    "rows": 288,
+    "months": 18,
+    "start": "2014-07-01",
+    "end": "2015-12-01",
+    "in_main_rows": 0,
+    "authority": "G1-Q1 / protocol v0.2 §2.4"
+  },
   "pm25_summary": {
-    "n": 2160,
+    "n": 1872,
     "n_missing": 0,
     "n_nonfinite": 0,
     "n_le_zero": 0,
     "min": 11.8,
-    "max": 99.0,
-    "mean": 35.99615740740741,
-    "median": 34.0,
-    "std_ddof1": 15.052048006581751,
+    "max": 78.0,
+    "mean": 33.20176282051282,
+    "median": 31.0,
+    "std_ddof1": 12.764236017187024,
     "unit": "µg/m³",
     "sanity_ceiling_inclusive": 500
   },
   "anomaly_flags": {
-    "policy": "Flag only. No interpolation, no imputation, no deletion, no replacement, and no district change was performed.",
+    "policy": "Flag and disclose only. No interpolation, no imputation, no deletion, no replacement, and no district change was performed.",
     "administrative_boundary": {
       "months": [
         "2014-07",
@@ -551,7 +712,8 @@
       "month_count": 18,
       "affected_rows": 288,
       "kind": "legacy_17_statistical_units; Jing'an=old Jing'an; Zhabei omitted",
-      "affects_G1": true
+      "status": "excluded_from_all_analysis_windows_by_G1-Q1",
+      "main_rows_affected": 0
     },
     "official_report_silent_dataset_values": {
       "cells": [
@@ -613,7 +775,8 @@
       ],
       "count": 5,
       "detail": "Official monthly report has no PM2.5 number for these cells; the dataset original has a value and cites [136] in addition to the monthly report. See official_report_audit.json.",
-      "affects_G1": true
+      "status": "retained_original_and_mandatory_disclosure_G1-Q2",
+      "in_main_analysis": true
     },
     "source_metadata_anomaly": {
       "month": "2014-10",
@@ -625,59 +788,112 @@
     },
     "data_quality_checks_failed": []
   },
+  "mandatory_disclosures": {
+    "protocol_version": "0.2",
+    "protocol_section": "2.4",
+    "excluded_prefix": "2014-07-01..2015-12-01 is excluded from all analysis; never describe the full 2160-row source sheet as a current-16-district sample.",
+    "official_silent_values": [
+      {
+        "date": "2022-04-01",
+        "district": "Changning",
+        "pm25_ugm3": 18.4
+      },
+      {
+        "date": "2022-04-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 24.8
+      },
+      {
+        "date": "2022-04-01",
+        "district": "Chongming",
+        "pm25_ugm3": 26.1
+      },
+      {
+        "date": "2022-06-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 20.7
+      },
+      {
+        "date": "2022-07-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 20.7
+      }
+    ],
+    "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout."
+  },
   "gate_assessment": {
     "gate": "G1",
-    "outcome": "NOT_PASSED_BLOCKED_AWAITING_AUTHOR",
-    "state_gate_status": "pending",
-    "phase_status": "blocked",
+    "outcome": "G1_PASSED",
+    "state_gate_status": "passed",
+    "phase_status": "done",
     "g1_conditions": [
       {
         "condition": "合法、可追溯的数据来源",
-        "assessment": "待作者确认许可依据：NESDC 页面标签(CC BY-NC 4.0)与其链接(CC BY 4.0)及平台版权声明矛盾；Zenodo 记录为 CC BY 4.0；官方附件列表当前为 0，已用 Zenodo 重取同哈希原件核对",
-        "blocked": true
-      },
-      {
-        "condition": "确为指定数据表和字段",
-        "assessment": "通过：District-level_Data(original) 的 PM2.5_mean，未使用 computed 的数值",
+        "assessment": "成立：原始 xlsx 的 SHA-256/MD5/bytes 与固定配置一致，Zenodo 版本记录重取同文件；作者 G1-Q2/Q3 已裁断来源披露与 CC BY-NC 4.0 许可依据。",
+        "passed": true,
         "blocked": false
       },
       {
-        "condition": "16区 x 135月完整唯一",
-        "assessment": "算术上通过：2160行、135个连续月、每月16行、district-date零重复；但2014-07..2015-12为旧17统计单位口径且未含闸北，因此“16区”语义不成立，待作者决定窗口",
-        "blocked": true
+        "condition": "确为指定数据表和字段",
+        "assessment": "成立：District-level_Data(original) 的 PM2.5_mean；没有使用 computed 数值或其他污染物。",
+        "passed": true,
+        "blocked": false
+      },
+      {
+        "condition": "经 v0.2 修订的主分析窗完整唯一：16 区 x 117 月",
+        "assessment": "成立：2016-01—2025-09 共 1,872 行，每月 16 行、每区 117 行，date x district 重复 0；2014-07—2015-12 的 288 行只在 source-audit，不在主面板。",
+        "passed": true,
+        "blocked": false
       },
       {
         "condition": "数值可计算",
-        "assessment": "通过：统一表无缺失、无重复键、无非数值/非有限值、无负值，范围11.8..99.0",
+        "assessment": "成立：主面板无缺失、无非数值/非有限值、无负值，范围 11.8..99.0；5 个官方静默格依作者 G1-Q2 保留并强制披露。",
+        "passed": true,
         "blocked": false
       },
       {
         "condition": "单位和区划口径明确",
-        "assessment": "单位通过(PM2.5 µg/m³，Summary!C16及单位注)；区划不通过：2014-07..2015-12的 Jing'an 是旧静安区值，闸北缺列，待作者裁断",
-        "blocked": true
+        "assessment": "成立：单位 µg/m³（Summary!C16、单位注）；主分析只从 2016-01 起，排除旧 17 统计单位口径段，且不得把全表称现行 16 区。",
+        "passed": true,
+        "blocked": false
       }
     ],
-    "blockers": [
-      {
-        "code": "G1-B1_ADMIN_BOUNDARY",
-        "severity": "blocking",
-        "summary": "2014-07..2015-12 (18 months x 16 = 288 rows) 官方月报为17个统计单位；数据集的 Jing'an 等于旧静安区单列值，不含闸北。2016-01起才为16区。",
-        "evidence": "docs/05_data/official_report_audit.json#administrative_boundary"
-      },
-      {
-        "code": "G1-B2_OFFICIAL_SILENT_VALUES",
-        "severity": "blocking_pending_author_acceptance",
-        "summary": "5 cells in dataset original have values but official monthly reports omit them: 2022-04 Changning 18.4, Hongkou 24.8, Chongming 26.1; 2022-06 Hongkou 20.7; 2022-07 Hongkou 20.7. Dataset cites [136] as an additional source; [136] has no precise page/API.",
-        "evidence": "docs/05_data/official_report_audit.json#summary and #monthly_report_audit"
-      },
-      {
-        "code": "G1-B3_LICENCE_AMBIGUITY",
-        "severity": "blocking_pending_author_confirmation",
-        "summary": "NESDC displayed licence label/link inconsistent and footer restricts copying/distribution; Zenodo record is open cc-by-4.0. We treat raw and candidate panel as local-only until author decides, and do not call usage legally cleared for redistribution.",
-        "evidence": "docs/05_data/provenance.md"
-      }
-    ],
-    "must_not_start_P2": true,
-    "author_decision_needed": "docs/01_tracking/gates/G1.md"
+    "blockers": [],
+    "must_not_start_P2": false,
+    "author_decision_needed": null,
+    "author_ruling_ref": "docs/01_tracking/gates/G1.md",
+    "required_disclosures": {
+      "protocol_version": "0.2",
+      "protocol_section": "2.4",
+      "excluded_prefix": "2014-07-01..2015-12-01 is excluded from all analysis; never describe the full 2160-row source sheet as a current-16-district sample.",
+      "official_silent_values": [
+        {
+          "date": "2022-04-01",
+          "district": "Changning",
+          "pm25_ugm3": 18.4
+        },
+        {
+          "date": "2022-04-01",
+          "district": "Hongkou",
+          "pm25_ugm3": 24.8
+        },
+        {
+          "date": "2022-04-01",
+          "district": "Chongming",
+          "pm25_ugm3": 26.1
+        },
+        {
+          "date": "2022-06-01",
+          "district": "Hongkou",
+          "pm25_ugm3": 20.7
+        },
+        {
+          "date": "2022-07-01",
+          "district": "Hongkou",
+          "pm25_ugm3": 20.7
+        }
+      ],
+      "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout."
+    }
   }
 }

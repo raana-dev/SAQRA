@@ -1,8 +1,10 @@
-"""P1 data contract for the SAQRA primary panel.
+"""P1 data contract for the SAQRA primary panel (protocol v0.2).
 
 This module reads ONLY the NESDC workbook sheet
 ``District-level_Data(original)`` and standardizes its PM2.5 monthly mean.
-The computed sheet is deliberately never read here.
+The computed sheet is deliberately never read here. The full 2,160-row
+standardized source-audit artifact preserves the original-sheet extent; the
+main analysis panel is the configured D_all window beginning 2016-01-01.
 """
 
 from __future__ import annotations
@@ -40,7 +42,13 @@ def raw_path(config: dict[str, Any]) -> Path:
 
 
 def panel_path() -> Path:
+    """The main-analysis panel written only from the configured D_all window."""
     return REPO_ROOT / "data" / "processed" / "pm25_panel.csv"
+
+
+def source_panel_path() -> Path:
+    """The full source-extent standardized audit artifact (never for analysis)."""
+    return REPO_ROOT / "data" / "processed" / "pm25_panel_source_audit.csv"
 
 
 def read_original_district(config: dict[str, Any]) -> pd.DataFrame:

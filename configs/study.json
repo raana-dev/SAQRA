@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "config_version": "p1-20261227",
+  "config_version": "p1-20261227-v0.2",
   "plan_version": "1.0",
-  "protocol_version": "0.1",
+  "protocol_version": "0.2",
   "dataset": {
     "name": "2014年7月至2025年9月上海市及16个行政区时空连续空气质量数据集",
     "short_name": "NESDC Shanghai 16-district air quality dataset, 2014-07 to 2025-09",
@@ -90,16 +90,16 @@
   ],
   "windows": {
     "D_all": {
-      "start": "2014-07-01",
+      "start": "2016-01-01",
       "end": "2025-09-01",
-      "expected_months": 135,
-      "expected_rows": 2160
+      "expected_months": 117,
+      "expected_rows": 1872
     },
     "D_full": {
-      "start": "2015-01-01",
+      "start": "2016-01-01",
       "end": "2024-12-01",
-      "expected_months": 120,
-      "expected_rows": 1920
+      "expected_months": 108,
+      "expected_rows": 1728
     },
     "Train": {
       "start": "2019-01-01",
@@ -124,5 +124,73 @@
     "pm25_ugm3_min_exclusive": 0,
     "pm25_ugm3_max_sanity_inclusive": 500
   },
-  "random_state": 42
+  "random_state": 42,
+  "source_extent": {
+    "start": "2014-07-01",
+    "end": "2025-09-01",
+    "expected_months": 135,
+    "expected_rows": 2160,
+    "note": "Full District-level_Data(original) extent preserved as a standardized source-audit artifact only. It is not the main analysis dataset because of G1-Q1."
+  },
+  "excluded_prefix": {
+    "start": "2014-07-01",
+    "end": "2015-12-01",
+    "expected_months": 18,
+    "expected_rows": 288,
+    "authority": "G1-Q1",
+    "reason": "Official monthly reports in this interval use 17 statistical units (old Jing-an and Zhabei separately); the original sheet has 16 labels and Jing-an is the old Jing-an value. Excluded from every analysis window under protocol v0.2."
+  },
+  "author_rulings": [
+    {
+      "id": "G1-Q1",
+      "ts": "2026-12-27T14:50:26+08:00",
+      "author_quote": "Q1: 主分析从 2016-01 起",
+      "effect": "D_all 2016-01-01 to 2025-09-01 (117 months, 1872 rows); D_full 2016-01-01 to 2024-12-01 (108 months, 1728 rows); Train, Val and Test unchanged. Excluded prefix 2014-07-01 to 2015-12-01 (18 months, 288 rows) never enters any analysis window."
+    },
+    {
+      "id": "G1-Q2",
+      "ts": "2026-12-27T14:50:26+08:00",
+      "author_quote": "Q2: 保留 original 原值，持续披露来源限制",
+      "effect": "Keep the five official-report-silent original values without imputation; disclose in every downstream product that they are cited only via [136] and are not direct official monthly-report values."
+    },
+    {
+      "id": "G1-Q3",
+      "ts": "2026-12-27T14:50:26+08:00",
+      "author_quote": "Q3: 本地分析继续，已确认公开共享，CC BY-NC 4.0",
+      "effect": "Author adopts CC BY-NC 4.0 as the licence basis for this task and confirms the standard as publicly shared. Local analysis continues. Preserve attribution and non-commercial terms; do not treat this as an unconditional redistribution right. Raw xlsx and derived CSV panels remain git-ignored in this repository."
+    }
+  ],
+  "mandatory_disclosures": {
+    "protocol_version": "0.2",
+    "protocol_section": "2.4",
+    "excluded_prefix": "2014-07-01..2015-12-01 is excluded from all analysis; never describe the full 2160-row source sheet as a current-16-district sample.",
+    "official_silent_values": [
+      {
+        "date": "2022-04-01",
+        "district": "Changning",
+        "pm25_ugm3": 18.4
+      },
+      {
+        "date": "2022-04-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 24.8
+      },
+      {
+        "date": "2022-04-01",
+        "district": "Chongming",
+        "pm25_ugm3": 26.1
+      },
+      {
+        "date": "2022-06-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 20.7
+      },
+      {
+        "date": "2022-07-01",
+        "district": "Hongkou",
+        "pm25_ugm3": 20.7
+      }
+    ],
+    "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout."
+  }
 }
