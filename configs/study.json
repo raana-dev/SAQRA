@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "config_version": "p1-20261227-v0.2",
+  "config_version": "p1-20261227-v0.3",
   "plan_version": "1.0",
-  "protocol_version": "0.2",
+  "protocol_version": "0.3",
   "dataset": {
     "name": "2014年7月至2025年9月上海市及16个行政区时空连续空气质量数据集",
     "short_name": "NESDC Shanghai 16-district air quality dataset, 2014-07 to 2025-09",
@@ -161,7 +161,7 @@
     }
   ],
   "mandatory_disclosures": {
-    "protocol_version": "0.2",
+    "protocol_version": "0.3",
     "protocol_section": "2.4",
     "excluded_prefix": "2014-07-01..2015-12-01 is excluded from all analysis; never describe the full 2160-row source sheet as a current-16-district sample.",
     "official_silent_values": [
@@ -191,6 +191,59 @@
         "pm25_ugm3": 20.7
       }
     ],
-    "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout."
+    "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout.",
+    "computed_statement": "The computed CSVs are publisher-reconstructed and gap-filled spatiotemporally continuous products. They are used only for approved descriptive supplements S1/S2, never as raw measurements, replacement original PM2.5, forecast features, model selection, or Test evidence."
+  },
+  "supplementary": {
+    "status": "approved_pending_P2",
+    "approved_at": "2026-12-27T15:50:15+08:00",
+    "approval_decision_id": "D-20261227-015",
+    "proposal_archive": "docs/00_protocol/archive/research_protocol_v0.3_proposal.md",
+    "test_seen": false,
+    "forecast_use": false,
+    "imputation_by_this_study": false,
+    "main_panel_unchanged_sha256": "8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208",
+    "district_computed": {
+      "path": "data/raw/Shanghai_District_Air_Quality_Dataset_2014_2025+(computed).csv",
+      "sha256": "03d0efc39ab453dfd90af2b04f0702ffd08fa82335ebcf16195d307ee5253dbc",
+      "role": "S2_only"
+    },
+    "city_computed": {
+      "path": "data/raw/Shanghai_Municipal_Air_Quality_Dataset_2014_2025(computed).csv",
+      "sha256": "d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6",
+      "role": "S1_only"
+    },
+    "S1": {
+      "window": "D_all",
+      "start": "2016-01-01",
+      "end": "2025-09-01",
+      "expected_months": 117,
+      "city_field": "PM2.5_mean",
+      "join_keys": ["Year", "Month"],
+      "district_reference": "equal_weight_mean_of_16_original_districts",
+      "delta": "city_computed_PM2.5_mean_minus_equal_weight_district_PM2.5",
+      "summary_statistics": ["mean_delta", "mean_absolute_delta", "root_mean_square_delta", "max_absolute_delta"]
+    },
+    "S2": {
+      "start_year": 2016,
+      "end_year": 2024,
+      "expected_years": 9,
+      "months_per_district_year": 12,
+      "districts_per_cell": 16,
+      "indicators": ["PM2.5_mean", "PM10_mean", "O3_mean", "NO2_mean", "SO2_mean", "CO_mean", "AQI_Good_Rate_pct"],
+      "units": {
+        "PM2.5_mean": "µg/m³",
+        "PM10_mean": "µg/m³",
+        "O3_mean": "µg/m³",
+        "NO2_mean": "µg/m³",
+        "SO2_mean": "µg/m³",
+        "CO_mean": "mg/m³",
+        "AQI_Good_Rate_pct": "%"
+      },
+      "annual_aggregation": "equal_weight_mean_of_12_months_per_district",
+      "cv_ddof": 0,
+      "cv_formula": "population_sd_of_16_district_annual_means_divided_by_their_mean",
+      "expected_cv_cells": 63
+    }
   }
 }

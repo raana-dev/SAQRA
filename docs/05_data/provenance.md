@@ -1,6 +1,6 @@
 # P1 数据来源、版本与许可记录（provenance）
 
-日期：2026-12-27（Asia/Shanghai）。阶段：P1 数据体检。**状态：G1 通过（协议 v0.2，作者 2026-12-27 14:50:26 裁断）；P1 done。** 本文件记录证据与作者许可裁断，不构成法律意见。
+日期：2026-12-27（Asia/Shanghai）。阶段：P1 数据体检。**状态：G1 通过（主数据契约 v0.2，作者 2026-12-27 14:50:26 裁断）；P1 done；当前协议 v0.3，S1/S2 尚未执行。** 本文件记录证据与作者许可裁断，不构成法律意见。
 
 ## 1. 数据集标识与固定版本
 
@@ -24,7 +24,7 @@
 
 - 工作簿：`Shanghai_Air_Quality_Dataset_2014-2025.xlsx`；327,296 bytes；SHA-256 `693a3d5d12de250ea000493727d6fa9f5e7cd01f1673a8b6c74c848618d5cdf2`；MD5 `487b070ae4892854bee198e6e50af2e5`。本地只读原件：`data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx`。
 - 初次取得路径：论文 Code availability 指向的作者 GitHub 仓库；随后以 Zenodo 官方 API 重取版本记录 18017958 的文件（`https://zenodo.org/api/records/18017958/files/Shanghai_Air_Quality_Dataset_2014-2025.xlsx/content`），本地原件与下载字节的 SHA-256、MD5、byte count 相同，Zenodo 记录所列 MD5 也相同。因此固定的是同一文件内容。
-- 工作簿含 6 个工作表：`Summary`、`District-level_Data(original)`、`City-level_Data(original)`、`District-level_Data(computed)`、`City-level_Data(computed)`、`Data sources`。唯一数据输入是 `District-level_Data(original)` 的 `Year, Month, District, PM2.5_mean` 四列；`computed` 和其他污染物未参与标准化面板。
+- 工作簿含 6 个工作表：`Summary`、`District-level_Data(original)`、`City-level_Data(original)`、`District-level_Data(computed)`、`City-level_Data(computed)`、`Data sources`。主面板唯一数据输入是 `District-level_Data(original)` 的 `Year, Month, District, PM2.5_mean` 四列；`computed` 和其他污染物未参与标准化面板。v0.3 补充输入另记于 §6。
 - NESDC 页面显示“公开共享：填写用途后直接下载数据”，但 2026-12-27 的 file-list 接口返回文件数 0 并有“保护期内，不展示文件列表”的页面提示；当日未从 NESDC 站内取得附件。可复取来源为 Zenodo 版本记录；此事实不改变已确认的许可依据。
 
 ## 3. 许可、引用与分发：原始冲突证据及作者裁断
@@ -56,4 +56,14 @@
 - `docs/05_data/qc_results.json`：46/46 检查通过；`gate_assessment.outcome=G1_PASSED`、state_gate_status=passed、must_not_start_P2=false；强制披露也在此机器可读保存。
 - 主分析面板 `data/processed/pm25_panel.csv`：1,872 行 + 表头，SHA-256 `8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208`；仅 2016-01—2025-09，已为 G1 通过后的正式分析表（G1 不授权自动开始 P2）。
 - 原表来源审计副本 `data/processed/pm25_panel_source_audit.csv`：2,160 行 + 表头，SHA-256 `37d19a34e74014efe6892cd566cfebfb423d99c4fa65025cd3df62121e3539d9`；仅供审计，旧 18 月不得用于分析。
-- 协议 v0.2：`docs/00_protocol/research_protocol.md`（sha `b440bee32f038e90e62c152694678688f050f7ef69ffcb02cf54687ee3f024eb`）；v0.1 原文归档：`docs/00_protocol/archive/research_protocol_v0.1.md`（sha `63a9a3b7fb0516a6ec6f126e8773f683e59d8ee2409e65a6ca351cb904126607`）。G1 裁断与记录：`docs/01_tracking/gates/G1.md`。
+- v0.2 原文归档：`docs/00_protocol/archive/research_protocol_v0.2.md`（sha `b440bee32f038e90e62c152694678688f050f7ef69ffcb02cf54687ee3f024eb`）；v0.1 原文归档：`docs/00_protocol/archive/research_protocol_v0.1.md`（sha `63a9a3b7fb0516a6ec6f126e8773f683e59d8ee2409e65a6ca351cb904126607`）。当前协议 v0.3：`docs/00_protocol/research_protocol.md`。G1 裁断与记录：`docs/01_tracking/gates/G1.md`。
+
+## 6. v0.3 已批准补充输入（登记，不代表已执行 P2）
+
+| 文件 | SHA-256 | 唯一用途 |
+|---|---|---|
+| `data/raw/Shanghai_District_Air_Quality_Dataset_2014_2025+(computed).csv` | `03d0efc39ab453dfd90af2b04f0702ffd08fa82335ebcf16195d307ee5253dbc` | S2：2016—2024 七指标年度跨区 CV |
+| `data/raw/Shanghai_Municipal_Air_Quality_Dataset_2014_2025(computed).csv` | `d9fd5b765e6ba566e67f875f1999864e00be99284d4b2c759859a2b179cb94f6` | S1：117 月全市 computed PM2.5 与 16 区等权序列对照 |
+
+- 两文件来自同一 NESDC 数据集，沿用 §3 的作者许可裁断并只留本地，`.gitignore` 排除，不进入公开 Git。区县 computed 的 PM2.5 与原表逐值一致；其余污染物/AQI 为发布方重建/补齐产品，不得称为直接实测。
+- 作者 2026-12-27 15:50:15 批准提案；批准版归档于 `docs/00_protocol/archive/research_protocol_v0.3_proposal.md`，决策 `D-20261227-015`。只批准 S1/S2 描述性补充，不批准新增预测变量、模型、窗口或 Test 使用。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run P1 checks for protocol v0.2 and write the G1-passed main panel.
+"""Run the unchanged P1 main-panel checks under active protocol v0.3.
 
 The script reads only District-level_Data(original) and computes pure
 standardizations. It never imputes, interpolates, deletes districts, or fits.
@@ -189,7 +189,7 @@ def main() -> int:
     observed_missing = {(x["date"], x["district"], round(float(x["pm25_ugm3"]), 6)) for x in missing_cells}
     add_check(checks, "Q40", "all five official-silent cells remain in main panel and equal the mandatory disclosure list", sorted(configured_missing), sorted(observed_missing), configured_missing == observed_missing)
 
-    add_check(checks, "Q41", "configuration is protocol v0.2", "0.2", config["protocol_version"], config["protocol_version"] == "0.2")
+    add_check(checks, "Q41", "configuration is active protocol v0.3 with unchanged P1 main panel", "0.3", config["protocol_version"], config["protocol_version"] == "0.3")
     add_check(checks, "Q42", "all three author G1 rulings are recorded in config", 3, len(config["author_rulings"]), len(config["author_rulings"]) == 3)
 
     year_counts = {str(int(y)): int(n) for y, n in disk.groupby("year").size().items()}
@@ -209,9 +209,9 @@ def main() -> int:
         "schema_version": 2,
         "artifact_id": "P1-QC-v2",
         "generated_by": "scripts/p01_data_qc.py",
-        "scope": "P1 structural, type, range, completeness, and window-count checks for protocol v0.2; no modeling, no imputation, no interpolation.",
+        "scope": "P1 structural, type, range, completeness, and window-count checks for the main contract established in protocol v0.2 and unchanged in active v0.3; S1/S2 are registered but not executed here; no modeling, no imputation, no interpolation.",
         "input": {"path": config["dataset"]["raw_path"], "sheet": sheet, "raw_field_map": config["raw_fields"], "sha256": actual_sha, "sha256_matches_config": actual_sha == config["dataset"]["raw_sha256"], "md5": actual_md5, "bytes": actual_bytes, "workbook_sheet_names": sheets},
-        "output": {"path": "data/processed/pm25_panel.csv", "sha256": panel_sha, "bytes": panel_bytes, "rows": int(len(disk)), "columns": list(disk.columns), "encoding": "utf-8", "newline": "LF", "note": "G1-passed main analysis panel under protocol v0.2: D_all only (2016-01—2025-09; 117 months; 16 districts; 1,872 rows)."},
+        "output": {"path": "data/processed/pm25_panel.csv", "sha256": panel_sha, "bytes": panel_bytes, "rows": int(len(disk)), "columns": list(disk.columns), "encoding": "utf-8", "newline": "LF", "note": "G1-passed main analysis panel; v0.2 main contract unchanged by v0.3: D_all only (2016-01—2025-09; 117 months; 16 districts; 1,872 rows)."},
         "source_audit_output": {"path": "data/processed/pm25_panel_source_audit.csv", "sha256": source_sha, "bytes": source_bytes, "rows": int(len(source_disk)), "columns": list(source_disk.columns), "note": "Full standardized source extent (2014-07—2025-09; 2,160 rows) retained for provenance audit only. Never use in any analysis window; first 18 months are excluded by G1-Q1."},
         "config": {"path": "configs/study.json", "config_version": config["config_version"], "plan_version": config["plan_version"], "protocol_version": config["protocol_version"]},
         "checks": checks,

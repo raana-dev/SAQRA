@@ -2,7 +2,7 @@
   "schema_version": 2,
   "artifact_id": "P1-QC-v2",
   "generated_by": "scripts/p01_data_qc.py",
-  "scope": "P1 structural, type, range, completeness, and window-count checks for protocol v0.2; no modeling, no imputation, no interpolation.",
+  "scope": "P1 structural, type, range, completeness, and window-count checks for the main contract established in protocol v0.2 and unchanged in active v0.3; S1/S2 are registered but not executed here; no modeling, no imputation, no interpolation.",
   "input": {
     "path": "data/raw/Shanghai_Air_Quality_Dataset_2014-2025.xlsx",
     "sheet": "District-level_Data(original)",
@@ -39,7 +39,7 @@
     ],
     "encoding": "utf-8",
     "newline": "LF",
-    "note": "G1-passed main analysis panel under protocol v0.2: D_all only (2016-01—2025-09; 117 months; 16 districts; 1,872 rows)."
+    "note": "G1-passed main analysis panel; v0.2 main contract unchanged by v0.3: D_all only (2016-01—2025-09; 117 months; 16 districts; 1,872 rows)."
   },
   "source_audit_output": {
     "path": "data/processed/pm25_panel_source_audit.csv",
@@ -57,9 +57,9 @@
   },
   "config": {
     "path": "configs/study.json",
-    "config_version": "p1-20261227-v0.2",
+    "config_version": "p1-20261227-v0.3",
     "plan_version": "1.0",
-    "protocol_version": "0.2"
+    "protocol_version": "0.3"
   },
   "checks": [
     {
@@ -550,9 +550,9 @@
     },
     {
       "id": "Q41",
-      "check": "configuration is protocol v0.2",
-      "expected": "0.2",
-      "observed": "0.2",
+      "check": "configuration is active protocol v0.3 with unchanged P1 main panel",
+      "expected": "0.3",
+      "observed": "0.3",
       "passed": true
     },
     {
@@ -789,7 +789,7 @@
     "data_quality_checks_failed": []
   },
   "mandatory_disclosures": {
-    "protocol_version": "0.2",
+    "protocol_version": "0.3",
     "protocol_section": "2.4",
     "excluded_prefix": "2014-07-01..2015-12-01 is excluded from all analysis; never describe the full 2160-row source sheet as a current-16-district sample.",
     "official_silent_values": [
@@ -819,7 +819,8 @@
         "pm25_ugm3": 20.7
       }
     ],
-    "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout."
+    "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout.",
+    "computed_statement": "The computed CSVs are publisher-reconstructed and gap-filled spatiotemporally continuous products. They are used only for approved descriptive supplements S1/S2, never as raw measurements, replacement original PM2.5, forecast features, model selection, or Test evidence."
   },
   "gate_assessment": {
     "gate": "G1",
@@ -863,7 +864,7 @@
     "author_decision_needed": null,
     "author_ruling_ref": "docs/01_tracking/gates/G1.md",
     "required_disclosures": {
-      "protocol_version": "0.2",
+      "protocol_version": "0.3",
       "protocol_section": "2.4",
       "excluded_prefix": "2014-07-01..2015-12-01 is excluded from all analysis; never describe the full 2160-row source sheet as a current-16-district sample.",
       "official_silent_values": [
@@ -893,7 +894,8 @@
           "pm25_ugm3": 20.7
         }
       ],
-      "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout."
+      "official_silent_statement": "These five original values are cited only via [136], not directly from a readable official monthly report; retain them without imputation and disclose this limitation throughout.",
+      "computed_statement": "The computed CSVs are publisher-reconstructed and gap-filled spatiotemporally continuous products. They are used only for approved descriptive supplements S1/S2, never as raw measurements, replacement original PM2.5, forecast features, model selection, or Test evidence."
     }
   }
 }

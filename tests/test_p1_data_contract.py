@@ -1,4 +1,4 @@
-"""P1 data-contract tests for protocol v0.2. Run with unittest discover."""
+"""P1 main-panel and v0.3 supplementary-contract tests."""
 from __future__ import annotations
 
 import json
@@ -145,8 +145,8 @@ class P1DataContractTest(unittest.TestCase):
         self.assertEqual(m["verification_basis_counts"], {"direct_monthly_report": 112, "official_alternate_page": 1, "header_aware_reparse": 4})
 
     def test_config_records_v02_rulings_and_mandatory_disclosures(self):
-        self.assertEqual(self.cfg["protocol_version"], "0.2")
-        self.assertEqual(self.cfg["config_version"], "p1-20261227-v0.2")
+        self.assertEqual(self.cfg["protocol_version"], "0.3")
+        self.assertEqual(self.cfg["config_version"], "p1-20261227-v0.3")
         self.assertEqual(self.cfg["excluded_prefix"]["expected_rows"], 288)
         self.assertEqual(self.cfg["excluded_prefix"]["expected_months"], 18)
         self.assertEqual([x["id"] for x in self.cfg["author_rulings"]], ["G1-Q1", "G1-Q2", "G1-Q3"])
@@ -160,7 +160,7 @@ class P1DataContractTest(unittest.TestCase):
         self.assertIn("without imputation", statement)
 
     def test_state_records_passed_g1_and_p2_not_started(self):
-        self.assertEqual(self.state["protocol_version"], "0.2")
+        self.assertEqual(self.state["protocol_version"], "0.3")
         self.assertEqual(self.state["current_phase"], "P1")
         self.assertEqual(self.state["phases"]["P1"]["status"], "done")
         self.assertEqual(self.state["phases"]["P1"]["gate_status"], "passed")
@@ -170,6 +170,27 @@ class P1DataContractTest(unittest.TestCase):
         self.assertEqual(self.state["phases"]["P2"]["gate_status"], "pending")
         self.assertEqual(self.state["phases"]["P0"]["status"], "done")
         self.assertEqual(self.state["phases"]["P0"]["gate_status"], "passed")
+
+    def test_v03_supplementary_sources_and_descriptive_only_boundaries(self):
+        supplement = self.cfg["supplementary"]
+        self.assertEqual(supplement["status"], "approved_pending_P2")
+        self.assertFalse(supplement["forecast_use"])
+        self.assertFalse(supplement["imputation_by_this_study"])
+        self.assertFalse(supplement["test_seen"])
+        self.assertEqual(sha256_file(panel_path()), supplement["main_panel_unchanged_sha256"])
+        for key in ("district_computed", "city_computed"):
+            source = supplement[key]
+            self.assertEqual(sha256_file(ROOT / source["path"]), source["sha256"])
+        self.assertEqual(supplement["S1"]["expected_months"], 117)
+        self.assertEqual(supplement["S1"]["window"], "D_all")
+        self.assertEqual(supplement["S2"]["expected_years"], 9)
+        self.assertEqual(supplement["S2"]["expected_cv_cells"], 63)
+        self.assertEqual(supplement["S2"]["months_per_district_year"], 12)
+        self.assertEqual(supplement["S2"]["cv_ddof"], 0)
+        self.assertEqual(len(supplement["S2"]["indicators"]), 7)
+        protocol = (ROOT / "docs/00_protocol/research_protocol.md").read_text(encoding="utf-8")
+        self.assertIn("v0.3（生效版", protocol)
+        self.assertIn("### 3.1 v0.3 描述性补充包（S1/S2）", protocol)
 
 
 if __name__ == "__main__":
