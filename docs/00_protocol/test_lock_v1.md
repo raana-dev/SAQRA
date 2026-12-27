@@ -1,15 +1,15 @@
-# SAQRA 测试锁定 v1（G4 待作者确认）
+# SAQRA 测试锁定 v1（G4 作者已确认）
 
-- 状态：**awaiting_author_confirmation｜待作者确认，尚未通过 G4，尚未运行 locked_test。**
+- 状态：**author_confirmed｜作者已于 2026-12-27T18:23:02+08:00 确认，G4 passed；尚未运行 locked_test，P5 未开始。**
 - 创建时间：2026-12-27T17:33:09+08:00（Asia/Shanghai）。
-- 对应机器可读锁定：docs/00_protocol/test_lock_v1.json（11,785 字节，SHA-256 4b6593c7132ff20e72f479a42a98db7c0830ab7fb9cd90fe06d52dd44eaf1eb0）。
+- 对应机器可读锁定：docs/00_protocol/test_lock_v1.json（12,073 字节，SHA-256 2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c）。
 - 协议：docs/00_protocol/research_protocol.md v0.3（SHA-256 b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2），重点为 §4.3–§4.5、§5.1–§5.3、§7.4。
 - 入口：作者 2026-12-27 17:10:40 明确批准进入 P4（“作者审核通过，确认进入 P4，按协议执行。”）。
 - test_seen=false；locked_test 已完成 0 次，允许 1 次；P5 未开始。P4 仅用 Train 拟合、Val 评价；Validation 数值不是最终成绩。
 
 ## 1. 锁定对象与不可改项
 
-G4 待作者确认的这套规则把 **31 列特征矩阵、四方法、选中 RF 参数、拟合期、指标、稳定性方案与三档结论规则** 冻结。确认后只允许在固定的 Test 上执行一次锁定评分；不得看 Test 后回去换特征、换方法、换 RF 参数或换规则。四方法必须全部进入最终 Test，不能按 Val 结果删掉任一方法。普通 OLS 与选中 RF 在最终 Test 前用 **Train ∪ Val** 重拟；历史同月均值基线也只用 Train ∪ Val 的拟合期目标值（不是逐月扩张，不使用 Test 标签）。持续性基线不拟合，直接取同区上一个月实际观测。
+作者于 2026-12-27T18:23:02+08:00 确认的这套规则把 **31 列特征矩阵、四方法、选中 RF 参数、拟合期、指标、稳定性方案与三档结论规则** 冻结。确认后只允许在固定的 Test 上执行一次锁定评分；不得看 Test 后回去换特征、换方法、换 RF 参数或换规则。四方法必须全部进入最终 Test，不能按 Val 结果删掉任一方法。普通 OLS 与选中 RF 在最终 Test 前用 **Train ∪ Val** 重拟；历史同月均值基线也只用 Train ∪ Val 的拟合期目标值（不是逐月扩张，不使用 Test 标签）。持续性基线不拟合，直接取同区上一个月实际观测。
 
 ## 2. 固定数据、切分与 Test 窗口
 
@@ -61,13 +61,13 @@ G4 待作者确认的这套规则把 **31 列特征矩阵、四方法、选中 R
 
 不得写“证明优于”或“统计显著”。指标自身与相对基线结果均按此表判定。
 
-## 8. 单次 Test 的门与待签（G4）
+## 8. 作者确认、G4 通过与单次 Test 的门
 
-- 仍需作者确认：未看 Test 成绩；四方法均保留；31 特征、四方法规则、选中 RF 参数/seed、验证期与最终拟合期、指标、稳定性与三档结论规则不改。
-- 作者确认记录：docs/01_tracking/gates/G4.md（当前待签）；JSON 的 author_confirmation.author_confirmed=false、status=pending、required_by=author。不得由 lead_agent 自签。
-- 当前运行账本 12 条全是 stage=validation、status=success、worktree_dirty=1；无 locked_test。作者确认后才可在一个干净提交上跑唯一一次 locked_test；完成后 P5 才可启动。
-- G4 三条件材料：Test 答案未参与任何选择；p4_leakage_recheck 27/27 通过；协议/配置/参数/seed/特征/确认人完整。待作者签字，G4 仍 pending。
-
+- 作者于 2026-12-27T18:23:02+08:00 回复 confirmed：确认未看 Test 成绩、四方法均保留；31列特征、方法规则、选中 RF 参数/seed、验证期与最终拟合期、指标、稳定性与三档结论规则不改。
+- 作者确认记录：docs/01_tracking/gates/G4.md；JSON 的 author_confirmation.status=confirmed、author_confirmed=true、confirmed_by=author。G4 已通过，P4 为 done/passed。
+- 当前运行账本 12 条全是 stage=validation、status=success、worktree_dirty=1；无 locked_test；locked_test_runs_completed=0、test_seen=false。P5 仍 planned/pending，尚未开始。
+- 仅在作者随后给出明确的 P5 启动指令，且 P5 准入提交后 worktree clean、全部冻结指纹不变时，才可对固定 Test 执行唯一一次 locked_test。不得重选特征/参数或重跑。
+- G4 三条件：Test 答案未参与任何选择；p4_leakage_recheck 27/27 通过；协议/配置/参数/seed/特征/确认人齐全（作者已确认）。
 ## 9. 冻结指纹
 
 全部文件的 sha256/bytes 以 JSON 的 file_fingerprints 为准；当前核心值：

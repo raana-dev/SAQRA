@@ -1,48 +1,37 @@
-# 换班条（handoff）｜2026-12-27｜协议 v0.3，P0–P3 与 G0–G3 通过；P4 验证完成，G4 待作者签字
+# 换班条（handoff）｜2026-12-27｜协议 v0.3，P0–P4 与 G0–G4 通过；P5 仅准入就绪，尚未启动
 
-> 换班先读本文件，再读 state.json、research_protocol.md v0.3 §4–§5、gates/G4.md、docs/04_results/p4_validation_report.md、docs/00_protocol/test_lock_v1.md；不依赖聊天记忆。
+> 换班先读本文件，再读 state.json、research_protocol.md v0.3 §4–§5、gates/G4.md、docs/06_environment/p5_entry_readiness.md、docs/00_protocol/test_lock_v1.md、docs/04_results/p4_validation_report.md；不依赖聊天记忆。
 
 ## 当前状态
 
-- 作者 2026-12-27 17:10:40 原话“作者审核通过，确认进入 P4，按协议执行。” P4 validation 与测试锁定材料已经生成；**P4 status=in_progress、gate_status=pending；G4 待作者确认，尚未通过 G4**。P5 仍 planned/pending。
-- P1 done/G1 passed，P2 done/G2 passed，P3 done/G3 passed。到 P3 为止没有拟合模型；P4 只做了 Train 拟合、Val 评价的验证，**没有运行 locked_test，也没有读取或计算任何 Test 指标**（test_seen=false、test_metrics_computed=false）。
-- awaiting_student 有 G4-test-lock-author-signoff，blocked_by 有 G4-TEST-LOCK-AUTHOR-PENDING。作者必须逐项确认未看 Test、四方法全保留、test_lock_v1 冻结不改、允许唯一一次 locked_test；**agent 不得自签 G4**。作者确认前不得运行 Test、拟合最终 Test 模型或开始 P5。
+- 作者 2026-12-27T18:23:02+08:00 回复 **confirmed**，确认 G4：**G4 PASSED、P4 done/gate passed，author_confirmed=true**。P0–P4 的 G0–G4 均已通过，G4 的确认人是作者（agent 没有自签）。
+- **current_phase=P4，P5 仍 planned/pending、尚未启动。** state 的 P5.entry_readiness.entry_ready=true、outcome=P5_ENTRY_READY、p5_started=false、test_seen=false。blocked_by=[]、awaiting_student=[]；P5 正等待作者明确启动指令。本轮按作者“不进入 P5…提交 commit 后暂停”的指令停在 P5 入口。
+- 作者最新要求：先确认程序运行环境、依赖与路径正确性，无风险后完成 P5 准入，**不进入 P5**；提交 message 必须为 **docs: record phase 5 entry**，然后暂停并输出、等待 P5 启动指令。
+- 本轮只做了准入核验与文档/测试/追踪更新：没有重新拟合最终模型，**没有运行 locked_test、没有读取或计算任何 Test 指标**。experiments registry 仍只有 12 个 validation run、全 stage=validation/status=success，无 locked_test；lock 的 locked_test_runs_completed=0、allowed=1、test_seen=false。
 
-## P4 产物与关键证据（路径相对仓库根）
+## P5 准入结果（34/34 项通过，环境就绪）
 
-- configs/p4_validation.json（6,253 B；SHA-256 f150f23ddaa64e515bbe66837d761fbd3ce547a93e9436529e27426920cd6259）：固定 Train fit / Val evaluate、四方法全保留、RF 9 组与并列规则；test_seen=false。
-- src/saqra/modeling.py（10,994 B；aa237364…）、src/saqra/experiment_log.py（14,028 B；f7ac0fbc…）、scripts/p04_validate_models.py（33,181 B；2b87764b…）：模型定义、运行目录/账本记录器与 Validate 入口。
-- docs/04_results/p4_validation.json（30,796 B；b82e0b120b7b22ea55437df17adab69fa5539e3c1d1a7518a2abfc78a8d76687）：21/21 checks passed、P4_VALIDATION_PASSED、validation_assessment；gate_assessment=G4_AWAITING_AUTHOR_SIGNOFF、agent_can_sign=false、blocked=true。
-- docs/04_results/p4_leakage_recheck.json（22,207 B；656cea3c…）：G3 validate_dataset 27/27 passed、G3_PASSED；81 cutoff×16区×31列=40,176 特征格扰动 changed=0（容差 1e-12），未来扰动阳性对照有变化。
-- docs/04_results/p4_method_validation.csv（446 B；88bcd181…，4方法×192 Val 行）；p4_rf_grid.csv（1,116 B；fa3afe06…，9/9 RF 候选与排序）；p4_validation_comparisons.csv（1,270 B；b6b9253e…，预注册的4对模型×基线比较）；p4_validation_report.md（3,220 B；fef45c9e…，可读表）。
-- experiments/registry.csv（14,863 B；0a8827b0…）+ experiments/runs/ 的 12 个不可覆盖目录：persistence、historical_same_month_mean、ols 与9组RF，各一 run；stage=validation、status=success，每 run 有参数/seed/fingerprint/命令/日志/指标/192行 Val预测。validation runs 在未提交工作树上执行并如实标 worktree_dirty=1（wip）；最终 locked_test 必须用 clean commit。
-- tests/test_p4_validation_contract.py（24,896 B；0022978a…）：10 个独立契约测试（12 runs、预测、指标与选参复算、lock/state/G4待签）。
-- requirements.txt（256 B；b9f43d80…）已 pin scikit-learn==1.8.0、scipy==1.18.1、joblib==1.6.0、threadpoolctl==3.8.0、cloudpickle==3.1.3，并保留既有 pandas/numpy/openpyxl/pillow。validation 的代码快照里 requirements 为 138 B 旧快照（686ea787…，只有原4项）；这是安装依赖后的记录性 pin 变更，未改模型/特征/配置/选参。
+- docs/06_environment/p5_entry_readiness.json（21,914 B；SHA-256 5b264ee1251bc2bb88108d6b2ea536eb06b84d554fbc94a48208279a31e5826a）：outcome P5_ENTRY_READY、entry_ready=true、p5_started=false、test_seen=false；check_totals 34/34、failed=[]；generated_at 2026-12-27T18:30:31+08:00。
+- docs/06_environment/p5_entry_readiness.md（5,840 B；00961a287a9767407b0ec70f79b1af4fd1e7552c36e6f68f0aadc69e488fafcf）：可读报告，嵌入 JSON 的 SHA-256 及边界声明。
+- 环境：使用 C:\Users\RaanaQwQ\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe，CPython 3.12.14（Windows 64bit）；sys.prefix 与纯库路径即该依赖环境，9 个 requirements pin 的 installed 版本、import 与 metadata 全一致，import origin 均在 site-packages。pip check 退出 0（No broken requirements found）；扫描 src/scripts/tests 共18个 .py，第三方 roots 仅 PIL/numpy/openpyxl/pandas/sklearn，unknown_nonstdlib_roots=[]。
+- 9 个 pinned 包：pandas==3.0.1、numpy==2.3.5、openpyxl==3.1.5、pillow==12.3.0、scikit-learn==1.8.0、scipy==1.18.1、joblib==1.6.0、threadpoolctl==3.8.0、cloudpickle==3.1.3。requirements.txt 未改（256 B；b9f43d80d03891e4c71978e47fd6e69e79db9a8423764e5620fcc1024f2fa619）。
+- 12 个路径常量精确指向仓库内位置且存在（主面板、P2 表/图、forecast dataset/metadata/leakage report/split manifest、registry/runs 等），所需目录和 CJK 字体存在。22 个 test_lock_v1 冻结文件的 hash 与 bytes 全部匹配（mismatches=[]），证明准入没有改数据、特征、模型或锁定设计。
+- 新脚本 scripts/p05_admission_check.py（25,440 B；1056c8433c125eee929923582e75806f4f01dc3f337094b26719c9ead2e5ab90），只读检查后生成上述报告；新契约测试 tests/test_p5_admission_contract.py（8,071 B；d3e3ea7ffd804b86ba5436656f15e78aa8d66170ff146a4c23a541bcf65a1ac5）。全量 unittest **47/47 OK**（P1 11 + P2 9 + P3 10 + P4 10 + P5 7），其仅更新 P1–P4 的 state/G4 相态断言，未动任何历史数值。
+- G4 作者确认已同步：docs/01_tracking/gates/G4.md（7,354 B；bc0ef8294a4c4c7c629e510be8081e9090e27d96fa95923fe730ac86790faabe）记 G4 PASSED/作者 confirmed。test_lock_v1.json（12,073 B；2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c）状态 **author_confirmed**，author_confirmed=true、confirmed_by=author、confirmed_at=2026-12-27T18:23:02+08:00；test_lock_v1.md（9,231 B；c39a00c583b3424612d336a481abe9cb6adf52e726b8ebede1c42969eb36ee5b）同步。只改确认元数据，**31 特征/四方法/选中RF/指标/稳定性/三档规则/Test窗口全部未改**。
+- state.json（13,113 B；57b889de758b5337f7bb2082a5d82c73e31c1b096c74e94f4fb85fb8754f0587；updated_at 2026-12-27T18:29:19+08:00）：P4 done/gate passed、G4 signoff confirmed、P5 planned/gate pending；P5 evidence 含准入 JSON/MD、p05 脚本与 P5 测试；P5.entry_readiness 写明 awaiting="explicit author P5 start instruction"。旧 claim C-P4-006/007 已更新为作者确认后的当前状态，新增 C-P5-001..004。
 
-## Val-only 结果（不是最终 Test 成绩）
+## P4 关闭与锁定的关键事实（仍然有效）
 
-| 方法 | Val MAE | Val RMSE |
-|---|---:|---:|
-| persistence | 5.723958 | 7.160002 |
-| historical_same_month_mean | 3.900911 | 4.615248 |
-| ols | 2.452512 | 3.031338 |
-| random_forest（rf_d16_l1） | 4.609135 | 5.430030 |
-
-- 预注册 4 对比较（Validation-only）：OLS vs persistence ΔMAE +3.271447（相对 +57.15%）；OLS vs historical_same_month_mean +1.448400（+37.13%）；RF vs persistence +1.114823（+19.48%）；RF vs historical_same_month_mean −0.708223（−18.16%）。高于0=比基线误差低；只是 Val 诊断，不是 Test 估计，不作显著性结论。
-- 9 组 RF 固定 n_estimators=500、max_depth∈{8,16,None}、min_samples_leaf∈{1,2,4}、random_state=42，其余 scikit-learn 1.8.0 默认；全记录。按 Val MAE 最小→RMSE 较低→min_samples_leaf 较大→max_depth 较小（None当最深）的规则选中 rf_d16_l1（max_depth16、leaf1、500、seed42）。四方法（含两基线）全部保留进入最终 Test，不能按 Val 分数删方法。
-
-## 测试锁定与下一步
-
-- docs/00_protocol/test_lock_v1.md（8,960 B；a8e03eee…）与 test_lock_v1.json（11,785 B；4b6593c7…）已完整制备，状态 **awaiting_author_confirmation**，author_confirmed=false。冻结：31 特征顺序、四方法、RF选中参数/seed、Train-only 的 Val历史同月均值拟合期、Train∪Val 的最终拟合期、主 MAE/次 RMSE 与相对改善、21月连续3月块/7起点有放回5000次 seed42 稳定性范围（不是正式显著性）、三档结论及 Test 2024-01—2025-09 336行。
-- docs/01_tracking/gates/G4.md（6,822 B；a027f5b8…）为 PENDING awaiting author；包含四项请作者确认清单、三项 G4 条件、Val表与证据。G4条件1（Test答案未参与选择）与2（泄漏检查通过）已有证据；3（版本/配置/参数/seed/确认人）前四项齐、**确认人待作者**，因此 G4 仍 pending。
-- state.json（13,000 B；ae06da6aa9dda1b8ccf5fa68a4d0796b328dc4f0075287ba4b16a97bfe987cba）：P4 in_progress/gate pending、evidence16项；P5 planned/pending；awaiting_student 与 blocked_by 非空，等待作者 G4；updated_at 2026-12-27T17:34:18+08:00。
-- 下一步：向作者提交 P4 证据、Val-only 结果与 test_lock_v1，并**等待作者 G4 确认**。作者确认前：不得写 author_confirmed=true，不得运行 locked_test，不得读/评分 Test，不得开始 P5。作者确认后才在 lock JSON 与 G4.md 写入作者确认时间/确认人并开始唯一一次 locked_test。
+- P4 的 Val-only 证据未改：p4_validation 21/21、泄漏复检 27/27（81 cutoff×16区×31列=40,176 特征格 changed=0）、12 个 validation runs。Val MAE/RMSE：persistence 5.723958/7.160002；historical_same_month_mean 3.900911/4.615248；ols 2.452512/3.031338；RF(rf_d16_l1) 4.609135/5.430030；仅 Val 诊断，**不是最终 Test 成绩**。
+- 四方法全保留；RF 9组全记录，按预注册规则选 rf_d16_l1（500树、max_depth=16、min_samples_leaf=1、seed=42）。最终拟合期为 Train∪Val（2019-01—2023-12，60月/960行）；Test 固定 2024-01—2025-09（21月/336行）。正式锁定的 22 个文件指纹仍全部一致。
+- 唯一下一步所需的完整设计：docs/00_protocol/test_lock_v1.md（作者已确认）与 docs/00_protocol/test_lock_v1.json。不得修改 lock；Test 唯一一次、MAE主/RMSE次、21月连续3月块 7起点有放回 5000次 seed42 稳定性范围、三档结论均以 lock 为准。
+- 下一步（现在不做）：**等待作者明确 P5 启动指令**。收到后先确认干净提交且锁指纹未变，再按协议 P5 以 Train∪Val 重拟四方法，对 Test 评分一次并做稳定性与 G5；当前未开始 P5，不得运行 locked_test，不得报告 Test 表现或宣称最终改善。
 
 ## 持续不变口径与披露
 
-- 主面板 1,872 行（2016-01—2025-09，117月×16区），SHA-256 8bc20265…；2014-07—2015-12 的 18月/288行旧区划排除。2014–2015 不进入任何分析。
+- 主面板 1,872 行（2016-01—2025-09，117月×16区），SHA-256 8bc2026512b37ae43e7c2938c63cf1b7ae54d62829cebfca42b60e86d762a208；2014-07—2015-12 的18月/288行旧区划排除，不进入任何分析。16区等权不是人口暴露。
 - 5 个 official-silent original 值仅 [136] 标引、非官方月报直接值：2022-04 Changning 18.4/Hongkou 24.8/Chongming 26.1、2022-06 Hongkou 20.7、2022-07 Hongkou 20.7（µg/m³）；保留原值不插值，所有下游继续披露。
-- 预测表只有 31 个允许特征（5个同区滞后派生、11个月哑变量、15个区县哑变量），目标 y 与 split 不入模；无其他污染物/AQI/气象/computed。v0.3 S1/S2 computed仅P2描述，未进入特征、模型选择或Test。16区等权不是人口暴露；描述不称因果/显著；computed非实测。
-- 原 PM2.5 面板、窗口、16区等权、两基线与 OLS/RF 设计未改。P4 输出一律是 Validation-only；不得称最终表现或已通过 G4。
+- 预测特征固定 31 个（5个同区滞后派生、11个月哑变量、15个区县哑变量），目标 y 与 split 不入模；无其他污染物/AQI/气象/computed。v0.3 S1/S2 computed 仅 P2 描述，未进入特征、选择或 Test；computed 非实测。
+- 当前未发生新模型拟合或 Test 评分；G4 作者确认只关闭 P4 并允许在满足上述条件后执行唯一一次 locked_test，不等于 P5 已启动或已完成。
 
-阅读顺序：handoff.md → state.json → research_protocol.md v0.3 §4–§5 → gates/G4.md → docs/04_results/p4_validation_report.md → docs/00_protocol/test_lock_v1.md → p4_validation.json → experiments/registry.csv → trace.jsonl 末尾。
+阅读顺序：handoff.md → state.json → research_protocol.md v0.3 §4–§5 → gates/G4.md → docs/06_environment/p5_entry_readiness.md → docs/00_protocol/test_lock_v1.md → docs/04_results/p4_validation_report.md → experiments/registry.csv → trace.jsonl 末尾。

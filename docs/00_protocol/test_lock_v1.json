@@ -2,7 +2,7 @@
   "schema_version": 1,
   "lock_id": "SAQRA-TEST-LOCK-v1",
   "lock_version": "1.0",
-  "status": "awaiting_author_confirmation",
+  "status": "author_confirmed",
   "phase": "P4",
   "created_at": "2026-12-27T17:33:09+08:00",
   "test_seen": false,
@@ -178,12 +178,14 @@
   ],
   "author_confirmation": {
     "required_by": "author",
-    "status": "pending",
-    "author_confirmed": false,
-    "confirmed_at": null,
-    "confirmed_by": null,
+    "status": "confirmed",
+    "author_confirmed": true,
+    "confirmed_at": "2026-12-27T18:23:02+08:00",
+    "confirmed_by": "author",
     "record": "docs/01_tracking/gates/G4.md",
-    "question": "请作者确认：未看 Test 成绩；四方法均保留；31特征、四方法规则、RF选中参数、验证期和Test拟合期、指标、稳定性和三档结论规则不改；可执行唯一一次locked_test。"
+    "question": "请作者确认：未看 Test 成绩；四方法均保留；31特征、四方法规则、RF选中参数、验证期和Test拟合期、指标、稳定性和三档结论规则不改；可执行唯一一次locked_test。",
+    "author_reply": "confirmed",
+    "confirmation_effect": "G4 passed; P4 done. P5 remains planned and has not started. A single locked_test is allowed only after an explicit author P5 start instruction, on a clean committed worktree, with all frozen inputs unchanged."
   },
   "gate_status_at_lock_creation": "G4 pending / awaiting author confirmation",
   "test_execution": {

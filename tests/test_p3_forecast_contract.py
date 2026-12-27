@@ -232,11 +232,11 @@ class P3ForecastContractTest(unittest.TestCase):
             self.assertNotIn("RandomForest", text)
             self.assertNotIn("mean_absolute_error", text)
         self.assertEqual(self.state["phases"]["P3"]["status"], "done")
-        self.assertEqual(self.state["phases"]["P4"]["status"], "in_progress")
-        self.assertEqual(self.state["phases"]["P4"]["gate_status"], "pending")
+        self.assertEqual(self.state["phases"]["P4"]["status"], "done")
+        self.assertEqual(self.state["phases"]["P4"]["gate_status"], "passed")
         self.assertTrue(self.state["phases"]["P4"]["evidence"])
 
-    def test_state_records_p3_g3_closed_with_p4_validation_awaiting_author_g4(self):
+    def test_state_records_p3_g3_closed_with_p4_closed_after_author_g4(self):
         s = self.state
         self.assertEqual(s["protocol_version"], "0.3")
         self.assertEqual(s["current_phase"], "P4")
@@ -246,11 +246,11 @@ class P3ForecastContractTest(unittest.TestCase):
         self.assertGreaterEqual(len(s["phases"]["P3"]["evidence"]), 8)
         for rel in s["phases"]["P3"]["evidence"]:
             self.assertTrue((ROOT / rel).is_file(), rel)
-        self.assertEqual(s["phases"]["P4"]["status"], "in_progress")
-        self.assertEqual(s["phases"]["P4"]["gate_status"], "pending")
+        self.assertEqual(s["phases"]["P4"]["status"], "done")
+        self.assertEqual(s["phases"]["P4"]["gate_status"], "passed")
         self.assertTrue(s["phases"]["P4"]["evidence"])
-        self.assertTrue(s["blocked_by"])
-        self.assertTrue(s["awaiting_student"])
+        self.assertEqual(s["blocked_by"], [])
+        self.assertEqual(s["awaiting_student"], [])
         self.assertEqual(s["phases"]["P1"]["status"], "done")
         self.assertEqual(s["phases"]["P2"]["status"], "done")
 

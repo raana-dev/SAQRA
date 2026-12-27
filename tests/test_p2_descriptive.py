@@ -336,7 +336,7 @@ class P2DescriptiveContractTest(unittest.TestCase):
         for rec in self.validation["inputs"].values():
             self.assertEqual(rec["sha256"], sha256_file(ROOT / rec["path"]), rec["path"])
 
-    def test_state_records_p2_g2_closed_and_p3_closed_with_p4_awaiting_signoff(self):
+    def test_state_records_p2_g2_closed_and_p3_closed_with_p4_author_confirmed(self):
         self.assertEqual(self.state["protocol_version"], "0.3")
         self.assertEqual(self.state["current_phase"], "P4")
         self.assertEqual(self.state["phases"]["P2"]["status"], "done")
@@ -347,11 +347,11 @@ class P2DescriptiveContractTest(unittest.TestCase):
         self.assertEqual(self.state["phases"]["P3"]["status"], "done")
         self.assertEqual(self.state["phases"]["P3"]["gate_status"], "passed")
         self.assertTrue(self.state["phases"]["P3"]["evidence"])
-        self.assertEqual(self.state["phases"]["P4"]["status"], "in_progress")
-        self.assertEqual(self.state["phases"]["P4"]["gate_status"], "pending")
+        self.assertEqual(self.state["phases"]["P4"]["status"], "done")
+        self.assertEqual(self.state["phases"]["P4"]["gate_status"], "passed")
         self.assertTrue(self.state["phases"]["P4"]["evidence"])
-        self.assertTrue(self.state["blocked_by"])
-        self.assertTrue(self.state["awaiting_student"])
+        self.assertEqual(self.state["blocked_by"], [])
+        self.assertEqual(self.state["awaiting_student"], [])
         self.assertEqual(self.state["phases"]["P0"]["status"], "done")
         self.assertEqual(self.state["phases"]["P1"]["gate_status"], "passed")
 

@@ -1,0 +1,673 @@
+{
+  "schema_version": 1,
+  "artifact_id": "P5-ENTRY-READINESS-v1",
+  "generated_at": "2026-12-27T18:30:31+08:00",
+  "phase_context": "G4 author-confirmed; P5 not started; awaiting author start instruction",
+  "outcome": "P5_ENTRY_READY",
+  "entry_ready": true,
+  "p5_started": false,
+  "test_seen": false,
+  "scope": "Environment, dependency, path, G4-signoff and frozen-input readiness only. No model refit and no locked_test or Test scoring.",
+  "author_confirmation": {
+    "reply": "confirmed",
+    "confirmed_at": "2026-12-27T18:23:02+08:00",
+    "confirmed_by": "author",
+    "record": "docs/01_tracking/gates/G4.md",
+    "scope": "Confirm the frozen test-lock design and allow exactly one locked_test only after an explicit P5 start instruction and from a clean committed worktree."
+  },
+  "git": {
+    "baseline_head": "0af3f80956e9d6e8a64eab2e072242005aa3d9df",
+    "branch": "main",
+    "head_at_check": "0af3f80956e9d6e8a64eab2e072242005aa3d9df",
+    "worktree_clean_at_admission_start": true,
+    "worktree_clean_at_check": false,
+    "note": "Changes for the docs: record phase 5 entry commit are intentionally not committed yet when this report is generated; the P5 locked_test must wait for a clean committed tree."
+  },
+  "python": {
+    "executable": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+    "version": "3.12.14",
+    "implementation": "cpython",
+    "version_info": [
+      3,
+      12,
+      14
+    ],
+    "platform": "win32",
+    "prefix": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python",
+    "purelib": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages",
+    "platlib": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages"
+  },
+  "pip": {
+    "version": "26.2.1",
+    "check_returncode": 0,
+    "check_output": "No broken requirements found."
+  },
+  "dependencies": [
+    {
+      "requirement": "pandas==3.0.1",
+      "distribution": "pandas",
+      "installed": "3.0.1",
+      "version_match": true,
+      "import_name": "pandas",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\pandas\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "numpy==2.3.5",
+      "distribution": "numpy",
+      "installed": "2.3.5",
+      "version_match": true,
+      "import_name": "numpy",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\numpy\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "openpyxl==3.1.5",
+      "distribution": "openpyxl",
+      "installed": "3.1.5",
+      "version_match": true,
+      "import_name": "openpyxl",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\openpyxl\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "pillow==12.3.0",
+      "distribution": "pillow",
+      "installed": "12.3.0",
+      "version_match": true,
+      "import_name": "PIL",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\PIL\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "scikit-learn==1.8.0",
+      "distribution": "scikit-learn",
+      "installed": "1.8.0",
+      "version_match": true,
+      "import_name": "sklearn",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\sklearn\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "scipy==1.18.1",
+      "distribution": "scipy",
+      "installed": "1.18.1",
+      "version_match": true,
+      "import_name": "scipy",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\scipy\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "joblib==1.6.0",
+      "distribution": "joblib",
+      "installed": "1.6.0",
+      "version_match": true,
+      "import_name": "joblib",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\joblib\\__init__.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "threadpoolctl==3.8.0",
+      "distribution": "threadpoolctl",
+      "installed": "3.8.0",
+      "version_match": true,
+      "import_name": "threadpoolctl",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\threadpoolctl.py",
+      "origin_under_environment_site_packages": true
+    },
+    {
+      "requirement": "cloudpickle==3.1.3",
+      "distribution": "cloudpickle",
+      "installed": "3.1.3",
+      "version_match": true,
+      "import_name": "cloudpickle",
+      "import_ok": true,
+      "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\cloudpickle\\__init__.py",
+      "origin_under_environment_site_packages": true
+    }
+  ],
+  "import_scan": {
+    "files_scanned": 18,
+    "third_party_roots": [
+      "PIL",
+      "numpy",
+      "openpyxl",
+      "pandas",
+      "sklearn"
+    ],
+    "unknown_nonstdlib_roots": [],
+    "all_imports_resolve_to_stdlib_local_or_pinned_stack": true
+  },
+  "path_constants": [
+    {
+      "name": "saqra.data.REPO_ROOT",
+      "actual": "C:\\Academic\\dsci_SAQRA",
+      "expected": "C:\\Academic\\dsci_SAQRA",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.data.DEFAULT_CONFIG_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\configs\\study.json",
+      "expected": "C:\\Academic\\dsci_SAQRA\\configs\\study.json",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.data.panel_path()",
+      "actual": "C:\\Academic\\dsci_SAQRA\\data\\processed\\pm25_panel.csv",
+      "expected": "C:\\Academic\\dsci_SAQRA\\data\\processed\\pm25_panel.csv",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.descriptive.TABLES_DIR",
+      "actual": "C:\\Academic\\dsci_SAQRA\\results\\tables",
+      "expected": "C:\\Academic\\dsci_SAQRA\\results\\tables",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.plotting.FIGURES_DIR",
+      "actual": "C:\\Academic\\dsci_SAQRA\\results\\figures",
+      "expected": "C:\\Academic\\dsci_SAQRA\\results\\figures",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.FORECAST_DATASET_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\data\\processed\\forecast_dataset.csv",
+      "expected": "C:\\Academic\\dsci_SAQRA\\data\\processed\\forecast_dataset.csv",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.METADATA_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_dataset_metadata.json",
+      "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_dataset_metadata.json",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.LEAKAGE_REPORT_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\p3_leakage_report.json",
+      "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\p3_leakage_report.json",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.MANIFEST_CSV_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.csv",
+      "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.csv",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.forecast_data.MANIFEST_JSON_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.json",
+      "expected": "C:\\Academic\\dsci_SAQRA\\docs\\05_data\\forecast_split_manifest.json",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.experiment_log.RUNS_DIR",
+      "actual": "C:\\Academic\\dsci_SAQRA\\experiments\\runs",
+      "expected": "C:\\Academic\\dsci_SAQRA\\experiments\\runs",
+      "ok": true,
+      "exists": true
+    },
+    {
+      "name": "saqra.experiment_log.REGISTRY_PATH",
+      "actual": "C:\\Academic\\dsci_SAQRA\\experiments\\registry.csv",
+      "expected": "C:\\Academic\\dsci_SAQRA\\experiments\\registry.csv",
+      "ok": true,
+      "exists": true
+    }
+  ],
+  "missing_required_directories": [],
+  "cjk_font_files": [
+    "C:\\Windows\\Fonts\\msyh.ttc",
+    "C:\\Windows\\Fonts\\msyhbd.ttc"
+  ],
+  "state_at_check": {
+    "current_phase": "P4",
+    "protocol_version": "0.3",
+    "plan_version": "1.0",
+    "P4": [
+      "done",
+      "passed"
+    ],
+    "P5": [
+      "planned",
+      "pending"
+    ],
+    "G4_signoff": "confirmed"
+  },
+  "locked_inputs": {
+    "fingerprint_count": 22,
+    "all_match": true,
+    "mismatches": [],
+    "test_lock_json": {
+      "path": "docs/00_protocol/test_lock_v1.json",
+      "sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+      "bytes": 12073
+    },
+    "test_lock_md": {
+      "path": "docs/00_protocol/test_lock_v1.md",
+      "sha256": "c39a00c583b3424612d336a481abe9cb6adf52e726b8ebede1c42969eb36ee5b",
+      "bytes": 9231
+    },
+    "registry": {
+      "path": "experiments/registry.csv",
+      "sha256": "0a8827b04eb7b93a6c2f083bde41ed5bf9999771eecb15cb9330eea015e94d6b",
+      "bytes": 14863
+    }
+  },
+  "checks": [
+    {
+      "id": "ENV01",
+      "check": "CPython 3.12.14 is the active interpreter",
+      "expected": "CPython 3.12.14",
+      "observed": "cpython 3.12.14",
+      "passed": true
+    },
+    {
+      "id": "ENV02",
+      "check": "sys.executable exists and is the intended DSH runtime",
+      "expected": "existing DSH runtime python.exe",
+      "observed": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\python.exe",
+      "passed": true
+    },
+    {
+      "id": "ENV03",
+      "check": "requirements.txt pins all nine admitted dependencies",
+      "expected": [
+        "cloudpickle",
+        "joblib",
+        "numpy",
+        "openpyxl",
+        "pandas",
+        "pillow",
+        "scikit-learn",
+        "scipy",
+        "threadpoolctl"
+      ],
+      "observed": [
+        "cloudpickle",
+        "joblib",
+        "numpy",
+        "openpyxl",
+        "pandas",
+        "pillow",
+        "scikit-learn",
+        "scipy",
+        "threadpoolctl"
+      ],
+      "passed": true
+    },
+    {
+      "id": "DEP_pandas",
+      "check": "pandas installed and importable at pinned version",
+      "expected": "3.0.1",
+      "observed": {
+        "installed": "3.0.1",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\pandas\\__init__.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "DEP_numpy",
+      "check": "numpy installed and importable at pinned version",
+      "expected": "2.3.5",
+      "observed": {
+        "installed": "2.3.5",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\numpy\\__init__.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "DEP_openpyxl",
+      "check": "openpyxl installed and importable at pinned version",
+      "expected": "3.1.5",
+      "observed": {
+        "installed": "3.1.5",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\openpyxl\\__init__.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "DEP_PIL",
+      "check": "pillow installed and importable at pinned version",
+      "expected": "12.3.0",
+      "observed": {
+        "installed": "12.3.0",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\PIL\\__init__.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "DEP_sklearn",
+      "check": "scikit-learn installed and importable at pinned version",
+      "expected": "1.8.0",
+      "observed": {
+        "installed": "1.8.0",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\sklearn\\__init__.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "DEP_scipy",
+      "check": "scipy installed and importable at pinned version",
+      "expected": "1.18.1",
+      "observed": {
+        "installed": "1.18.1",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\scipy\\__init__.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "DEP_joblib",
+      "check": "joblib installed and importable at pinned version",
+      "expected": "1.6.0",
+      "observed": {
+        "installed": "1.6.0",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\joblib\\__init__.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "DEP_threadpoolctl",
+      "check": "threadpoolctl installed and importable at pinned version",
+      "expected": "3.8.0",
+      "observed": {
+        "installed": "3.8.0",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\threadpoolctl.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "DEP_cloudpickle",
+      "check": "cloudpickle installed and importable at pinned version",
+      "expected": "3.1.3",
+      "observed": {
+        "installed": "3.1.3",
+        "import_ok": true,
+        "origin": "C:\\Users\\RaanaQwQ\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\python\\Lib\\site-packages\\cloudpickle\\__init__.py"
+      },
+      "passed": true
+    },
+    {
+      "id": "ENV04",
+      "check": "pip check reports a consistent dependency graph",
+      "expected": "exit 0 and No broken requirements found",
+      "observed": {
+        "returncode": 0,
+        "output": "No broken requirements found."
+      },
+      "passed": true
+    },
+    {
+      "id": "ENV05",
+      "check": "All source/test imports are stdlib, local saqra, or the pinned stack",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "PATH01",
+      "check": "All imported path constants resolve to the intended existing project paths",
+      "expected": 12,
+      "observed": 12,
+      "passed": true
+    },
+    {
+      "id": "PATH02",
+      "check": "Required project directories exist",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "PATH03",
+      "check": "The CJK regular/bold fonts used by Pillow figures are present",
+      "expected": "two usable distinct font files",
+      "observed": [
+        "C:\\Windows\\Fonts\\msyh.ttc",
+        "C:\\Windows\\Fonts\\msyhbd.ttc"
+      ],
+      "passed": true
+    },
+    {
+      "id": "GATE01",
+      "check": "Author G4 confirmation is recorded in state as confirmed",
+      "expected": {
+        "status": "confirmed",
+        "author_confirmed": true,
+        "confirmed_at": "2026-12-27T18:23:02+08:00"
+      },
+      "observed": {
+        "status": "confirmed",
+        "author_confirmed": true,
+        "confirmed_at": "2026-12-27T18:23:02+08:00"
+      },
+      "passed": true
+    },
+    {
+      "id": "GATE02",
+      "check": "Lock JSON records the same author confirmation",
+      "expected": "confirmed by author at 2026-12-27T18:23:02+08:00",
+      "observed": {
+        "status": "confirmed",
+        "author_confirmed": true,
+        "confirmed_by": "author",
+        "confirmed_at": "2026-12-27T18:23:02+08:00"
+      },
+      "passed": true
+    },
+    {
+      "id": "GATE03",
+      "check": "P4 is done with G4 passed; P5 remains only planned (not started)",
+      "expected": {
+        "P4": "done/passed",
+        "P5": "planned/pending",
+        "current_phase": "P4"
+      },
+      "observed": {
+        "P4": [
+          "done",
+          "passed"
+        ],
+        "P5": [
+          "planned",
+          "pending"
+        ],
+        "current_phase": "P4"
+      },
+      "passed": true
+    },
+    {
+      "id": "GATE04",
+      "check": "No unresolved student question or blocker remains at the P5 threshold",
+      "expected": [],
+      "observed": {
+        "blocked_by": [],
+        "awaiting_student": []
+      },
+      "passed": true
+    },
+    {
+      "id": "GATE05",
+      "check": "The signed lock remains test_seen=false with zero completed locked_test",
+      "expected": {
+        "test_seen": false,
+        "completed": 0,
+        "allowed": 1
+      },
+      "observed": {
+        "test_seen": false,
+        "completed": 0,
+        "allowed": 1
+      },
+      "passed": true
+    },
+    {
+      "id": "GATE06",
+      "check": "Author confirmation changed only status/author_confirmation; frozen design fields are unchanged",
+      "expected": "all other lock fields identical to 0af3f80956e9",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "id": "LOCK01",
+      "check": "All 22 frozen file fingerprints still match byte-for-byte",
+      "expected": 22,
+      "observed": {
+        "count": 22,
+        "mismatches": []
+      },
+      "passed": true
+    },
+    {
+      "id": "LOCK02",
+      "check": "31 fixed feature columns and all four methods remain intact",
+      "expected": {
+        "features": 31,
+        "methods": 4,
+        "all_retained": true
+      },
+      "observed": {
+        "features": 31,
+        "methods": 4,
+        "all_retained": true
+      },
+      "passed": true
+    },
+    {
+      "id": "VAL01",
+      "check": "P4 validation snapshot has 21/21 passes and no Test scoring",
+      "expected": "21/21, test_seen=false, test_metrics_computed=false",
+      "observed": {
+        "failed": [],
+        "passed": 21,
+        "total_checks": 21
+      },
+      "passed": true
+    },
+    {
+      "id": "VAL02",
+      "check": "P4 leakage recheck remains 27/27 with G3_PASSED",
+      "expected": "27/27 and G3_PASSED",
+      "observed": {
+        "totals": {
+          "failed": [],
+          "passed": 27,
+          "total_checks": 27
+        },
+        "outcome": "G3_PASSED"
+      },
+      "passed": true
+    },
+    {
+      "id": "VAL03",
+      "check": "The selected RF candidate and seed are exactly locked rf_d16_l1",
+      "expected": {
+        "candidate_id": "rf_d16_l1",
+        "max_depth": 16,
+        "min_samples_leaf": 1,
+        "n_estimators": 500,
+        "random_state": 42
+      },
+      "observed": {
+        "candidate_id": "rf_d16_l1",
+        "max_depth": 16,
+        "min_samples_leaf": 1,
+        "n_estimators": 500,
+        "random_state": 42
+      },
+      "passed": true
+    },
+    {
+      "id": "REG01",
+      "check": "Registry still has exactly the 12 prior validation runs",
+      "expected": 12,
+      "observed": 12,
+      "passed": true
+    },
+    {
+      "id": "REG02",
+      "check": "Every registry row is stage=validation and status=success",
+      "expected": "12 validation/success",
+      "observed": [
+        12,
+        12
+      ],
+      "passed": true
+    },
+    {
+      "id": "REG03",
+      "check": "No locked_test or post-test run exists in registry or run directories",
+      "expected": {
+        "locked_test_rows": [],
+        "run_dirs": 12
+      },
+      "observed": {
+        "locked_test_rows": [],
+        "run_dirs": 12
+      },
+      "passed": true
+    },
+    {
+      "id": "EVID01",
+      "check": "All state evidence paths exist on disk",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "id": "GIT01",
+      "check": "Admission baseline is the clean 0af3f80 plan-alignment commit",
+      "expected": "0af3f80956e9d6e8a64eab2e072242005aa3d9df",
+      "observed": "0af3f80956e9d6e8a64eab2e072242005aa3d9df",
+      "passed": true
+    },
+    {
+      "id": "GIT02",
+      "check": "Readiness check did not alter HEAD or branch",
+      "expected": "0af3f80956e9d6e8a64eab2e072242005aa3d9df",
+      "observed": {
+        "head": "0af3f80956e9d6e8a64eab2e072242005aa3d9df",
+        "branch": "main"
+      },
+      "passed": true
+    }
+  ],
+  "check_totals": {
+    "total_checks": 34,
+    "passed": 34,
+    "failed": []
+  },
+  "not_performed": [
+    "locked_test run",
+    "Test metric computation",
+    "final Train-union-Val model refit",
+    "new feature construction",
+    "change to frozen configuration, data, or lock design"
+  ],
+  "next_required_action": "Pause and wait for an explicit author P5 start instruction. Before the one locked_test, require a clean worktree and unchanged frozen fingerprints."
+}

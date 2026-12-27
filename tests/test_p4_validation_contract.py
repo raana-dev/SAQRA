@@ -413,39 +413,46 @@ class P4ValidationContractTest(unittest.TestCase):
         for rel in ["src/saqra/modeling.py", "src/saqra/experiment_log.py", "scripts/p04_validate_models.py"]:
             self.assertTrue((ROOT / rel).exists())
 
-    def test_state_is_p4_in_progress_awaiting_author_g4_not_p5(self):
+    def test_state_records_p4_done_after_author_g4_and_p5_not_started(self):
         st = self.state
         self.assertEqual(st["current_phase"], "P4")
         self.assertEqual(st["protocol_version"], "0.3")
         p4 = st["phases"]["P4"]
         p5 = st["phases"]["P5"]
-        self.assertEqual(p4["status"], "in_progress")
-        self.assertEqual(p4["gate_status"], "pending")
+        self.assertEqual(p4["status"], "done")
+        self.assertEqual(p4["gate_status"], "passed")
         self.assertTrue(p4["evidence"])
         for rel in p4["evidence"]:
             self.assertTrue((ROOT / rel).exists(), rel)
         self.assertEqual(p5["status"], "planned")
         self.assertEqual(p5["gate_status"], "pending")
-        self.assertTrue(st["awaiting_student"])
-        self.assertTrue(st["blocked_by"])
+        self.assertEqual(st["blocked_by"], [])
+        self.assertEqual(st["awaiting_student"], [])
         g4 = [s for s in st["signoffs"] if s["id"] == "G4-test-lock"][0]
-        self.assertEqual(g4["status"], "pending")
+        self.assertEqual(g4["status"], "confirmed")
         self.assertEqual(g4["required_by"], "author")
+        self.assertIs(g4["author_confirmed"], True)
+        self.assertEqual(g4["confirmed_by"], "author")
+        self.assertEqual(g4["confirmed_at"], "2026-12-27T18:23:02+08:00")
         self.assertTrue((ROOT / g4["expected_record"]).is_file())
-        self.assertIn("G4", json.dumps(st["awaiting_student"], ensure_ascii=False))
-        self.assertIn("G4", json.dumps(st["blocked_by"], ensure_ascii=False))
+        self.assertTrue((ROOT / g4["record"]).is_file())
 
-    def test_test_lock_is_complete_and_author_signoff_still_pending(self):
+    def test_signed_test_lock_is_complete_and_author_confirmed(self):
         lk = self.lock
-        self.assertEqual(lk["status"], "awaiting_author_confirmation")
+        self.assertEqual(lk["status"], "author_confirmed")
         self.assertEqual(lk["protocol_version"], "0.3")
         self.assertEqual(lk["protocol_sha256"], sha256_file(ROOT / "docs/00_protocol/research_protocol.md"))
         self.assertIs(lk["test_seen"], False)
-        self.assertIs(lk["author_confirmation"]["author_confirmed"], False)
-        self.assertEqual(lk["author_confirmation"]["status"], "pending")
+        self.assertIs(lk["author_confirmation"]["author_confirmed"], True)
+        self.assertEqual(lk["author_confirmation"]["status"], "confirmed")
         self.assertEqual(lk["author_confirmation"]["required_by"], "author")
+        self.assertEqual(lk["author_confirmation"]["confirmed_by"], "author")
+        self.assertEqual(lk["author_confirmation"]["confirmed_at"], "2026-12-27T18:23:02+08:00")
         self.assertTrue(LOCK_MD_PATH.is_file())
-        self.assertIn("待作者", LOCK_MD_PATH.read_text(encoding="utf-8"))
+        lock_md = LOCK_MD_PATH.read_text(encoding="utf-8")
+        self.assertIn("author_confirmed", lock_md)
+        self.assertIn("作者已确认", lock_md)
+        self.assertNotIn("待作者", lock_md)
         self.assertEqual(lk["test_window"]["start"], "2024-01-01")
         self.assertEqual(lk["test_window"]["end"], "2025-09-01")
         self.assertEqual(lk["test_window"]["months"], 21)
