@@ -2,10 +2,10 @@
   "schema_version": 1,
   "plan_version": "1.0",
   "protocol_version": "0.3",
-  "updated_at": "2026-12-27T18:29:19+08:00",
-  "current_phase": "P4",
-  "current_task": "G4 已由作者于 2026-12-27T18:23:02+08:00 confirmed；P4 验证与测试锁定完成并关闭。已完成 P5 准入环境/依赖/路径检查（entry_ready=true，P5_ENTRY_READY）；P5 仍 planned/pending，未开始。",
-  "next_action": "暂停，等待作者明确 P5 启动指令；在此之前不得运行 locked_test、不得读取或评分 Test、不得改冻结输入。收到指令后须确认 entry commit 后 worktree clean 且指纹不变。",
+  "updated_at": "2026-12-27T18:49:54.589+08:00",
+  "current_phase": "P5",
+  "current_task": "作者于2026-12-27 18:46:31明确授权“准许进入Phase5，按协议执行”，P5已启动（in_progress）。当前在实现并提交锁定评估入口与一次性执行守卫；锁定Test尚未评分。",
+  "next_action": "完成并提交P5实现/测试后，确认工作树clean且21项非registry冻结指纹一致，在实现commit上执行唯一一次locked_test；随后写总体/分组/稳定性结果、RQ3事实备忘与G5。不得进入P6。",
   "phases": {
     "P0": {
       "status": "done",
@@ -136,7 +136,7 @@
       "next_action": "已完成；等待作者明确的 P5 启动指令，不提前运行 locked_test。"
     },
     "P5": {
-      "status": "planned",
+      "status": "in_progress",
       "effort_pct": 13,
       "gate": "G5",
       "gate_status": "pending",
@@ -156,9 +156,16 @@
         "report_md": "docs/06_environment/p5_entry_readiness.md",
         "authorization": "author G4 confirmed 2026-12-27T18:23:02+08:00",
         "awaiting": "explicit author P5 start instruction",
-        "p5_started": false,
+        "p5_started": true,
         "locked_test_runs_completed": 0,
         "test_seen": false
+      },
+      "authorization": {
+        "granted_by": "author",
+        "message": "准许进入Phase5，按协议执行",
+        "authorized_at": "2026-12-27T18:46:31+08:00",
+        "scope": "P5 only; P6 requires separate explicit instruction",
+        "status": "granted"
       }
     },
     "P6": {
@@ -190,10 +197,11 @@
     "v0.2 主窗 2016-01—2025-09；2016–2018 未进入训练目标；2016–2024 为完整年可年度/自然月比较，2025 为不完整年；P1 未做 RQ 描述/建模，开题其余引用未全部独立复核。",
     "v0.3 补充边界已实现：9个P2表、6图与事实备忘持续披露 computed 为发布方重建/补齐非直接实测；S1 是口径差非预测误差，S2 CV 无量纲非监测质量；computed 仅描述，不进特征、模型选择或 Test。",
     "P3 预测表边界（不得越界）：1,296 行=2019-01—2025-09×16区；只允许 5 个同区滞后派生特征+11月+15区哑变量共31列；y 是目标非特征，split 仅元数据不可入模；特征源月严格早于目标月，lag12 是去年同月非12月滚动均值，computed S1/S2 从未作为预测输入。",
-    "G4 已由作者于 2026-12-27T18:23:02+08:00 confirmed；P4 done/passed。P5 仍 planned/pending，仅完成准入环境检查，尚未开始。Val 192 行只用于 9 组 RF 选参和诊断，不能按 Val 分数删任何方法（四方法必进最终 Test）；在作者明确 P5 启动指令且 entry commit 后 worktree clean、冻结指纹不变前，不得运行 locked_test 或读取 Test 成绩。",
+    "G4 已由作者于 2026-12-27T18:23:02+08:00 confirmed；P4 done/passed。作者随后于18:46:31明确授权P5启动，P5 in_progress。Val只能用于已完成的调参/诊断，四方法全部进Test；不得再调参。",
     "P4 验证的 12 个 run 在提交前 dirty 工作树上执行并如实标记 worktree_dirty=1/wip=true；仅属 validation stage。唯一的 locked_test 必须在作者 G4 确认并另行明确 P5 启动指令后、于干净提交上运行，并另记账。",
     "P4 validation report 的 code fingerprint 中 requirements.txt 是运行前历史快照（138B，686ea787…）；验证后只为记录已安装依赖 pin 更新 requirements.txt（当前 256B，b9f43d80…），模型/特征/配置/数据/选参未改，差异已在 test_lock 中披露。",
-    "P5 准入报告生成时处于 entry commit 前的工作树（有意尚未提交）；提交 docs: record phase 5 entry 后须确认 worktree clean。准入检查未评分 Test、未拟合最终模型；P5 仍待作者明确启动指令。"
+    "P5准入报告（docs/06_environment/p5_entry_readiness.*）是18:30准入时点的历史快照，写p5_started=false；现由作者18:46:31授权启动，state已改P5 in_progress。执行前仍须确认P5实现已提交且clean、21项非registry冻结指纹一致。",
+    "signed test_lock_v1.json 的author_confirmed/test_seen=false/locked_test_runs_completed=0是锁定签署时快照，不原地改写；唯一一次locked_test的live执行计数与test_seen另记于P5执行/结果记录。"
   ],
   "signoffs": [
     {
@@ -226,5 +234,5 @@
       "status": "pending"
     }
   ],
-  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。 作者 2026-12-27 16:52:16 明确批准进入 P3（“作者审核通过，确认进入 P3，按协议执行。”）。P3 已按协议 v0.3 完成：forecast_dataset 1,296×35（31 特征）；p3_leakage_report 27/27、G3_PASSED；关闭后 unittest 30/30；P3 done/G3 passed，P4 仍 planned/pending。未拟合模型、未计算验证/测试指标。 作者 2026-12-27 17:10:40 明确批准进入 P4（“作者审核通过，确认进入 P4，按协议执行。”）。P4 已按协议 v0.3 完成 Train-only fit 与 Val-only evaluation：12 个 validation run、9组RF全记录并选 rf_d16_l1；p4_validation 21/21、泄漏复检 27/27；test_lock_v1 已备妥仍待作者 G4 签字。P4 in_progress、G4 pending、P5 planned；未运行 locked_test、未看 Test 成绩。 作者 2026-12-27T18:23:02+08:00 回复 confirmed，确认 G4 test-lock（未看 Test、四方法全留、冻结规则不改）。G4 passed，P4 done；P5 仍 planned/pending。按作者新指令仅做 P5 准入环境/依赖/路径检查，未运行 locked_test、未看 Test；entry_ready=true，等待明确 P5 启动指令。"
+  "notes": "作者 2026-12-27 16:19:15 批准进入 P2（此前 15:50:15 批准 v0.3，v0.2 与 v0.3 提案均归档）。P2 已按协议 v0.3 完成：p2_validation 36/36、独立抽查 42/42、关闭后 unittest 20/20；G2 passed，P2 done，P3 仍 planned/pending。主面板 1872 行与源审计 2160 行 SHA 未变；P2 未拟合模型、未读 Test。 作者 2026-12-27 16:52:16 明确批准进入 P3（“作者审核通过，确认进入 P3，按协议执行。”）。P3 已按协议 v0.3 完成：forecast_dataset 1,296×35（31 特征）；p3_leakage_report 27/27、G3_PASSED；关闭后 unittest 30/30；P3 done/G3 passed，P4 仍 planned/pending。未拟合模型、未计算验证/测试指标。 作者 2026-12-27 17:10:40 明确批准进入 P4（“作者审核通过，确认进入 P4，按协议执行。”）。P4 已按协议 v0.3 完成 Train-only fit 与 Val-only evaluation：12 个 validation run、9组RF全记录并选 rf_d16_l1；p4_validation 21/21、泄漏复检 27/27；test_lock_v1 已备妥仍待作者 G4 签字。P4 in_progress、G4 pending、P5 planned；未运行 locked_test、未看 Test 成绩。 作者 2026-12-27T18:23:02+08:00 回复 confirmed，确认 G4 test-lock（未看 Test、四方法全留、冻结规则不改）。G4 passed，P4 done；P5 仍 planned/pending。按作者新指令仅做 P5 准入环境/依赖/路径检查，未运行 locked_test、未看 Test；entry_ready=true，等待明确 P5 启动指令。 作者 2026-12-27 18:46:31 明确授权“准许进入Phase5，按协议执行”；P5 in_progress。先实现并提交锁定评估与守卫，再在clean commit上执行唯一一次locked_test；尚未评分Test。"
 }

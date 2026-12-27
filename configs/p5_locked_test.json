@@ -1,0 +1,250 @@
+{
+  "schema_version": "p5-config-v1",
+  "artifact_id": "SAQRA-P5-LOCKED-TEST-CONFIG",
+  "config_id": "saqra-p5-locked-test-v1",
+  "config_version": "p5-20261227-v1",
+  "phase": "P5",
+  "protocol_version": "0.3",
+  "created_at": "2026-12-27T18:55:00+08:00",
+  "made_before_scoring": true,
+  "test_seen": false,
+  "authorization": {
+    "granted_by": "author",
+    "message": "准许进入Phase5，按协议执行",
+    "authorized_at": "2026-12-27T18:46:31+08:00",
+    "scope": "P5 only; P6 requires separate explicit author instruction",
+    "status": "granted"
+  },
+  "test_lock": {
+    "path": "docs/00_protocol/test_lock_v1.json",
+    "sha256": "2ab229e44bd347a4ce0f325a901fca6a8cac949c71c7cd99499649fc4a34381c",
+    "expected_status": "author_confirmed",
+    "expected_test_seen": false,
+    "expected_allowed": 1,
+    "expected_completed_at_creation": 0,
+    "do_not_edit_signed_snapshot": true
+  },
+  "protocol": {
+    "path": "docs/00_protocol/research_protocol.md",
+    "sha256": "b004e43bd36abf1e0b0ef28e3b168d8caec7d65c39c659fc48e5b6bcb2e220f2",
+    "version": "0.3"
+  },
+  "inputs": {
+    "forecast_dataset_path": "data/processed/forecast_dataset.csv",
+    "forecast_dataset_sha256": "00276f5ec56fd73cc11984967abb9808834fe41c9cb7405ce89915d0999f2483",
+    "study_config_path": "configs/study.json",
+    "p4_validation_config_path": "configs/p4_validation.json"
+  },
+  "final_fit": {
+    "start": "2019-01-01",
+    "end": "2023-12-01",
+    "months": 60,
+    "districts": 16,
+    "rows": 960,
+    "source_splits": [
+      "Train",
+      "Val"
+    ],
+    "refit_all_four_methods": true
+  },
+  "test_window": {
+    "start": "2024-01-01",
+    "end": "2025-09-01",
+    "months": 21,
+    "districts": 16,
+    "rows": 336,
+    "score_once": true
+  },
+  "feature_matrix": {
+    "n_features": 31,
+    "order_source": "lock:docs/00_protocol/test_lock_v1.json#feature_matrix.feature_columns",
+    "feature_version": "saqra-forecast-features-v1",
+    "feature_definition_sha256": "75a69f193277cb1c83ab497570baa7af7310b29aab550fc1faab664b01fa7910"
+  },
+  "methods": [
+    "persistence",
+    "historical_same_month_mean",
+    "ols",
+    "random_forest"
+  ],
+  "all_four_methods_retained": true,
+  "selected_random_forest": {
+    "candidate_id": "rf_d16_l1",
+    "n_estimators": 500,
+    "max_depth": 16,
+    "min_samples_leaf": 1,
+    "random_state": 42,
+    "n_features": 31,
+    "other_parameters": "scikit-learn 1.8.0 defaults"
+  },
+  "rf_candidate_was_selected_by_val_only": true,
+  "comparison_specs": [
+    {
+      "comparison_id": "ols_vs_persistence",
+      "model_id": "ols",
+      "baseline_id": "persistence"
+    },
+    {
+      "comparison_id": "ols_vs_historical_same_month_mean",
+      "model_id": "ols",
+      "baseline_id": "historical_same_month_mean"
+    },
+    {
+      "comparison_id": "random_forest_vs_persistence",
+      "model_id": "random_forest",
+      "baseline_id": "persistence"
+    },
+    {
+      "comparison_id": "random_forest_vs_historical_same_month_mean",
+      "model_id": "random_forest",
+      "baseline_id": "historical_same_month_mean"
+    }
+  ],
+  "metrics": {
+    "primary": "MAE",
+    "also_report": "RMSE",
+    "delta_mae": "MAE_baseline - MAE_model",
+    "delta_rmse": "RMSE_baseline - RMSE_model",
+    "relative_improvement_pct": "(baseline - model) / baseline * 100; baseline zero -> not computable",
+    "equal_weight": "all 336 district-month rows",
+    "groups": "district (21 rows each) and natural month (1-9: 32 rows each; 10-12: 16 rows each); descriptive only"
+  },
+  "stability": {
+    "block_length_months": 3,
+    "possible_start_months": 21,
+    "draws_per_replicate": 7,
+    "replicates": 5000,
+    "seed": 42,
+    "month_ring": "Test months in chronological order; wrap modulo 21",
+    "sampling": "np.random.default_rng(42).integers(0, 21, size=(5000, 7)); starts uniform with replacement; each sampled start expands in draw order to [start,start+1,start+2] mod 21",
+    "implementation": {
+      "prng": "numpy.random.Generator(PCG64) via numpy.random.default_rng(42)",
+      "calls": "one vectorized integers call of shape (5000,7)",
+      "expansion": "offsets [0,1,2] modulo 21; blocks concatenated in draw order to 21 months",
+      "recompute": "every replicate recomputes all four methods MAE and RMSE across the 336 drawn district-month rows, plus all four delta_MAE and delta_RMSE",
+      "percentile_method": "numpy.quantile linear",
+      "percentiles": [
+        0.025,
+        0.975
+      ],
+      "report": "2.5th and 97.5th percentiles of delta_MAE and delta_RMSE; label as 95% stability range; never formal significance/CI"
+    }
+  },
+  "conclusion_tiers": {
+    "evidence_supports_improvement": "both point MAE and RMSE lower than baseline AND delta_MAE p025 > 0",
+    "possible_improvement_uncertain": "both point metrics lower but delta_MAE p025 <= 0",
+    "no_improvement_shown": "all other patterns",
+    "conflict": "if one point metric is lower and the other is not, explicitly label metrics_directions_conflict=true",
+    "forbidden_wording": [
+      "证明优于",
+      "显著优于",
+      "statistically significant improvement"
+    ]
+  },
+  "pre_run_gate": {
+    "require_clean_worktree": true,
+    "require_state_P5_authorized": true,
+    "require_lock_status_author_confirmed": true,
+    "require_lock_test_seen_false": true,
+    "require_locked_test_allowed_1_completed_0_at_lock_creation": true,
+    "require_registry_12_validation_runs_0_locked_test": true,
+    "verify_all_22_lock_fingerprints_before_claim": true,
+    "require_leakage_recheck_27_of_27": true,
+    "exclusive_attempt_file": "experiments/p5_locked_test_attempt.json",
+    "refuse_if_attempt_exists": true,
+    "refuse_if_any_locked_test_run_exists": true,
+    "refuse_if_execution_file_completed_exists": true
+  },
+  "lock_fingerprint_policy": {
+    "signed_lock_is_immutable": true,
+    "pre_run_must_all_match": true,
+    "expected_post_run_change": "experiments/registry.csv grows by four locked_test rows from the same one batch and is the only original lock-fingerprinted file allowed to change; the other 21 retain their pre-run SHA256",
+    "live_counter_file": "docs/04_results/p5_locked_test_execution.json"
+  },
+  "execution": {
+    "batch_id": "P5-LOCKED-TEST-BATCH-01",
+    "stage": "locked_test",
+    "phase": "P5",
+    "runs_created": 4,
+    "one_scoring_batch": true,
+    "one_method_per_run": true,
+    "worktree_dirty_at_launch": 0,
+    "git_state_policy": "use the clean pre-claim snapshot for all four run records; outputs then make the worktree dirty; no retry or second locked_test is authorized",
+    "command": "python scripts/p05_locked_test.py"
+  },
+  "outputs": {
+    "predictions_combined": {
+      "path": "results/predictions/locked_test_predictions.csv",
+      "rows": 1344
+    },
+    "predictions_per_method_rows": 336,
+    "tables": [
+      {
+        "key": "overall_metrics",
+        "path": "results/rq3/tables/p5_overall_metrics.csv",
+        "rows": 4
+      },
+      {
+        "key": "comparisons",
+        "path": "results/rq3/tables/p5_comparisons.csv",
+        "rows": 4
+      },
+      {
+        "key": "metrics_by_district",
+        "path": "results/rq3/tables/p5_metrics_by_district.csv",
+        "rows": 64
+      },
+      {
+        "key": "metrics_by_natural_month",
+        "path": "results/rq3/tables/p5_metrics_by_natural_month.csv",
+        "rows": 48
+      },
+      {
+        "key": "stability_summary",
+        "path": "results/rq3/tables/p5_stability_summary.csv",
+        "rows": 4
+      },
+      {
+        "key": "stability_method_replicates",
+        "path": "results/rq3/tables/p5_stability_method_replicates.csv",
+        "rows": 20000
+      },
+      {
+        "key": "stability_comparison_replicates",
+        "path": "results/rq3/tables/p5_stability_comparison_replicates.csv",
+        "rows": 20000
+      },
+      {
+        "key": "stability_block_starts",
+        "path": "results/rq3/tables/p5_stability_block_starts.csv",
+        "rows": 5000
+      }
+    ],
+    "figures": [
+      {
+        "key": "overall_error",
+        "path": "results/rq3/figures/p5_overall_error.png"
+      },
+      {
+        "key": "stability_ranges",
+        "path": "results/rq3/figures/p5_stability_ranges.png"
+      },
+      {
+        "key": "district_errors",
+        "path": "results/rq3/figures/p5_district_errors.png"
+      },
+      {
+        "key": "month_errors",
+        "path": "results/rq3/figures/p5_month_errors.png"
+      }
+    ],
+    "docs": {
+      "results_json": "docs/04_results/p5_locked_test_results.json",
+      "execution_json": "docs/04_results/p5_locked_test_execution.json",
+      "leakage_recheck": "docs/04_results/p5_leakage_recheck.json",
+      "validation_report": "docs/04_results/p5_validation_report.md",
+      "rq3_findings": "docs/04_results/rq3_findings.md",
+      "g5_gate": "docs/01_tracking/gates/G5.md"
+    }
+  }
+}
